@@ -1,0 +1,46 @@
+{
+ "id": "immo:n:ademe.origine_donnee",
+ "label": "Origine de la donnée",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « origine_donnee » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "origine_donnee",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "valeur par défaut"
+  },
+  {
+   "code": 2,
+   "label": "mesuré/observé"
+  },
+  {
+   "code": 3,
+   "label": "issu d'un document justificatif autorisé"
+  },
+  {
+   "code": 4,
+   "label": "obtenu en ligne"
+  },
+  {
+   "code": 5,
+   "label": "estimé"
+  },
+  {
+   "code": 6,
+   "label": "valeur par défaut pénalisante"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille origine_donnee"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

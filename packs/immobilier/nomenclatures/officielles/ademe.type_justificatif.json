@@ -1,0 +1,102 @@
+{
+ "id": "immo:n:ademe.type_justificatif",
+ "label": "Type de justificatif",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_justificatif » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_justificatif",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "plans de la maison, de l’appartement ou de l’immeuble"
+  },
+  {
+   "code": 2,
+   "label": "plan de situation ou plan de masse du bâtiment"
+  },
+  {
+   "code": 3,
+   "label": "diagnostic surface habitable"
+  },
+  {
+   "code": 4,
+   "label": "avis de taxe d’habitation"
+  },
+  {
+   "code": 5,
+   "label": "relevé de propriété"
+  },
+  {
+   "code": 6,
+   "label": "règlement de copropriété"
+  },
+  {
+   "code": 7,
+   "label": "descriptifs des équipements collectifs fournis par le propriétaire des installations collectives ou le syndic de copropriété"
+  },
+  {
+   "code": 8,
+   "label": "descriptifs des équipements individuels des logements non visités par le diagnostiqueur, fournis par le gestionnaire professionnel unique du bâtiment dans le cas d’un propriétaire unique certifiant que tous les lots font l’objet d’une gestion homogène"
+  },
+  {
+   "code": 9,
+   "label": "contrat de maintenance ou d’entretien des équipements"
+  },
+  {
+   "code": 10,
+   "label": "notices techniques des équipements, y compris celles mise à disposition publiquement par les fabricants"
+  },
+  {
+   "code": 11,
+   "label": "permis de construire du bâtiment et, le cas échéant, de ses extensions"
+  },
+  {
+   "code": 12,
+   "label": "étude thermique réglementaire"
+  },
+  {
+   "code": 13,
+   "label": "rapport de mesure de la perméabilité à l’air"
+  },
+  {
+   "code": 14,
+   "label": "rapport mentionnant la composition des parois, obtenue par sondage"
+  },
+  {
+   "code": 15,
+   "label": "factures de travaux ou bordereaux de livraison décrivant les travaux réalisés, mentionnant l’adresse du bien"
+  },
+  {
+   "code": 16,
+   "label": "photographies des travaux d’isolation, permettant d’identifier le bien et la paroi concernée"
+  },
+  {
+   "code": 17,
+   "label": "justificatifs d’obtention d’un crédit d’impôt ou d’une prime de transition énergétique (CITE, MaPrimeRénov’)."
+  },
+  {
+   "code": 18,
+   "label": "déclaration préalable des travaux de rénovation, dans le cas où cette procédure était nécessaire (par exemple pour une isolation thermique par l’extérieur)"
+  },
+  {
+   "code": 19,
+   "label": "cahier des charges ou programme de travaux"
+  },
+  {
+   "code": 20,
+   "label": "url/api"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_justificatif"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

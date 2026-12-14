@@ -1,0 +1,122 @@
+{
+ "id": "immo:n:ademe.periode_construction",
+ "label": "Période de construction",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « periode_construction » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "periode_construction",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "avant 1948",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 2,
+    "defaut_terre_plein_enum_type_isolation_id": 2,
+    "defaut_plancher_bas_enum_type_isolation_id": 2,
+    "defaut_plancher_haut_enum_type_isolation_id": 2
+   }
+  },
+  {
+   "code": 2,
+   "label": "1948-1974",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 2,
+    "defaut_terre_plein_enum_type_isolation_id": 2,
+    "defaut_plancher_bas_enum_type_isolation_id": 2,
+    "defaut_plancher_haut_enum_type_isolation_id": 2
+   }
+  },
+  {
+   "code": 3,
+   "label": "1975-1977",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 2,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  },
+  {
+   "code": 4,
+   "label": "1978-1982",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 2,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  },
+  {
+   "code": 5,
+   "label": "1983-1988",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 2,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  },
+  {
+   "code": 6,
+   "label": "1989-2000",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 2,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  },
+  {
+   "code": 7,
+   "label": "2001-2005",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 4,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  },
+  {
+   "code": 8,
+   "label": "2006-2012",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 4,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  },
+  {
+   "code": 9,
+   "label": "2013-2021",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 4,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  },
+  {
+   "code": 10,
+   "label": "après 2021",
+   "metadonnees": {
+    "defaut_mur_enum_type_isolation_id": 3,
+    "defaut_terre_plein_enum_type_isolation_id": 4,
+    "defaut_plancher_bas_enum_type_isolation_id": 4,
+    "defaut_plancher_haut_enum_type_isolation_id": 4
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille periode_construction"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

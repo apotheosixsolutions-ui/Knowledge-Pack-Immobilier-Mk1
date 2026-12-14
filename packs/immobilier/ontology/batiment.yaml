@@ -1,0 +1,122 @@
+# ONTOLOGY — Bâtiment, logement, locaux, espaces adjacents, caractéristiques générales.
+# Sources : A = modèle de données ADEME ; G = guide DPE v3 ; M = méthode 3CL ; K = rédaction du pack.
+# Validation par défaut (absente) : a_valider_par_professionnel.
+_s:
+  K: &K {id: src:redaction-kp}
+  A: &A {id: src:ademe-observatoire-dpe}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+  M: &M {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl}
+
+concepts:
+  - {id: immo:c:entite, label: entité, est_un: null, definition: "Racine de l'ontologie immobilière : tout objet décrit lors d'un relevé.", sources: [*K]}
+
+  # --- Bâtiments et logements
+  - id: immo:c:batiment
+    label: bâtiment
+    est_un: immo:c:entite
+    definition: "Construction couverte et close, comprenant un ou plusieurs logements ou locaux."
+    relations: [{type: contient, cible: immo:c:logement, cardinalite: "1..n"}, {type: contient, cible: immo:c:niveau, cardinalite: "1..n"}]
+    proprietes:
+      - {nom: annee_construction, type: annee}
+      - {nom: periode_construction, type: enum, nomenclature: immo:n:ademe.periode_construction}
+      - {nom: nombre_niveaux, type: entier}
+      - {nom: nombre_logements, type: entier}
+      - {nom: zone_climatique, type: enum, nomenclature: immo:n:ademe.zone_climatique}
+      - {nom: altitude, type: nombre, unite: m}
+      - {nom: inertie, type: enum, nomenclature: immo:n:ademe.classe_inertie}
+      - {nom: materiaux_anciens, type: booleen, note: "Bâtiment construit en matériaux anciens (guide DPE v3, annexe 1)."}
+    sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.82-83 (année de construction, matériaux anciens, inertie)"}]
+  - id: immo:c:maison_individuelle
+    label: maison individuelle
+    est_un: immo:c:batiment
+    definition: "Bâtiment comprenant un seul logement (le cas échéant accolé à d'autres maisons)."
+    relations: [{type: contient, cible: immo:c:logement, cardinalite: "1..1"}]
+    mapping: [{referentiel: ademe.methode_application_dpe_log, codes: [1], methode: "libellé 'dpe maison individuelle'"}]
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "enum methode_application_dpe_log:1 (type_batiment maison)"}]
+  - id: immo:c:immeuble_collectif
+    label: immeuble collectif d'habitation
+    est_un: immo:c:batiment
+    definition: "Bâtiment comprenant plusieurs logements desservis par des parties communes."
+    relations: [{type: contient, cible: immo:c:logement, cardinalite: "2..n"}, {type: contient, cible: immo:c:circulation_commune, cardinalite: "0..n"}]
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "enum methode_application_dpe_log (type_batiment immeuble)"}]
+  - id: immo:c:logement
+    label: logement
+    est_un: immo:c:entite
+    definition: "Unité d'habitation objet du DPE logement : maison, appartement, ou ensemble des logements d'un immeuble."
+    relations: [{type: contient, cible: immo:c:piece, cardinalite: "1..n"}, {type: delimite_par, cible: immo:c:paroi, cardinalite: "1..n"}]
+    proprietes:
+      - {nom: surface_habitable, type: nombre, unite: m2}
+      - {nom: hauteur_sous_plafond_moyenne, type: nombre, unite: m}
+      - {nom: nombre_niveaux_logement, type: entier}
+      - {nom: typologie, type: enum, nomenclature: immo:n:ademe.typologie_logement}
+      - {nom: position_etage, type: enum, nomenclature: immo:n:ademe.position_etage_logement}
+    sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.83 (surface, hauteur sous plafond, niveaux)"}]
+  - {id: immo:c:appartement, label: appartement, est_un: immo:c:logement, definition: "Logement situé dans un immeuble collectif.", mapping: [{referentiel: ademe.methode_application_dpe_log, codes: [2, 3, 4, 5], methode: "type_batiment appartement"}], sources: [*K, *A]}
+  - {id: immo:c:maison_logement, label: logement en maison individuelle, est_un: immo:c:logement, definition: "Logement correspondant à l'intégralité d'une maison individuelle.", sources: [*K]}
+  - {id: immo:c:lot_copropriete, label: lot de copropriété, est_un: immo:c:entite, definition: "Partie privative d'un immeuble en copropriété, identifiée au règlement de copropriété (avec ses tantièmes).", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.83 SREF immeuble, tantièmes"}]}
+
+  # --- Niveaux
+  - {id: immo:c:niveau, label: niveau (étage), est_un: immo:c:entite, definition: "Plancher habitable d'un bâtiment (rez-de-chaussée, étage, combles aménagés, sous-sol).", relations: [{type: contient, cible: immo:c:piece, cardinalite: "0..n"}], sources: [*K]}
+  - {id: immo:c:rez_de_chaussee, label: rez-de-chaussée, est_un: immo:c:niveau, definition: "Niveau situé au niveau du sol extérieur ou légèrement au-dessus.", mapping: [{referentiel: ademe.position_etage_logement, codes: [1]}], sources: [*K, *A]}
+  - {id: immo:c:etage_intermediaire, label: étage intermédiaire, est_un: immo:c:niveau, definition: "Niveau situé entre le rez-de-chaussée et le dernier étage.", mapping: [{referentiel: ademe.position_etage_logement, codes: [2]}], sources: [*K, *A]}
+  - {id: immo:c:dernier_etage, label: dernier étage, est_un: immo:c:niveau, definition: "Niveau le plus haut d'un immeuble, généralement sous toiture ou sous combles.", mapping: [{referentiel: ademe.position_etage_logement, codes: [3]}], sources: [*K, *A]}
+  - {id: immo:c:combles_amenages, label: combles aménagés, est_un: immo:c:niveau, definition: "Volume sous toiture transformé en espace habitable ; ses parois en pente sont des rampants.", sources: [*K, {id: src:ademe-observatoire-dpe, ref: "enum type_plancher_haut:12 (combles aménagés sous rampant)"}]}
+  - {id: immo:c:mezzanine, label: mezzanine, est_un: immo:c:niveau, definition: "Plancher partiel ouvert sur une pièce de plus grande hauteur.", sources: [*K]}
+
+  # --- Locaux et pièces
+  - {id: immo:c:local, label: local, est_un: immo:c:entite, definition: "Espace clos d'un bâtiment.", sources: [*K]}
+  - {id: immo:c:piece, label: pièce, est_un: immo:c:local, definition: "Local d'un logement (pièce principale ou de service).", relations: [{type: delimite_par, cible: immo:c:paroi, cardinalite: "1..n"}, {type: contient, cible: immo:c:equipement, cardinalite: "0..n"}], proprietes: [{nom: surface, type: nombre, unite: m2}, {nom: hauteur_sous_plafond, type: nombre, unite: m}, {nom: chauffee, type: booleen}], sources: [*K]}
+  - {id: immo:c:piece_principale, label: pièce principale, est_un: immo:c:piece, definition: "Pièce destinée au séjour ou au sommeil (séjour, chambre, bureau) ; sert à la typologie T1, T2…", sources: [*K]}
+  - {id: immo:c:piece_de_service, label: pièce de service, est_un: immo:c:piece, definition: "Cuisine, salle d'eau, WC, entrée, dégagement, buanderie…", sources: [*K]}
+  - {id: immo:c:sejour, label: séjour, est_un: immo:c:piece_principale, definition: "Pièce de vie principale (salon, salle à manger).", sources: [*K]}
+  - {id: immo:c:chambre, label: chambre, est_un: immo:c:piece_principale, definition: "Pièce destinée au sommeil.", sources: [*K]}
+  - {id: immo:c:bureau_piece, label: bureau, est_un: immo:c:piece_principale, definition: "Pièce de travail du logement.", sources: [*K]}
+  - {id: immo:c:cuisine, label: cuisine, est_un: immo:c:piece_de_service, definition: "Pièce de préparation des repas ; pièce humide munie d'une extraction en ventilation mécanique.", sources: [*K, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§ ECS, pièces alimentées (salles de bain et cuisines)"}]}
+  - {id: immo:c:salle_de_bain, label: salle de bain, est_un: immo:c:piece_de_service, definition: "Pièce d'eau équipée d'une baignoire et/ou d'une douche.", sources: [*K, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§ ECS, pièces alimentées"}]}
+  - {id: immo:c:salle_d_eau, label: salle d'eau, est_un: immo:c:salle_de_bain, definition: "Pièce d'eau équipée d'une douche (sans baignoire).", sources: [*K]}
+  - {id: immo:c:wc, label: WC, est_un: immo:c:piece_de_service, definition: "Cabinet d'aisance ; pièce humide munie d'une extraction en ventilation mécanique.", sources: [*K]}
+  - {id: immo:c:entree, label: entrée, est_un: immo:c:piece_de_service, definition: "Pièce ou espace d'accès au logement.", sources: [*K]}
+  - {id: immo:c:degagement, label: dégagement / couloir, est_un: immo:c:piece_de_service, definition: "Espace de circulation interne au logement.", sources: [*K]}
+  - {id: immo:c:buanderie, label: buanderie, est_un: immo:c:piece_de_service, definition: "Pièce de lavage du linge, chauffée ou non selon les cas.", sources: [*K]}
+  - {id: immo:c:dressing, label: dressing, est_un: immo:c:piece_de_service, definition: "Local de rangement des vêtements attenant à une chambre.", sources: [*K]}
+  - {id: immo:c:chaufferie, label: chaufferie, est_un: immo:c:local, definition: "Local abritant le ou les générateurs de chauffage (individuel ou collectif).", sources: [*K]}
+  - {id: immo:c:sous_station, label: sous-station, est_un: immo:c:local, definition: "Local où le réseau de chaleur urbain cède sa chaleur à l'installation du bâtiment (échangeur).", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.83 (constatation visuelle en sous-station)"}]}
+
+  # --- Espaces adjacents (adjacences d'une paroi)
+  - {id: immo:c:espace_adjacent, label: espace adjacent, est_un: immo:c:entite, definition: "Espace situé de l'autre côté d'une paroi du volume chauffé ; détermine les déperditions de la paroi (coefficient b).", sources: [*K, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.1 coefficient de réduction des déperditions b"}], validation: verifie_source}
+  - {id: immo:c:exterieur, label: extérieur, est_un: immo:c:espace_adjacent, definition: "Air extérieur.", mapping: [{referentiel: ademe.type_adjacence, codes: [1]}], sources: [*A]}
+  - {id: immo:c:sol_enterre, label: paroi enterrée (contact avec le sol), est_un: immo:c:espace_adjacent, definition: "Terre en contact avec un mur ou un plancher enterré.", mapping: [{referentiel: ademe.type_adjacence, codes: [2]}], sources: [*A]}
+  - {id: immo:c:vide_sanitaire, label: vide sanitaire, est_un: immo:c:espace_adjacent, definition: "Espace vide de faible hauteur, non habitable, ménagé entre le sol et le plancher bas.", mapping: [{referentiel: ademe.type_adjacence, codes: [3]}], sources: [*A, *K]}
+  - {id: immo:c:terre_plein, label: terre-plein, est_un: immo:c:espace_adjacent, definition: "Sol sur lequel repose directement le plancher bas (dallage sur terre-plein).", mapping: [{referentiel: ademe.type_adjacence, codes: [5]}], sources: [*A, *K]}
+  - {id: immo:c:local_autre_usage, label: local à usage autre que d'habitation, est_un: immo:c:espace_adjacent, definition: "Bâtiment ou local non résidentiel (commerce, bureau) contigu à la paroi.", mapping: [{referentiel: ademe.type_adjacence, codes: [4, 20]}], sources: [*A]}
+  - {id: immo:c:local_chauffe_voisin, label: local chauffé voisin (non déperditif), est_un: immo:c:espace_adjacent, definition: "Local d'habitation chauffé (logement voisin) ; la paroi est réputée sans déperdition.", mapping: [{referentiel: ademe.type_adjacence, codes: [22]}], sources: [*A]}
+  - id: immo:c:local_non_chauffe
+    label: local non chauffé (LNC)
+    est_un: immo:c:espace_adjacent
+    definition: "Espace tampon non chauffé (garage, cellier, comble, circulation…) dont il faut caractériser les surfaces Aiu et Aue et l'isolation."
+    proprietes: [{nom: surface_aiu, type: nombre, unite: m2, note: "parois séparant le LNC des locaux chauffés"}, {nom: surface_aue, type: nombre, unite: m2, note: "parois séparant le LNC de l'extérieur ou du sol"}, {nom: isolation_lnc, type: enum, nomenclature: immo:n:ademe.cfg_isolation_lnc}]
+    sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.1 p.8 (Aiu, Aue, type de local non chauffé)"}, *A]
+    validation: verifie_source
+  - {id: immo:c:local_non_accessible, label: local non chauffé non accessible, est_un: immo:c:local_non_chauffe, definition: "Local non chauffé auquel le diagnostiqueur n'a pas accès (b forfaitaire).", mapping: [{referentiel: ademe.type_adjacence, codes: [7]}], sources: [*A, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.1 p.8 (b = 0,95)"}]}
+  - {id: immo:c:garage, label: garage, est_un: immo:c:local_non_chauffe, definition: "Local de stationnement non chauffé attenant au logement.", mapping: [{referentiel: ademe.type_adjacence, codes: [8, 19]}], sources: [*A]}
+  - {id: immo:c:cellier, label: cellier, est_un: immo:c:local_non_chauffe, definition: "Local de rangement non chauffé.", mapping: [{referentiel: ademe.type_adjacence, codes: [9]}], sources: [*A]}
+  - {id: immo:c:espace_tampon_solarise, label: espace tampon solarisé, est_un: immo:c:local_non_chauffe, definition: "Véranda ou loggia fermée non chauffée, dont le bilan est influencé par les apports solaires.", mapping: [{referentiel: ademe.type_adjacence, codes: [10]}], sources: [*A, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§ apports solaires p.50", citation: "espace tampon solarisé (véranda, loggia fermée) est influencé dans son bilan énergétique par les apports solaires"}], validation: verifie_source}
+  - {id: immo:c:veranda, label: véranda, est_un: immo:c:espace_tampon_solarise, definition: "Pièce vitrée accolée au bâtiment ; espace tampon si non chauffée, à intégrer à la surface si chauffée.", sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.83 (vérandas chauffées à ajouter à la surface)"}]}
+  - {id: immo:c:loggia_fermee, label: loggia fermée, est_un: immo:c:espace_tampon_solarise, definition: "Loggia close par des vitrages.", sources: [*A]}
+  - {id: immo:c:comble, label: comble, est_un: immo:c:local_non_chauffe, definition: "Volume sous toiture non aménagé (comble perdu), classé selon son degré de ventilation.", mapping: [{referentiel: ademe.type_adjacence, codes: [11, 12, 13]}], sources: [*A]}
+  - {id: immo:c:comble_fortement_ventile, label: comble fortement ventilé, est_un: immo:c:comble, definition: "Comble perdu largement ouvert sur l'extérieur.", mapping: [{referentiel: ademe.type_adjacence, codes: [11]}], sources: [*A]}
+  - {id: immo:c:comble_faiblement_ventile, label: comble faiblement ventilé, est_un: immo:c:comble, definition: "Comble perdu peu ventilé.", mapping: [{referentiel: ademe.type_adjacence, codes: [12]}], sources: [*A]}
+  - {id: immo:c:comble_tres_faiblement_ventile, label: comble très faiblement ventilé, est_un: immo:c:comble, definition: "Comble perdu quasi clos.", mapping: [{referentiel: ademe.type_adjacence, codes: [13]}], sources: [*A]}
+  - {id: immo:c:sous_sol_non_chauffe, label: sous-sol non chauffé, est_un: immo:c:local_non_chauffe, definition: "Niveau enterré ou semi-enterré non chauffé (cave, sous-sol).", mapping: [{referentiel: ademe.type_adjacence, codes: [6]}], sources: [*A]}
+  - {id: immo:c:cave, label: cave, est_un: immo:c:sous_sol_non_chauffe, definition: "Local enterré non chauffé.", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.84 (distinguer planchers sur VS, terre-plein, cave)"}]}
+  - {id: immo:c:circulation_commune, label: circulation commune, est_un: immo:c:local_non_chauffe, definition: "Palier, couloir ou cage d'escalier des parties communes d'un immeuble.", mapping: [{referentiel: ademe.type_adjacence, codes: [14, 15, 16]}], sources: [*A]}
+  - {id: immo:c:hall_entree, label: hall d'entrée d'immeuble, est_un: immo:c:local_non_chauffe, definition: "Hall commun, avec ou sans dispositif de fermeture automatique.", mapping: [{referentiel: ademe.type_adjacence, codes: [17, 18]}], sources: [*A]}
+  - {id: immo:c:autre_dependance, label: autre dépendance, est_un: immo:c:local_non_chauffe, definition: "Dépendance non chauffée non classée ailleurs (atelier, appentis…).", mapping: [{referentiel: ademe.type_adjacence, codes: [21]}], sources: [*A]}
+
+  # --- Caractéristiques générales
+  - {id: immo:c:mitoyennete, label: mitoyenneté, est_un: immo:c:entite, definition: "Contact d'une paroi avec une construction voisine ; à relever façade par façade.", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84 (métrés façade par façade / mitoyenneté)"}]}
+  - {id: immo:c:zone_climatique, label: zone climatique, est_un: immo:c:entite, definition: "Zone H1a à H3 utilisée par la méthode, déterminée à partir de l'adresse.", mapping: [{referentiel: ademe.zone_climatique, codes: [1, 2, 3, 4, 5, 6, 7, 8]}], sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.82"}], validation: verifie_source}
+  - {id: immo:c:altitude, label: altitude, est_un: immo:c:entite, definition: "Altitude du bien (porte d'entrée), relevée sur une source cartographique ; classes <400 m, 400-800 m, >800 m.", mapping: [{referentiel: ademe.classe_altitude, codes: [1, 2, 3]}], sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.82"}], validation: verifie_source}
+  - {id: immo:c:inertie, label: inertie thermique, est_un: immo:c:entite, definition: "Capacité du bâtiment à stocker la chaleur ; classes légère, moyenne, lourde, très lourde selon les planchers et parois lourdes.", mapping: [{referentiel: ademe.classe_inertie, codes: [1, 2, 3, 4]}], sources: [*A, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§7 inertie"}], validation: verifie_source}
+  - {id: immo:c:periode_construction, label: période de construction, est_un: immo:c:entite, definition: "Tranche d'années de construction utilisée par la méthode (avant 1948, 1948-1974, … après 2021).", mapping: [{referentiel: ademe.periode_construction, codes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}], sources: [*A], validation: verifie_source}
+  - {id: immo:c:materiaux_anciens, label: bâtiment en matériaux anciens, est_un: immo:c:entite, definition: "Bâtiment dont les murs majoritaires sont en matériaux anciens (pisé, pierre, pans de bois…) et à inertie lourde ou très lourde ; en cas de doute, ne pas le considérer comme ancien.", sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.82 (Bâtiment construit en matériaux anciens)"}], validation: verifie_source}

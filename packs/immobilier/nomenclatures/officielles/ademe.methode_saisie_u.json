@@ -1,0 +1,102 @@
+{
+ "id": "immo:n:ademe.methode_saisie_u",
+ "label": "Méthode de saisie du U d'une paroi",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « methode_saisie_u » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "methode_saisie_u",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "non isolé",
+   "metadonnees": {
+    "variables_requises": "umur0|uph0|upb0",
+    "variables_interdites": "resistance_isolation,epaisseur_isolation,tv_umur_id,tv_upb_id,tv_uph_id,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 2,
+   "label": "isolation inconnue (table forfaitaire)",
+   "metadonnees": {
+    "variables_requises": "(tv_umur_id|tv_upb_id|tv_uph_id),(umur0|uph0|upb0)",
+    "variables_interdites": "resistance_isolation,epaisseur_isolation,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 3,
+   "label": "Epaisseur isolation saisie justifiée par mesure ou observation",
+   "metadonnees": {
+    "variables_requises": "epaisseur_isolation,(umur0|uph0|upb0)",
+    "variables_interdites": "tv_umur_id,tv_upb_id,tv_uph_id,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 4,
+   "label": "Epaisseur isolation saisie justifiée à partir des documents justificatifs autorisés",
+   "metadonnees": {
+    "variables_requises": "epaisseur_isolation,(umur0|uph0|upb0)",
+    "variables_interdites": "tv_umur_id,tv_upb_id,tv_uph_id,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 5,
+   "label": "Resistance isolation saisie justifiée observation de l'isolant installé et mesure de son épaisseur",
+   "metadonnees": {
+    "variables_requises": "resistance_isolation,(umur0|uph0|upb0)",
+    "variables_interdites": "tv_umur_id,tv_upb_id,tv_uph_id,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 6,
+   "label": "Resistance isolation saisie justifiée à partir des documents justificatifs autorisés",
+   "metadonnees": {
+    "variables_requises": "resistance_isolation,(umur0|uph0|upb0)",
+    "variables_interdites": "tv_umur_id,tv_upb_id,tv_uph_id,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 7,
+   "label": "année d'isolation différente de l'année de construction saisie justifiée (table forfaitaire)",
+   "metadonnees": {
+    "variables_requises": "(tv_umur_id|tv_upb_id|tv_uph_id),(umur0|uph0|upb0)",
+    "variables_interdites": "resistance_isolation,epaisseur_isolation,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 8,
+   "label": "année de construction saisie (table forfaitaire)",
+   "metadonnees": {
+    "variables_requises": "(tv_umur_id|tv_upb_id|tv_uph_id),(umur0|uph0|upb0)",
+    "variables_interdites": "resistance_isolation,epaisseur_isolation,umur_saisi,upb_saisi,uph_saisi"
+   }
+  },
+  {
+   "code": 9,
+   "label": "saisie direct U justifiée (à partir des documents justificatifs autorisés)",
+   "metadonnees": {
+    "variables_requises": "umur_saisi|upb_saisi|uph_saisi",
+    "variables_interdites": "tv_umur_id,tv_upb_id,tv_uph_id"
+   }
+  },
+  {
+   "code": 10,
+   "label": "saisie direct U depuis RSET/RSEE( etude RT2012/RE2020)",
+   "metadonnees": {
+    "variables_requises": "umur_saisi|upb_saisi|uph_saisi",
+    "variables_interdites": "tv_umur_id,tv_upb_id,tv_uph_id"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille methode_saisie_u"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

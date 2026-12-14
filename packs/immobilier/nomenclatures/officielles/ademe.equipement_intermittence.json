@@ -1,0 +1,54 @@
+{
+ "id": "immo:n:ademe.equipement_intermittence",
+ "label": "Équipement d'intermittence",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « equipement_intermittence » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "equipement_intermittence",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Absent"
+  },
+  {
+   "code": 2,
+   "label": "Central sans minimum de température"
+  },
+  {
+   "code": 3,
+   "label": "Central avec minimum de température"
+  },
+  {
+   "code": 4,
+   "label": "Par pièce avec minimum de température"
+  },
+  {
+   "code": 5,
+   "label": "Par pièce avec minimum de température et détection de présence"
+  },
+  {
+   "code": 6,
+   "label": "central collectif"
+  },
+  {
+   "code": 7,
+   "label": "central collectif avec détection de présence"
+  },
+  {
+   "code": 8,
+   "label": "Algorithme de régulation prédictif du chauffage"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille equipement_intermittence"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

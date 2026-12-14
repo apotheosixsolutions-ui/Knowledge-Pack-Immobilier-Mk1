@@ -1,0 +1,134 @@
+{
+ "id": "immo:n:ademe.type_plancher_haut",
+ "label": "Type de plancher haut",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_plancher_haut » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_plancher_haut",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Inconnu",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 2,
+   "label": "Plafond avec ou sans remplissage",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 3,
+   "label": "Plafond entre solives métalliques avec ou sans remplissage",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 4,
+   "label": "Plafond entre solives bois avec ou sans remplissage",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 5,
+   "label": "Plafond bois sur solives métalliques",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 6,
+   "label": "Plafond bois sous solives métalliques",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 7,
+   "label": "Bardeaux et remplissage",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 8,
+   "label": "Dalle béton",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 9,
+   "label": "Plafond bois sur solives bois",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 10,
+   "label": "Plafond bois sous solives bois",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 11,
+   "label": "Plafond lourd type entrevous terre-cuite, poutrelles béton",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 12,
+   "label": "Combles aménagés sous rampant",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 13,
+   "label": "Toiture en chaume",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 14,
+   "label": "Plafond en plaque de plâtre",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 15,
+   "label": "Autre type de plafond non répertorié",
+   "metadonnees": {
+    "hors_methode": 1
+   }
+  },
+  {
+   "code": 16,
+   "label": "toitures en Bac acier",
+   "metadonnees": {
+    "hors_methode": 0
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_plancher_haut"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

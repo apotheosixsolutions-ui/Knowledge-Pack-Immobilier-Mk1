@@ -97,12 +97,24 @@
     },
     "mapping": {
       "type": "array",
-      "description": "Correspondances vers des référentiels externes (ex. énumérateurs ADEME).",
+      "description": "Correspondances vers des référentiels externes. 'codes' explicites ou 'selecteur' résolu à la construction (traçable, re-calculé à chaque mise à jour du référentiel).",
       "items": {
         "type": "object",
         "required": [
-          "referentiel",
-          "codes"
+          "referentiel"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "codes"
+            ]
+          },
+          {
+            "required": [
+              "selecteur"
+            ]
+          }
         ],
         "properties": {
           "referentiel": {
@@ -113,6 +125,36 @@
           },
           "methode": {
             "type": "string"
+          },
+          "selecteur": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "categorie": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "contient": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "contient_un": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "exclut": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }

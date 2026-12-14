@@ -1,0 +1,66 @@
+{
+ "id": "immo:n:ademe.cfg_isolation_lnc",
+ "label": "Configuration d'isolation local chauffé / local non chauffé",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « cfg_isolation_lnc » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "cfg_isolation_lnc",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "local chauffé non accessible"
+  },
+  {
+   "code": 2,
+   "label": "lc non isolé + lnc non isolé"
+  },
+  {
+   "code": 3,
+   "label": "lc non isolé + lnc isolé"
+  },
+  {
+   "code": 4,
+   "label": "lc isolé + lnc non isolé"
+  },
+  {
+   "code": 5,
+   "label": "lc isolé + lnc isolé"
+  },
+  {
+   "code": 6,
+   "label": "lc isolé + espace tampon solarisé orienté nord"
+  },
+  {
+   "code": 7,
+   "label": "lc isolé + espace tampon solarisé orienté sud"
+  },
+  {
+   "code": 8,
+   "label": "lc isolé + espace tampon solarisé orienté est/ouest"
+  },
+  {
+   "code": 9,
+   "label": "lc non isolé + espace tampon solarisé orienté nord"
+  },
+  {
+   "code": 10,
+   "label": "lc non isolé + espace tampon solarisé orienté sud"
+  },
+  {
+   "code": 11,
+   "label": "lc non isolé + espace tampon solarisé orienté est/ouest"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille cfg_isolation_lnc"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

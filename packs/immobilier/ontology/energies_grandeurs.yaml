@@ -1,0 +1,64 @@
+# ONTOLOGY — Énergies, grandeurs, unités, surfaces.
+_s:
+  K: &K {id: src:redaction-kp}
+  A: &A {id: src:ademe-observatoire-dpe}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+concepts:
+  # --- Énergies
+  - {id: immo:c:energie, label: énergie, est_un: immo:c:entite, definition: "Énergie finale consommée par un générateur, selon la nomenclature type_energie de l'ADEME.", mapping: [{referentiel: ademe.type_energie, codes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}], sources: [*A], validation: verifie_source}
+  - {id: immo:c:electricite, label: électricité, est_un: immo:c:energie, definition: "Électricité du réseau.", mapping: [{referentiel: ademe.type_energie, codes: [1]}], sources: [*A]}
+  - {id: immo:c:electricite_renouvelable_autoproduite, label: électricité d'origine renouvelable utilisée dans le bâtiment, est_un: immo:c:electricite, definition: "Électricité autoproduite (photovoltaïque…) consommée sur place.", mapping: [{referentiel: ademe.type_energie, codes: [12]}], sources: [*A]}
+  - {id: immo:c:gaz_naturel, label: gaz naturel, est_un: immo:c:energie, definition: "Gaz de réseau (méthane).", mapping: [{referentiel: ademe.type_energie, codes: [2]}], sources: [*A]}
+  - {id: immo:c:fioul, label: fioul domestique, est_un: immo:c:energie, definition: "Combustible liquide stocké en cuve.", mapping: [{referentiel: ademe.type_energie, codes: [3]}], sources: [*A]}
+  - {id: immo:c:gpl, label: GPL, est_un: immo:c:energie, definition: "Gaz de pétrole liquéfié (citerne ou bouteilles), incluant propane et butane dans l'usage courant ; la nomenclature les distingue.", mapping: [{referentiel: ademe.type_energie, codes: [13]}], sources: [*A]}
+  - {id: immo:c:propane, label: propane, est_un: immo:c:gpl, definition: "GPL stocké généralement en citerne.", mapping: [{referentiel: ademe.type_energie, codes: [9]}], sources: [*A]}
+  - {id: immo:c:butane, label: butane, est_un: immo:c:gpl, definition: "GPL conditionné en bouteilles.", mapping: [{referentiel: ademe.type_energie, codes: [10]}], sources: [*A]}
+  - {id: immo:c:bois, label: bois énergie, est_un: immo:c:energie, definition: "Combustible bois : bûches, granulés, plaquettes.", mapping: [{referentiel: ademe.type_energie, codes: [4, 5, 6, 7]}], sources: [*A]}
+  - {id: immo:c:bois_buches, label: bois bûches, est_un: immo:c:bois, definition: "Bois en bûches.", mapping: [{referentiel: ademe.type_energie, codes: [4]}], sources: [*A]}
+  - {id: immo:c:bois_granules, label: granulés de bois (pellets), est_un: immo:c:bois, definition: "Granulés ou briquettes de bois compressé.", mapping: [{referentiel: ademe.type_energie, codes: [5]}], sources: [*A]}
+  - {id: immo:c:bois_plaquettes, label: plaquettes de bois, est_un: immo:c:bois, definition: "Plaquettes forestières ou d'industrie.", mapping: [{referentiel: ademe.type_energie, codes: [6, 7]}], sources: [*A]}
+  - {id: immo:c:charbon, label: charbon, est_un: immo:c:energie, definition: "Combustible solide fossile.", mapping: [{referentiel: ademe.type_energie, codes: [11]}], sources: [*A]}
+  - {id: immo:c:energie_reseau_chaleur, label: chaleur de réseau urbain, est_un: immo:c:energie, definition: "Chaleur achetée à un réseau de chauffage urbain.", mapping: [{referentiel: ademe.type_energie, codes: [8]}], sources: [*A]}
+  - {id: immo:c:autre_fossile, label: autre combustible fossile, est_un: immo:c:energie, definition: "Combustible fossile non listé.", mapping: [{referentiel: ademe.type_energie, codes: [14]}], sources: [*A]}
+
+  # --- Grandeurs
+  - {id: immo:c:grandeur, label: grandeur physique, est_un: immo:c:entite, definition: "Quantité mesurable ; toute grandeur doit être accompagnée d'une unité.", sources: [{id: src:mte-arrete-2021-03-31-dpe-habitation-annexes, ref: "Annexe 1, Nota", citation: "Toute grandeur physique sera accompagnée d'une unité de mesure appropriée."}], validation: verifie_source}
+  - {id: immo:c:longueur, label: longueur, est_un: immo:c:grandeur, definition: "Dimension linéaire (largeur, hauteur, longueur de pont thermique).", relations: [{type: mesure_en, cible: immo:c:u_metre}], sources: [*K]}
+  - {id: immo:c:epaisseur, label: épaisseur, est_un: immo:c:longueur, definition: "Épaisseur d'une paroi, d'un isolant (cm) ou d'une lame de vitrage (mm).", relations: [{type: mesure_en, cible: immo:c:u_centimetre}, {type: mesure_en, cible: immo:c:u_millimetre}], sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.42 (mètre ruban, pied à coulisse pour les épaisseurs)"}]}
+  - {id: immo:c:surface, label: surface, est_un: immo:c:grandeur, definition: "Aire d'une paroi, d'une pièce ou du logement.", relations: [{type: mesure_en, cible: immo:c:u_metre_carre}], sources: [*K]}
+  - {id: immo:c:volume_grandeur, label: volume, est_un: immo:c:grandeur, definition: "Contenance d'un ballon (litres) ou volume d'un local (m³).", relations: [{type: mesure_en, cible: immo:c:u_litre}], sources: [*K]}
+  - {id: immo:c:puissance, label: puissance, est_un: immo:c:grandeur, definition: "Puissance d'un générateur (kW) ou d'un appareil (W).", relations: [{type: mesure_en, cible: immo:c:u_kilowatt}], sources: [*K]}
+  - {id: immo:c:annee, label: année, est_un: immo:c:grandeur, definition: "Année (construction, isolation, installation).", sources: [*K]}
+  - {id: immo:c:angle, label: angle / inclinaison, est_un: immo:c:grandeur, definition: "Inclinaison d'une baie ou d'un capteur, en degrés ; relevée à l'inclinomètre.", relations: [{type: mesure_en, cible: immo:c:u_degre}], sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.42 (boussole et inclinomètre)"}]}
+  - {id: immo:c:coefficient_u, label: coefficient de transmission thermique U, est_un: immo:c:grandeur, definition: "Flux de chaleur traversant 1 m² de paroi pour 1 K d'écart (W/m².K) ; Umur, Upb, Uph, Uw, Ug, Ujn.", relations: [{type: mesure_en, cible: immo:c:u_w_m2k}], sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.2, §3.3"}], validation: verifie_source}
+  - {id: immo:c:resistance_thermique, label: résistance thermique R, est_un: immo:c:grandeur, definition: "Capacité d'une couche à s'opposer au flux de chaleur (m².K/W) ; R = épaisseur / λ.", relations: [{type: mesure_en, cible: immo:c:u_m2k_w}], sources: [*K, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.2"}]}
+  - {id: immo:c:conductivite_thermique, label: conductivité thermique λ (lambda), est_un: immo:c:grandeur, definition: "Propriété d'un matériau (W/m.K) ; plus elle est faible, plus le matériau est isolant.", relations: [{type: mesure_en, cible: immo:c:u_w_mk}], sources: [*K]}
+  - {id: immo:c:coefficient_b, label: coefficient de réduction des déperditions b, est_un: immo:c:grandeur, definition: "Coefficient (0 à 1) réduisant les déperditions d'une paroi donnant sur un local non chauffé.", sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.1"}], validation: verifie_source}
+
+  # --- Unités
+  - {id: immo:c:unite, label: unité de mesure, est_un: immo:c:entite, definition: "Unité associée à une grandeur.", sources: [*K]}
+  - {id: immo:c:u_metre, label: mètre (m), est_un: immo:c:unite, definition: "Unité de longueur.", sources: [*K]}
+  - {id: immo:c:u_centimetre, label: centimètre (cm), est_un: immo:c:unite, definition: "Centième de mètre ; unité usuelle des épaisseurs de murs et d'isolants.", sources: [*K]}
+  - {id: immo:c:u_millimetre, label: millimètre (mm), est_un: immo:c:unite, definition: "Millième de mètre ; unité usuelle des lames de vitrage et des lames de volets.", sources: [*K, *A]}
+  - {id: immo:c:u_metre_carre, label: mètre carré (m²), est_un: immo:c:unite, definition: "Unité de surface.", sources: [*K]}
+  - {id: immo:c:u_metre_cube, label: mètre cube (m³), est_un: immo:c:unite, definition: "Unité de volume (1 m³ = 1000 L).", sources: [*K]}
+  - {id: immo:c:u_litre, label: litre (L), est_un: immo:c:unite, definition: "Unité de contenance des ballons d'ECS.", sources: [*K]}
+  - {id: immo:c:u_kilowatt, label: kilowatt (kW), est_un: immo:c:unite, definition: "Unité de puissance des générateurs (1 kW = 1000 W).", sources: [*K]}
+  - {id: immo:c:u_watt, label: watt (W), est_un: immo:c:unite, definition: "Unité de puissance des appareils.", sources: [*K]}
+  - {id: immo:c:u_kwh, label: kilowattheure (kWh), est_un: immo:c:unite, definition: "Unité d'énergie (consommations, étiquettes en kWh/m²/an).", sources: [*K]}
+  - {id: immo:c:u_degre, label: degré (°), est_un: immo:c:unite, definition: "Unité d'angle (inclinaison).", sources: [*K]}
+  - {id: immo:c:u_degre_celsius, label: degré Celsius (°C), est_un: immo:c:unite, definition: "Unité de température (ex. seuil de 65 °C des réseaux haute température).", sources: [*A]}
+  - {id: immo:c:u_w_m2k, label: W/(m².K), est_un: immo:c:unite, definition: "Unité du coefficient U.", sources: [*A]}
+  - {id: immo:c:u_m2k_w, label: m².K/W, est_un: immo:c:unite, definition: "Unité de la résistance thermique R.", sources: [*K]}
+  - {id: immo:c:u_w_mk, label: W/(m.K), est_un: immo:c:unite, definition: "Unité de la conductivité thermique λ et du coefficient linéique ψ (k) des ponts thermiques.", sources: [*K]}
+  - {id: immo:c:u_pourcent, label: pourcentage (%), est_un: immo:c:unite, definition: "Part exprimée sur 100 (ex. part vitrée d'une porte).", sources: [*A]}
+
+  # --- Surfaces réglementaires et mesures du logement
+  - {id: immo:c:surface_habitable, label: surface habitable (SHAB), est_un: immo:c:surface, definition: "Surface de plancher construite après déduction des murs, cloisons, marches et cages d'escalier, gaines, embrasures ; sans les combles non aménagés, caves, sous-sols, garages, terrasses, loggias, balcons, vérandas…, ni les parties de hauteur inférieure à 1,80 m (CCH R156-1, cité par le guide DPE).", sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "ZOOM surface du bien, p.49 (citation CCH R156-1)"}, {id: src:cch-r156-1}], validation: verifie_source}
+  - {id: immo:c:surface_reference_dpe, label: surface de référence du DPE, est_un: immo:c:surface, definition: "Surface habitable augmentée des vérandas chauffées et des locaux chauffés pour l'occupation humaine d'au moins 1,80 m sous plafond ; erreur de 5 % acceptée ; mesurée au télémètre ou au mètre ruban.", sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.83 (surface de référence du lot)"}], validation: verifie_source}
+  - {id: immo:c:surface_privative_carrez, label: surface privative (loi Carrez), est_un: immo:c:surface, definition: "Surface des lots de copropriété mesurée pour la vente ; distincte de la surface habitable et de la surface de référence du DPE.", sources: [*K, {id: src:sp-f10798-diagnostics-vente}], validation: a_valider_par_professionnel}
+  - {id: immo:c:hauteur_sous_plafond, label: hauteur sous plafond, est_un: immo:c:longueur, definition: "Hauteur libre entre plancher et plafond ; la hauteur moyenne est mesurée au télémètre ou au mètre ruban.", sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.83"}], validation: verifie_source}
+  - {id: immo:c:surface_paroi, label: surface de paroi, est_un: immo:c:surface, definition: "Surface d'une paroi déperditive, mesurée de mur intérieur à mur intérieur ; la surface opaque exclut les baies et portes.", sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84 (mesure de mur intérieur à mur intérieur)"}, {id: src:ademe-observatoire-dpe, ref: "controle_coherence_surfaces (surface totale ≥ surface opaque)"}], validation: verifie_source}
+  - {id: immo:c:surface_aiu, label: surface Aiu, est_un: immo:c:surface, definition: "Surface des parois séparant un local non chauffé des locaux chauffés.", sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.1 p.8"}], validation: verifie_source}
+  - {id: immo:c:surface_aue, label: surface Aue, est_un: immo:c:surface, definition: "Surface des parois séparant un local non chauffé de l'extérieur ou du sol.", sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.1 p.8"}], validation: verifie_source}

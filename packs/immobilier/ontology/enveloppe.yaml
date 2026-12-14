@@ -1,0 +1,154 @@
+# ONTOLOGY — Enveloppe : parois, matériaux, planchers, plafonds, toitures, isolation, ponts thermiques.
+_s:
+  K: &K {id: src:redaction-kp}
+  A: &A {id: src:ademe-observatoire-dpe}
+  M: &M {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+concepts:
+  # --- Parois
+  - id: immo:c:paroi
+    label: paroi
+    est_un: immo:c:entite
+    definition: "Élément séparant le volume chauffé d'un autre espace (extérieur, local non chauffé, sol, local voisin)."
+    relations: [{type: adjacent_a, cible: immo:c:espace_adjacent, cardinalite: "1..1"}, {type: oriente_vers, cible: immo:c:orientation, cardinalite: "0..1"}]
+    proprietes: [{nom: surface, type: nombre, unite: m2}, {nom: adjacence, type: enum, nomenclature: immo:n:ademe.type_adjacence}]
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "enum type_adjacence, colonne type_paroi_autorise"}]
+  - id: immo:c:paroi_opaque
+    label: paroi opaque
+    est_un: immo:c:paroi
+    definition: "Paroi non vitrée : mur, plancher bas, plancher haut."
+    relations: [{type: constitue_de, cible: immo:c:materiau, cardinalite: "0..n"}, {type: isole_par, cible: immo:c:isolation_thermique, cardinalite: "0..n"}, {type: integre, cible: immo:c:baie, cardinalite: "0..n"}]
+    proprietes: [{nom: epaisseur_structure, type: nombre, unite: cm}, {nom: type_isolation, type: enum, nomenclature: immo:n:ademe.type_isolation}, {nom: epaisseur_isolant, type: nombre, unite: cm}, {nom: resistance_isolant, type: nombre, unite: m2.K/W}, {nom: annee_isolation, type: annee}, {nom: periode_isolation, type: enum, nomenclature: immo:n:ademe.periode_isolation}, {nom: coefficient_u, type: nombre, unite: W/m2.K}]
+    sources: [*K, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.2 Calcul des U des parois opaques"}]
+  - id: immo:c:mur
+    label: mur
+    est_un: immo:c:paroi_opaque
+    definition: "Paroi verticale opaque de l'enveloppe."
+    relations: [{type: constitue_de, cible: immo:c:materiau_structure_mur, cardinalite: "1..1"}, {type: double_par, cible: immo:c:doublage, cardinalite: "0..1"}]
+    proprietes: [{nom: materiau, type: enum, nomenclature: immo:n:ademe.materiaux_structure_mur}, {nom: doublage, type: enum, nomenclature: immo:n:ademe.type_doublage}, {nom: paroi_lourde, type: booleen}]
+    sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.85 (murs : type, position, orientation, isolation)"}]
+  - {id: immo:c:mur_mitoyen, label: mur mitoyen, est_un: immo:c:mur, definition: "Mur séparant le logement d'une construction voisine (local chauffé, local autre usage ou local non chauffé selon le cas).", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.85 (position : extérieur / LNC / enterré / bâtiment autre / mitoyen)"}]}
+  - {id: immo:c:mur_pignon, label: pignon, est_un: immo:c:mur, definition: "Mur extérieur dont la partie haute suit la pente du toit.", sources: [*K]}
+  - {id: immo:c:refend, label: mur de refend, est_un: immo:c:entite, definition: "Mur intérieur porteur ; sa jonction avec les murs extérieurs crée un pont thermique refend/mur.", mapping: [{referentiel: ademe.type_liaison, codes: [4]}], sources: [*K, *A]}
+  - {id: immo:c:cloison, label: cloison, est_un: immo:c:entite, definition: "Paroi intérieure non porteuse, sans rôle d'enveloppe sauf si elle sépare d'un local non chauffé.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [20], methode: "cloison de plâtre"}], sources: [*K, *A]}
+  - {id: immo:c:facade, label: façade, est_un: immo:c:entite, definition: "Ensemble des murs d'un même côté du bâtiment ; les métrés et l'orientation se relèvent façade par façade.", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84"}]}
+  - id: immo:c:plancher_bas
+    label: plancher bas
+    est_un: immo:c:paroi_opaque
+    definition: "Paroi horizontale basse du volume chauffé, sur terre-plein, vide sanitaire, sous-sol non chauffé, extérieur ou local."
+    proprietes: [{nom: type_plancher_bas, type: enum, nomenclature: immo:n:ademe.type_plancher_bas}, {nom: perimetre, type: nombre, unite: m}]
+    sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84 (distinguer planchers sur VS, terre-plein, cave)"}]
+  - id: immo:c:plancher_haut
+    label: plancher haut
+    est_un: immo:c:paroi_opaque
+    definition: "Paroi haute du volume chauffé : plafond sous comble perdu, rampant de comble aménagé, toiture-terrasse, plancher sous local non chauffé."
+    proprietes: [{nom: type_plancher_haut, type: enum, nomenclature: immo:n:ademe.type_plancher_haut}]
+    sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84 (planchers hauts sur extérieur, LNC, combles non aménagés)"}]
+  - {id: immo:c:plafond_sous_combles, label: plafond sous combles perdus, est_un: immo:c:plancher_haut, definition: "Plancher haut séparant le logement d'un comble non aménagé.", sources: [*K, *A]}
+  - {id: immo:c:rampant, label: rampant, est_un: immo:c:plancher_haut, definition: "Paroi inclinée sous toiture d'un comble aménagé.", mapping: [{referentiel: ademe.type_plancher_haut, codes: [12]}], sources: [*K, *A]}
+  - {id: immo:c:toiture_terrasse, label: toiture-terrasse, est_un: immo:c:plancher_haut, definition: "Toiture plate (pente faible) formant plancher haut sur l'extérieur.", sources: [*K]}
+  - {id: immo:c:plancher_intermediaire, label: plancher intermédiaire, est_un: immo:c:entite, definition: "Plancher entre deux niveaux chauffés ; non déperditif, mais sa jonction avec les murs crée un pont thermique.", mapping: [{referentiel: ademe.type_liaison, codes: [2]}], sources: [*K, *A]}
+
+  # --- Toiture
+  - {id: immo:c:toiture, label: toiture, est_un: immo:c:entite, definition: "Ensemble de la charpente et de la couverture d'un bâtiment.", sources: [*K]}
+  - {id: immo:c:charpente, label: charpente, est_un: immo:c:entite, definition: "Structure porteuse de la couverture (bois ou métal).", sources: [*K]}
+  - {id: immo:c:couverture, label: couverture, est_un: immo:c:entite, definition: "Revêtement étanche de la toiture (tuiles, ardoises, zinc, bac acier, chaume).", sources: [*K]}
+  - {id: immo:c:couverture_tuiles, label: couverture en tuiles, est_un: immo:c:couverture, definition: "Couverture en tuiles de terre cuite ou de béton.", sources: [*K]}
+  - {id: immo:c:couverture_ardoises, label: couverture en ardoises, est_un: immo:c:couverture, definition: "Couverture en ardoises naturelles ou fibres-ciment.", sources: [*K]}
+  - {id: immo:c:couverture_zinc, label: couverture en zinc, est_un: immo:c:couverture, definition: "Couverture métallique en feuilles de zinc.", sources: [*K]}
+  - {id: immo:c:couverture_bac_acier, label: couverture en bac acier, est_un: immo:c:couverture, definition: "Couverture en tôles d'acier nervurées ; correspond à un type de plancher haut du modèle ADEME.", mapping: [{referentiel: ademe.type_plancher_haut, codes: [16]}], sources: [*K, *A]}
+  - {id: immo:c:couverture_chaume, label: toiture en chaume, est_un: immo:c:couverture, definition: "Couverture végétale en paille ou roseau ; type de plancher haut à part entière dans le modèle ADEME.", mapping: [{referentiel: ademe.type_plancher_haut, codes: [13]}], sources: [*K, *A]}
+
+  # --- Matériaux
+  - {id: immo:c:materiau, label: matériau, est_un: immo:c:entite, definition: "Matière constitutive d'un élément du bâtiment.", sources: [*K]}
+  - {id: immo:c:systeme_constructif, label: système constructif, est_un: immo:c:entite, definition: "Mode de construction d'un plancher ou d'un plafond (dalle, solives, entrevous, voûtains…).", sources: [*K, *A]}
+  - {id: immo:c:materiau_structure_mur, label: matériau de structure de mur, est_un: immo:c:materiau, definition: "Matériau porteur principal d'un mur, selon la nomenclature ADEME materiaux_structure_mur.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [1]}], sources: [*A], validation: verifie_source}
+  - {id: immo:c:mur_pierre, label: pierre de taille / moellons, est_un: immo:c:materiau_structure_mur, definition: "Mur en pierre de taille ou moellons, d'un seul matériau ou avec remplissage tout venant.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [2, 3]}], sources: [*A]}
+  - {id: immo:c:mur_pierre_un_materiau, label: pierre constituée d'un seul matériau, est_un: immo:c:mur_pierre, definition: "Mur en pierre de taille ou moellons constitué d'un seul matériau.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [2]}], sources: [*A]}
+  - {id: immo:c:mur_pierre_remplissage, label: pierre avec remplissage tout venant, est_un: immo:c:mur_pierre, definition: "Mur à deux parements de pierre avec remplissage intérieur tout venant.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [3]}], sources: [*A]}
+  - {id: immo:c:mur_pise, label: pisé / terre crue, est_un: immo:c:materiau_structure_mur, definition: "Mur en pisé ou béton de terre stabilisé (argile crue).", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [4]}], sources: [*A]}
+  - {id: immo:c:mur_pan_de_bois, label: pan de bois (colombage), est_un: immo:c:materiau_structure_mur, definition: "Ossature ancienne en bois (colombages) avec ou sans remplissage.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [5, 6]}], sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.85 (sablière ou poteaux cormiers pour le pan de bois)"}]}
+  - {id: immo:c:mur_bois_rondin, label: bois (rondins), est_un: immo:c:materiau_structure_mur, definition: "Mur en rondins de bois empilés.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [7]}], sources: [*A]}
+  - {id: immo:c:mur_brique_pleine, label: brique pleine, est_un: immo:c:materiau_structure_mur, definition: "Mur en briques pleines simples, ou doubles avec lame d'air.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [8, 9]}], sources: [*A]}
+  - {id: immo:c:mur_brique_creuse, label: brique creuse, est_un: immo:c:materiau_structure_mur, definition: "Mur en briques creuses de terre cuite (hors brique alvéolaire / monomur).", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [10]}], sources: [*A]}
+  - {id: immo:c:mur_brique_alveolaire, label: brique alvéolaire (monomur), est_un: immo:c:materiau_structure_mur, definition: "Brique de terre cuite à alvéoles fines, à performance thermique renforcée.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [15]}], sources: [*A]}
+  - {id: immo:c:mur_bloc_beton_plein, label: bloc béton plein, est_un: immo:c:materiau_structure_mur, definition: "Mur en blocs (agglomérés) de béton pleins.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [11]}], sources: [*A]}
+  - {id: immo:c:mur_bloc_beton_creux, label: bloc béton creux (parpaing), est_un: immo:c:materiau_structure_mur, definition: "Mur en blocs de béton creux, couramment appelés parpaings.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [12]}], sources: [*A, *K]}
+  - {id: immo:c:mur_beton_banche, label: béton banché, est_un: immo:c:materiau_structure_mur, definition: "Mur en béton coulé en place dans des banches.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [13]}], sources: [*A]}
+  - {id: immo:c:mur_beton_machefer, label: béton de mâchefer, est_un: immo:c:materiau_structure_mur, definition: "Mur en béton dont le granulat est du mâchefer (résidu de combustion), fréquent dans le bâti ancien.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [14]}], sources: [*A]}
+  - {id: immo:c:mur_beton_cellulaire, label: béton cellulaire, est_un: immo:c:materiau_structure_mur, definition: "Mur en blocs de béton cellulaire ; la méthode distingue avant / à partir de 2013.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [16, 17]}], sources: [*A]}
+  - {id: immo:c:mur_ossature_bois, label: ossature bois, est_un: immo:c:materiau_structure_mur, definition: "Mur à ossature bois, avec isolant en remplissage (selon période), remplissage tout venant ou sans remplissage.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [18, 24, 25, 26, 27]}], sources: [*A]}
+  - {id: immo:c:mur_sandwich, label: mur sandwich béton/isolant/béton, est_un: immo:c:materiau_structure_mur, definition: "Mur béton/isolant/béton sans isolation rapportée.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [19]}], sources: [*A]}
+  - {id: immo:c:mur_autre_ancien, label: autre matériau traditionnel ancien, est_un: immo:c:materiau_structure_mur, definition: "Matériau traditionnel ancien non répertorié (ex. meulière selon le guide).", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [21]}], sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.85 (liste des valeurs possibles, dont meulières)"}]}
+  - {id: immo:c:mur_materiau_autre, label: autre matériau (récent ou non répertorié), est_un: immo:c:materiau_structure_mur, definition: "Matériau innovant récent ou non répertorié.", mapping: [{referentiel: ademe.materiaux_structure_mur, codes: [22, 23]}], sources: [*A]}
+
+  # --- Planchers / plafonds (systèmes constructifs)
+  - {id: immo:c:dalle_beton, label: dalle béton, est_un: immo:c:systeme_constructif, definition: "Plancher ou plafond en béton armé coulé.", mapping: [{referentiel: ademe.type_plancher_bas, codes: [9]}, {referentiel: ademe.type_plancher_haut, codes: [8]}], sources: [*A]}
+  - {id: immo:c:entrevous_poutrelles, label: poutrelles et entrevous (hourdis), est_un: immo:c:systeme_constructif, definition: "Plancher lourd à poutrelles béton et entrevous terre cuite ou béton (hourdis).", mapping: [{referentiel: ademe.type_plancher_bas, codes: [11]}, {referentiel: ademe.type_plancher_haut, codes: [11]}], sources: [*A, *K]}
+  - {id: immo:c:entrevous_isolant, label: entrevous isolants, est_un: immo:c:systeme_constructif, definition: "Plancher à poutrelles avec entrevous en matériau isolant (polystyrène).", mapping: [{referentiel: ademe.type_plancher_bas, codes: [12]}], sources: [*A]}
+  - {id: immo:c:solives_bois, label: solives bois, est_un: immo:c:systeme_constructif, definition: "Plancher ou plafond porté par des solives en bois.", mapping: [{referentiel: ademe.type_plancher_bas, codes: [4, 10]}, {referentiel: ademe.type_plancher_haut, codes: [4, 9, 10]}], sources: [*A]}
+  - {id: immo:c:solives_metalliques, label: solives métalliques, est_un: immo:c:systeme_constructif, definition: "Plancher ou plafond porté par des profilés métalliques.", mapping: [{referentiel: ademe.type_plancher_bas, codes: [3, 5]}, {referentiel: ademe.type_plancher_haut, codes: [3, 5, 6]}], sources: [*A]}
+  - {id: immo:c:voutains, label: voûtains, est_un: immo:c:systeme_constructif, definition: "Petites voûtes en briques ou moellons entre solives métalliques, typiques du bâti ancien.", mapping: [{referentiel: ademe.type_plancher_bas, codes: [7, 8]}], sources: [*A]}
+  - {id: immo:c:bardeaux_remplissage, label: bardeaux et remplissage, est_un: immo:c:systeme_constructif, definition: "Plancher constitué de bardeaux et d'un remplissage.", mapping: [{referentiel: ademe.type_plancher_bas, codes: [6]}, {referentiel: ademe.type_plancher_haut, codes: [7]}], sources: [*A]}
+  - {id: immo:c:plafond_plaque_platre, label: plafond en plaque de plâtre, est_un: immo:c:systeme_constructif, definition: "Plafond suspendu ou fixé en plaques de plâtre.", mapping: [{referentiel: ademe.type_plancher_haut, codes: [14]}], sources: [*A]}
+
+  # --- Revêtements extérieurs (indices visuels)
+  - {id: immo:c:enduit, label: enduit, est_un: immo:c:materiau, definition: "Revêtement mince de façade ; peut masquer le matériau du mur (rechercher des indices).", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.85 (vérifier si une face est recouverte par un enduit)"}]}
+  - {id: immo:c:bardage, label: bardage, est_un: immo:c:materiau, definition: "Revêtement extérieur rapporté (bois, composite, métal) ; souvent associé à une isolation par l'extérieur, à vérifier.", sources: [*K], validation: hypothese}
+
+  # --- Isolation
+  - id: immo:c:isolation_thermique
+    label: isolation thermique
+    est_un: immo:c:entite
+    definition: "Couche de matériau isolant destinée à réduire les déperditions d'une paroi."
+    relations: [{type: utilise_isolant, cible: immo:c:isolant, cardinalite: "0..n"}]
+    proprietes: [{nom: epaisseur, type: nombre, unite: cm}, {nom: resistance_thermique, type: nombre, unite: m2.K/W}, {nom: annee, type: annee}]
+    sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "ZOOM sur l'isolation des éléments de l'enveloppe p.57-60"}]
+  - {id: immo:c:iti, label: isolation thermique par l'intérieur (ITI), est_un: immo:c:isolation_thermique, definition: "Isolant posé sur la face intérieure de la paroi.", mapping: [{referentiel: ademe.type_isolation, codes: [3]}], sources: [*A]}
+  - {id: immo:c:ite, label: isolation thermique par l'extérieur (ITE), est_un: immo:c:isolation_thermique, definition: "Isolant posé sur la face extérieure de la paroi (sous enduit ou bardage).", mapping: [{referentiel: ademe.type_isolation, codes: [4]}], sources: [*A]}
+  - {id: immo:c:itr, label: isolation thermique répartie (ITR), est_un: immo:c:isolation_thermique, definition: "Isolation assurée par le matériau de structure lui-même (béton cellulaire, brique alvéolaire…).", mapping: [{referentiel: ademe.type_isolation, codes: [5]}], sources: [*A, *K]}
+  - {id: immo:c:isolation_mixte, label: isolation combinée (ITI+ITE, ITI+ITR, ITE+ITR), est_un: immo:c:isolation_thermique, definition: "Combinaison de deux modes d'isolation sur une même paroi.", mapping: [{referentiel: ademe.type_isolation, codes: [6, 7, 8]}], sources: [*A]}
+  - {id: immo:c:isolation_type_inconnu, label: isolé, type d'isolation inconnu, est_un: immo:c:isolation_thermique, definition: "Paroi reconnue isolée sans que la position de l'isolant soit connue.", mapping: [{referentiel: ademe.type_isolation, codes: [9]}], sources: [*A]}
+  - {id: immo:c:absence_isolation, label: non isolé, est_un: immo:c:entite, definition: "Constat d'absence d'isolation sur une paroi.", mapping: [{referentiel: ademe.type_isolation, codes: [2]}], sources: [*A]}
+  - {id: immo:c:isolation_inconnue, label: isolation inconnue, est_un: immo:c:entite, definition: "Présence ou absence d'isolation non déterminable ; la méthode applique alors des valeurs par défaut selon la période.", mapping: [{referentiel: ademe.type_isolation, codes: [1]}], sources: [*A, {id: src:ademe-observatoire-dpe, ref: "enum_tables periode_construction (colonnes defaut_*_enum_type_isolation_id)"}]}
+  - {id: immo:c:isolation_combles_soufflee, label: isolant soufflé (en vrac), est_un: immo:c:isolation_thermique, definition: "Isolant en vrac projeté sur le plancher des combles perdus.", sources: [*K]}
+  - {id: immo:c:isolation_sous_face, label: isolation en sous-face de plancher, est_un: immo:c:isolation_thermique, definition: "Isolant fixé sous un plancher bas, depuis le sous-sol, le garage ou le vide sanitaire.", sources: [*K]}
+  - {id: immo:c:complexe_doublage_isolant, label: complexe de doublage isolant, est_un: immo:c:iti, definition: "Panneau associant une plaque de plâtre et un isolant, collé ou fixé sur la face intérieure du mur.", sources: [*K]}
+
+  # --- Isolants
+  - {id: immo:c:isolant, label: isolant thermique, est_un: immo:c:materiau, definition: "Matériau de faible conductivité thermique utilisé pour isoler.", sources: [*K]}
+  - {id: immo:c:laine_minerale, label: laine minérale, est_un: immo:c:isolant, definition: "Isolant fibreux minéral (laine de verre ou laine de roche).", sources: [*K]}
+  - {id: immo:c:laine_de_verre, label: laine de verre, est_un: immo:c:laine_minerale, definition: "Laine minérale fabriquée à partir de verre fondu.", sources: [*K]}
+  - {id: immo:c:laine_de_roche, label: laine de roche, est_un: immo:c:laine_minerale, definition: "Laine minérale fabriquée à partir de roche volcanique fondue.", sources: [*K]}
+  - {id: immo:c:polystyrene_expanse, label: polystyrène expansé (PSE), est_un: immo:c:isolant, definition: "Isolant alvéolaire blanc en billes moulées.", sources: [*K]}
+  - {id: immo:c:polystyrene_extrude, label: polystyrène extrudé (XPS), est_un: immo:c:isolant, definition: "Isolant alvéolaire extrudé à cellules fermées, souvent coloré.", sources: [*K]}
+  - {id: immo:c:polyurethane, label: polyuréthane (PUR / PIR), est_un: immo:c:isolant, definition: "Mousse alvéolaire à très faible conductivité, en panneaux ou projetée.", sources: [*K]}
+  - {id: immo:c:ouate_de_cellulose, label: ouate de cellulose, est_un: immo:c:isolant, definition: "Isolant biosourcé issu de papier recyclé, souvent soufflé.", sources: [*K]}
+  - {id: immo:c:fibre_de_bois, label: fibre de bois, est_un: immo:c:isolant, definition: "Isolant biosourcé en panneaux ou en vrac.", sources: [*K]}
+  - {id: immo:c:liege, label: liège, est_un: immo:c:isolant, definition: "Isolant biosourcé expansé en panneaux.", sources: [*K]}
+  - {id: immo:c:chanvre, label: chanvre, est_un: immo:c:isolant, definition: "Isolant biosourcé (laine ou béton de chanvre).", sources: [*K]}
+  - {id: immo:c:laine_de_mouton, label: laine de mouton, est_un: immo:c:isolant, definition: "Isolant fibreux d'origine animale.", sources: [*K]}
+  - {id: immo:c:isolant_mince_reflechissant, label: isolant mince réfléchissant (multicouche), est_un: immo:c:isolant, definition: "Produit mince multicouche à films réfléchissants ; performance à justifier par document.", sources: [*K], validation: hypothese}
+
+  # --- Doublage
+  - {id: immo:c:doublage, label: doublage, est_un: immo:c:entite, definition: "Paroi légère intérieure accolée à un mur, avec ou sans lame d'air ; peut améliorer le U du mur.", mapping: [{referentiel: ademe.type_doublage, codes: [1, 2, 3, 4, 5]}], sources: [*A, {id: src:mte-notice-dpe, ref: "Doublage des murs (arrêté du 8 octobre 2021)"}]}
+  - {id: immo:c:doublage_plaque_platre, label: doublage en plaque de plâtre, est_un: immo:c:doublage, definition: "Doublage en plaques de plâtre sur ossature ou collées.", mapping: [{referentiel: ademe.type_doublage, codes: [5]}], sources: [*A, *K]}
+  - {id: immo:c:doublage_brique_platriere, label: doublage en brique plâtrière, est_un: immo:c:doublage, definition: "Contre-cloison en briques plâtrières, fréquente avant les années 1980.", mapping: [{referentiel: ademe.type_doublage, codes: [5]}], sources: [*A, *K]}
+  - {id: immo:c:lame_air, label: lame d'air, est_un: immo:c:entite, definition: "Espace d'air entre deux couches (doublage / mur, verres d'un vitrage) ; seuil de 15 mm dans la nomenclature doublage.", mapping: [{referentiel: ademe.type_doublage, codes: [3, 4]}], sources: [*A]}
+
+  # --- Ponts thermiques
+  - id: immo:c:pont_thermique
+    label: pont thermique
+    est_un: immo:c:entite
+    definition: "Zone linéaire de déperdition accrue à la jonction de deux parois ; relevé par sa longueur et le type de liaison (mettre 0 si absent)."
+    relations: [{type: relie, cible: immo:c:paroi, cardinalite: "2..2"}]
+    proprietes: [{nom: type_liaison, type: enum, nomenclature: immo:n:ademe.type_liaison}, {nom: longueur, type: nombre, unite: m}]
+    sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84 (ponts thermiques : longueurs, jonctions)"}, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.4"}]
+    validation: verifie_source
+  - {id: immo:c:pt_plancher_bas_mur, label: liaison plancher bas / mur, est_un: immo:c:pont_thermique, definition: "Pont thermique à la jonction plancher bas / mur extérieur.", mapping: [{referentiel: ademe.type_liaison, codes: [1]}], sources: [*A]}
+  - {id: immo:c:pt_plancher_intermediaire_mur, label: liaison plancher intermédiaire / mur, est_un: immo:c:pont_thermique, definition: "Pont thermique au droit d'un plancher intermédiaire lourd.", mapping: [{referentiel: ademe.type_liaison, codes: [2]}], sources: [*A]}
+  - {id: immo:c:pt_plancher_haut_mur, label: liaison plancher haut / mur, est_un: immo:c:pont_thermique, definition: "Pont thermique à la jonction plancher haut lourd / mur.", mapping: [{referentiel: ademe.type_liaison, codes: [3]}], sources: [*A]}
+  - {id: immo:c:pt_refend_mur, label: liaison refend / mur, est_un: immo:c:pont_thermique, definition: "Pont thermique à la jonction d'un mur de refend et d'un mur extérieur.", mapping: [{referentiel: ademe.type_liaison, codes: [4]}], sources: [*A]}
+  - {id: immo:c:pt_menuiserie_mur, label: liaison menuiserie / mur, est_un: immo:c:pont_thermique, definition: "Pont thermique au pourtour d'une menuiserie ; dépend du type de pose, de la largeur du dormant et du retour d'isolant.", mapping: [{referentiel: ademe.type_liaison, codes: [5]}], sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.84 (type de pose, largeur du dormant 5/10 cm, retour d'isolant)"}]}
+  - {id: immo:c:retour_isolant, label: retour d'isolant, est_un: immo:c:entite, definition: "Prolongement de l'isolant dans le tableau de la baie, réduisant le pont thermique menuiserie / mur.", sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84"}], validation: verifie_source}

@@ -1,0 +1,62 @@
+{
+ "id": "immo:n:ademe.periode_isolation",
+ "label": "Période d'isolation",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « periode_isolation » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "periode_isolation",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "avant 1948"
+  },
+  {
+   "code": 2,
+   "label": "1948-1974"
+  },
+  {
+   "code": 3,
+   "label": "1975-1977"
+  },
+  {
+   "code": 4,
+   "label": "1978-1982"
+  },
+  {
+   "code": 5,
+   "label": "1983-1988"
+  },
+  {
+   "code": 6,
+   "label": "1989-2000"
+  },
+  {
+   "code": 7,
+   "label": "2001-2005"
+  },
+  {
+   "code": 8,
+   "label": "2006-2012"
+  },
+  {
+   "code": 9,
+   "label": "2013-2021"
+  },
+  {
+   "code": 10,
+   "label": "après 2021"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille periode_isolation"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

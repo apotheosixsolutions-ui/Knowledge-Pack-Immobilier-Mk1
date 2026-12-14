@@ -1,0 +1,319 @@
+{
+ "id": "immo:n:ademe.type_ventilation",
+ "label": "Type de ventilation",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_ventilation » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_ventilation",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Aération par ouverture des fenêtres",
+   "metadonnees": {
+    "categorie_open_data": "Aération par ouverture des fenêtres"
+   }
+  },
+  {
+   "code": 2,
+   "label": "Ventilation par entrées d'air hautes et basses",
+   "metadonnees": {
+    "categorie_open_data": "Ventilation par entrées d'air hautes et basses"
+   }
+  },
+  {
+   "code": 3,
+   "label": "VMC SF Auto réglable avant 1982",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4",
+    "categorie_open_data": "VMC SF autoréglable"
+   }
+  },
+  {
+   "code": 4,
+   "label": "VMC SF Auto réglable de 1982 à 2000",
+   "metadonnees": {
+    "periode_construction": "5|6",
+    "categorie_open_data": "VMC SF autoréglable"
+   }
+  },
+  {
+   "code": 5,
+   "label": "VMC SF Auto réglable de 2001 à 2012",
+   "metadonnees": {
+    "periode_construction": "7|8",
+    "categorie_open_data": "VMC SF autoréglable"
+   }
+  },
+  {
+   "code": 6,
+   "label": "VMC SF Auto réglable après 2012",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "VMC SF autoréglable"
+   }
+  },
+  {
+   "code": 7,
+   "label": "VMC SF Hygro A avant 2001",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6",
+    "categorie_open_data": "VMC SF hygro A"
+   }
+  },
+  {
+   "code": 8,
+   "label": "VMC SF Hygro A de 2001 à 2012",
+   "metadonnees": {
+    "periode_construction": "7|8",
+    "categorie_open_data": "VMC SF hygro A"
+   }
+  },
+  {
+   "code": 9,
+   "label": "VMC SF Hygro A après 2012",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "VMC SF hygro A"
+   }
+  },
+  {
+   "code": 10,
+   "label": "VMC SF Gaz avant 2001",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6",
+    "categorie_open_data": "VMC SF Gaz"
+   }
+  },
+  {
+   "code": 11,
+   "label": "VMC SF Gaz de 2001 à 2012",
+   "metadonnees": {
+    "periode_construction": "7|8",
+    "categorie_open_data": "VMC SF Gaz"
+   }
+  },
+  {
+   "code": 12,
+   "label": "VMC SF Gaz après 2012",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "VMC SF Gaz"
+   }
+  },
+  {
+   "code": 13,
+   "label": "VMC SF Hygro B avant 2001",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6",
+    "categorie_open_data": "VMC SF Hygro B"
+   }
+  },
+  {
+   "code": 14,
+   "label": "VMC SF Hygro B de 2001 à 2012",
+   "metadonnees": {
+    "periode_construction": "7|8",
+    "categorie_open_data": "VMC SF Hygro B"
+   }
+  },
+  {
+   "code": 15,
+   "label": "VMC SF Hygro B après 2012",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "VMC SF Hygro B"
+   }
+  },
+  {
+   "code": 16,
+   "label": "VMC Basse pression Auto-réglable",
+   "metadonnees": {
+    "categorie_open_data": "VMC Basse pression Auto-réglable"
+   }
+  },
+  {
+   "code": 17,
+   "label": "VMC Basse pression Hygro A",
+   "metadonnees": {
+    "categorie_open_data": "VMC Basse pression Hygro A"
+   }
+  },
+  {
+   "code": 18,
+   "label": "VMC Basse pression Hygro B",
+   "metadonnees": {
+    "categorie_open_data": "VMC Basse pression Hygro B"
+   }
+  },
+  {
+   "code": 19,
+   "label": "VMC DF individuelle avec échangeur avant 2013",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6|7|8",
+    "categorie_open_data": "VMC DF individuelle"
+   }
+  },
+  {
+   "code": 20,
+   "label": "VMC DF individuelle avec échangeur à partir de 2013",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "VMC DF individuelle"
+   }
+  },
+  {
+   "code": 21,
+   "label": "VMC DF collective avec échangeur avant 2013",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6|7|8",
+    "categorie_open_data": "VMC DF collective"
+   }
+  },
+  {
+   "code": 22,
+   "label": "VMC DF collective avec échangeur à partir de 2013",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "VMC DF collective"
+   }
+  },
+  {
+   "code": 23,
+   "label": "VMC DF sans échangeur avant 2013",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6|7|8",
+    "categorie_open_data": "VMC DF individuelle"
+   }
+  },
+  {
+   "code": 24,
+   "label": "VMC DF sans échangeur après 2012",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "VMC DF individuelle"
+   }
+  },
+  {
+   "code": 25,
+   "label": "Ventilation naturelle par conduit",
+   "metadonnees": {
+    "categorie_open_data": "Ventilation naturelle par conduit"
+   }
+  },
+  {
+   "code": 26,
+   "label": "Ventilation hybride avant 2001",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6",
+    "categorie_open_data": "Ventilation hybride"
+   }
+  },
+  {
+   "code": 27,
+   "label": "Ventilation hybride de 2001 à 2012",
+   "metadonnees": {
+    "periode_construction": "7|8",
+    "categorie_open_data": "Ventilation hybride"
+   }
+  },
+  {
+   "code": 28,
+   "label": "Ventilation hybride après 2012",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "Ventilation hybride"
+   }
+  },
+  {
+   "code": 29,
+   "label": "Ventilation hybride avec entrées d'air hygro avant 2001",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6",
+    "categorie_open_data": "Ventilation hybride"
+   }
+  },
+  {
+   "code": 30,
+   "label": "Ventilation hybride avec entrées d'air hygro de 2001 à 2012",
+   "metadonnees": {
+    "periode_construction": "7|8",
+    "categorie_open_data": "Ventilation hybride"
+   }
+  },
+  {
+   "code": 31,
+   "label": "Ventilation hybride avec entrées d'air hygro après 2012",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "Ventilation hybride"
+   }
+  },
+  {
+   "code": 32,
+   "label": "Ventilation mécanique sur conduit existant avant 2013",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6|7|8",
+    "categorie_open_data": "Ventilation mécanique sur conduit existant"
+   }
+  },
+  {
+   "code": 33,
+   "label": "Ventilation mécanique sur conduit existant à partir de 2013",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "Ventilation mécanique sur conduit existant"
+   }
+  },
+  {
+   "code": 34,
+   "label": "Ventilation naturelle par conduit avec entrées d'air hygro",
+   "metadonnees": {
+    "categorie_open_data": "Ventilation naturelle par conduit"
+   }
+  },
+  {
+   "code": 35,
+   "label": "Puits climatique sans échangeur avant 2013",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6|7|8",
+    "categorie_open_data": "Puits climatique"
+   }
+  },
+  {
+   "code": 36,
+   "label": "Puits climatique sans échangeur à partir de 2013",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "Puits climatique"
+   }
+  },
+  {
+   "code": 37,
+   "label": "Puits climatique avec échangeur avant 2013",
+   "metadonnees": {
+    "periode_construction": "1|2|3|4|5|6|7|8",
+    "categorie_open_data": "Puits climatique"
+   }
+  },
+  {
+   "code": 38,
+   "label": "Puits climatique avec échangeur à partir de 2013",
+   "metadonnees": {
+    "periode_construction": "9|10",
+    "categorie_open_data": "Puits climatique"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_ventilation"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

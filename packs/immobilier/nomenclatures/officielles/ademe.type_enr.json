@@ -1,0 +1,50 @@
+{
+ "id": "immo:n:ademe.type_enr",
+ "label": "Production d'électricité renouvelable",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_enr » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_enr",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Solaire Photovoltaïque"
+  },
+  {
+   "code": 2,
+   "label": "Eolien"
+  },
+  {
+   "code": 3,
+   "label": "Solaire Photovoltaïque + Eolien"
+  },
+  {
+   "code": 4,
+   "label": "Cogénération"
+  },
+  {
+   "code": 5,
+   "label": "Solaire photovoltaïque + Cogénération"
+  },
+  {
+   "code": 6,
+   "label": "Eolien + Cogénération"
+  },
+  {
+   "code": 7,
+   "label": "Solaire photovoltaïque + Eolien + Cogénération"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_enr"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

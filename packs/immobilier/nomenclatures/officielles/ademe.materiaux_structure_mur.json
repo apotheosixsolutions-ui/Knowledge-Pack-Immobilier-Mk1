@@ -1,0 +1,254 @@
+{
+ "id": "immo:n:ademe.materiaux_structure_mur",
+ "label": "Matériau de structure des murs",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « materiaux_structure_mur » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "materiaux_structure_mur",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Inconnu",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1
+   }
+  },
+  {
+   "code": 2,
+   "label": "Murs en pierre de taille et moellons constitué d'un seul matériaux",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1
+   }
+  },
+  {
+   "code": 3,
+   "label": "Murs en pierre de taille et moellons avec remplissage tout venant",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1
+   }
+  },
+  {
+   "code": 4,
+   "label": "Murs en pisé ou béton de terre stabilisé (à partir d'argile crue)",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1
+   }
+  },
+  {
+   "code": 5,
+   "label": "Murs en pan de bois sans remplissage tout venant",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 6,
+   "label": "Murs en pan de bois avec remplissage tout venant",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 7,
+   "label": "Murs bois (rondin)",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 8,
+   "label": "Murs en briques pleines simples",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1,
+    "paroi_lourde_epaisseur": 12
+   }
+  },
+  {
+   "code": 9,
+   "label": "Murs en briques pleines doubles avec lame d'air",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1,
+    "paroi_lourde_epaisseur": 12
+   }
+  },
+  {
+   "code": 10,
+   "label": "Murs en briques creuses",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1
+   }
+  },
+  {
+   "code": 11,
+   "label": "Murs en blocs de béton pleins",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1,
+    "paroi_lourde_epaisseur": 8
+   }
+  },
+  {
+   "code": 12,
+   "label": "Murs en blocs de béton creux",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1,
+    "paroi_lourde_epaisseur": 12
+   }
+  },
+  {
+   "code": 13,
+   "label": "Murs en béton banché",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1,
+    "paroi_lourde_epaisseur": 8
+   }
+  },
+  {
+   "code": 14,
+   "label": "Murs en béton de mâchefer",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1,
+    "paroi_lourde_epaisseur": 12
+   }
+  },
+  {
+   "code": 15,
+   "label": "Brique terre cuite alvéolaire",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1
+   }
+  },
+  {
+   "code": 16,
+   "label": "Béton cellulaire avant 2013",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1
+   }
+  },
+  {
+   "code": 17,
+   "label": "Béton cellulaire à partir de 2013",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1
+   }
+  },
+  {
+   "code": 18,
+   "label": "Murs en ossature bois avec isolant en remplissage ≥ 2006",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 19,
+   "label": "Murs sandwich béton/isolant/béton (sans isolation rapportée)",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1,
+    "paroi_lourde": 1
+   }
+  },
+  {
+   "code": 20,
+   "label": "Cloison de plâtre",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 1
+   }
+  },
+  {
+   "code": 21,
+   "label": "Autre matériau traditionel ancien",
+   "metadonnees": {
+    "hors_methode": 1,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 22,
+   "label": "Autre matériau innovant récent",
+   "metadonnees": {
+    "hors_methode": 1,
+    "calcul_pont_thermique_baie": 1
+   }
+  },
+  {
+   "code": 23,
+   "label": "Autre matériau non répertorié",
+   "metadonnees": {
+    "hors_methode": 1,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 24,
+   "label": "Murs en ossature bois avec isolant en remplissage 2001-2005",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 25,
+   "label": "Murs en ossature bois sans remplissage",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 26,
+   "label": "Murs en ossature bois avec isolant en remplissage <2001",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  },
+  {
+   "code": 27,
+   "label": "Murs en ossature bois avec remplissage tout venant",
+   "metadonnees": {
+    "hors_methode": 0,
+    "calcul_pont_thermique_baie": 0
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille materiaux_structure_mur"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "immo:n:ademe.bouclage_reseau_ecs",
+ "label": "Bouclage du réseau d'ECS",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « bouclage_reseau_ecs » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "bouclage_reseau_ecs",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "réseau d'ECS non bouclé"
+  },
+  {
+   "code": 2,
+   "label": "réseau d'ECS bouclé"
+  },
+  {
+   "code": 3,
+   "label": "réseau d'ECS avec présence d'un traceur chauffant"
+  },
+  {
+   "code": 4,
+   "label": "réseau d'ECS avec module thermique d'appartement (MTA)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille bouclage_reseau_ecs"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

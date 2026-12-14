@@ -1,0 +1,165 @@
+{
+ "id": "immo:n:ademe.type_porte",
+ "label": "Type de porte",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_porte » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_porte",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Porte simple en bois Porte opaque pleine",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en bois",
+    "type de porte": "Porte opaque pleine",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 2,
+   "label": "Porte simple en bois Porte avec moins de 30% de vitrage simple",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en bois",
+    "type de porte": "Porte avec moins de 30% de vitrage simple",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 3,
+   "label": "Porte simple en bois Porte avec 30-60% de vitrage simple",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en bois",
+    "type de porte": "Porte avec 30-60% de vitrage simple",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 4,
+   "label": "Porte simple en bois Porte avec double vitrage",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en bois",
+    "type de porte": "Porte avec double vitrage",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 5,
+   "label": "Porte simple en PVC Porte opaque pleine",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en PVC",
+    "type de porte": "Porte opaque pleine",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 6,
+   "label": "Porte simple en PVC Porte avec moins de 30% de vitrage simple",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en PVC",
+    "type de porte": "Porte avec moins de 30% de vitrage simple",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 7,
+   "label": "Porte simple en PVC Porte avec 30-60% de vitrage simple",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en PVC",
+    "type de porte": "Porte avec 30-60% de vitrage simple",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 8,
+   "label": "Porte simple en PVC Porte avec double vitrage",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en PVC",
+    "type de porte": "Porte avec double vitrage",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 9,
+   "label": "Porte simple en métal Porte opaque pleine",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en métal",
+    "type de porte": "Porte opaque pleine",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 10,
+   "label": "Porte simple en métal Porte avec vitrage simple",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en métal",
+    "type de porte": "Porte avec vitrage simple",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 11,
+   "label": "Porte simple en métal Porte avec moins de 30% de double vitrage",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en métal",
+    "type de porte": "Porte avec moins de 30% de double vitrage",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 12,
+   "label": "Porte simple en métal Porte avec 30-60% de double vitrage",
+   "metadonnees": {
+    "nature de la menuiserie": "Porte simple en métal",
+    "type de porte": "Porte avec 30-60% de double vitrage",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 13,
+   "label": "Toute menuiserie Porte opaque pleine isolée",
+   "metadonnees": {
+    "nature de la menuiserie": "Toute menuiserie",
+    "type de porte": "Porte opaque pleine isolée",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 14,
+   "label": "Toute menuiserie Porte précédée d’un SAS",
+   "metadonnees": {
+    "nature de la menuiserie": "Toute menuiserie",
+    "type de porte": "Porte précédée d’un SAS",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 15,
+   "label": "Toute menuiserie Porte isolée avec double vitrage",
+   "metadonnees": {
+    "nature de la menuiserie": "Toute menuiserie",
+    "type de porte": "Porte isolée avec double vitrage",
+    "hors_methode": 0
+   }
+  },
+  {
+   "code": 16,
+   "label": "autre type de porte",
+   "metadonnees": {
+    "type de porte": "autre type de porte",
+    "hors_methode": 1
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_porte"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

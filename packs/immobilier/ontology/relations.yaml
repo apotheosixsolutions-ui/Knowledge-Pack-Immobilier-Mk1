@@ -1,0 +1,25 @@
+# Types de relations de l'ontologie. La hiérarchie (est_un) est portée par le champ « est_un » des concepts.
+# domaine / portee : concepts (ou leurs descendants) autorisés comme source / cible.
+relations:
+  - {id: contient, label: contient, inverse: est_contenu_dans, domaine: [immo:c:batiment, immo:c:logement, immo:c:niveau, immo:c:piece], portee: [immo:c:logement, immo:c:niveau, immo:c:local, immo:c:equipement], definition: "Inclusion spatiale ou fonctionnelle (un bâtiment contient des logements, un logement contient des pièces)."}
+  - {id: delimite_par, label: est délimité par, inverse: delimite, domaine: [immo:c:local, immo:c:logement], portee: [immo:c:paroi], definition: "Une paroi sépare le local d'un autre espace."}
+  - {id: adjacent_a, label: donne sur, inverse: borde, domaine: [immo:c:paroi], portee: [immo:c:espace_adjacent], definition: "Espace situé de l'autre côté de la paroi (extérieur, local non chauffé, terre-plein…). Équivaut à l'adjacence du modèle ADEME."}
+  - {id: constitue_de, label: est constitué de, domaine: [immo:c:paroi, immo:c:menuiserie, immo:c:couverture], portee: [immo:c:materiau, immo:c:systeme_constructif], definition: "Matériau ou système constructif principal de l'élément."}
+  - {id: isole_par, label: est isolé par, domaine: [immo:c:paroi], portee: [immo:c:isolation_thermique], definition: "Isolation thermique rapportée ou intégrée à la paroi."}
+  - {id: utilise_isolant, label: utilise l'isolant, domaine: [immo:c:isolation_thermique], portee: [immo:c:isolant], definition: "Matériau isolant mis en œuvre."}
+  - {id: double_par, label: est doublé par, domaine: [immo:c:mur], portee: [immo:c:doublage], definition: "Doublage intérieur d'un mur."}
+  - {id: integre, label: intègre, inverse: est_integre_a, domaine: [immo:c:paroi_opaque], portee: [immo:c:baie, immo:c:porte], definition: "Une paroi opaque porte des baies ou des portes."}
+  - {id: possede_vitrage, label: possède le vitrage, domaine: [immo:c:baie, immo:c:porte], portee: [immo:c:vitrage], definition: "Vitrage équipant la baie (peut être multiple : double fenêtre)."}
+  - {id: possede_menuiserie, label: possède la menuiserie, domaine: [immo:c:baie, immo:c:porte], portee: [immo:c:menuiserie], definition: "Cadre (dormant et ouvrants) de la baie."}
+  - {id: protege_par, label: est protégé par, domaine: [immo:c:baie], portee: [immo:c:fermeture, immo:c:masque], definition: "Fermeture ou masque solaire associé à la baie."}
+  - {id: oriente_vers, label: est orienté vers, domaine: [immo:c:paroi, immo:c:capteur_solaire], portee: [immo:c:orientation], definition: "Orientation de la face extérieure."}
+  - {id: relie, label: relie, domaine: [immo:c:pont_thermique], portee: [immo:c:paroi], definition: "Parois dont la jonction constitue le pont thermique."}
+  - {id: utilise_energie, label: utilise l'énergie, domaine: [immo:c:generateur, immo:c:installation], portee: [immo:c:energie], definition: "Énergie consommée par un générateur."}
+  - {id: alimente, label: alimente, domaine: [immo:c:generateur, immo:c:installation], portee: [immo:c:emetteur, immo:c:installation, immo:c:ballon_stockage], definition: "Transfert de chaleur ou de froid d'un générateur vers un émetteur / stockage."}
+  - {id: dessert, label: dessert, domaine: [immo:c:installation, immo:c:systeme_ventilation, immo:c:emetteur], portee: [immo:c:logement, immo:c:piece, immo:c:batiment], definition: "Locaux couverts par une installation."}
+  - {id: regule_par, label: est régulé par, domaine: [immo:c:installation, immo:c:emetteur, immo:c:generateur], portee: [immo:c:organe_regulation], definition: "Dispositif de régulation ou de programmation."}
+  - {id: assure_usage, label: assure l'usage, domaine: [immo:c:generateur, immo:c:installation], portee: [immo:c:usage_energetique], definition: "Usage couvert : chauffage, ECS, refroidissement, ventilation, éclairage."}
+  - {id: situe_dans, label: est situé dans, domaine: [immo:c:equipement], portee: [immo:c:local, immo:c:espace_adjacent], definition: "Emplacement d'un équipement (volume chauffé ou non)."}
+  - {id: mesure_en, label: se mesure en, domaine: [immo:c:grandeur], portee: [immo:c:unite], definition: "Unité usuelle d'une grandeur."}
+  - {id: justifie_par, label: est justifié par, domaine: [immo:c:donnee_releve], portee: [immo:c:justificatif, immo:c:mode_obtention_donnee], definition: "Mode d'obtention ou document justifiant une donnée."}
+  - {id: porte_sur, label: porte sur, domaine: [immo:c:diagnostic_immobilier], portee: [immo:c:batiment, immo:c:logement], definition: "Objet d'un diagnostic."}

@@ -1,0 +1,3042 @@
+{
+ "id": "immo:n:ademe.type_generateur_ch",
+ "label": "Type de générateur de chauffage",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_generateur_ch » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_generateur_ch",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "PAC air/air installée avant 2008",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC air/air",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2007,
+    "vecteur_distribution": "air",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 2,
+   "label": "PAC air/air installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC air/air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "air",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 3,
+   "label": "PAC air/air installée entre 2015 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC air/air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "air",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 4,
+   "label": "PAC air/eau installée avant 2008",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2007,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 5,
+   "label": "PAC air/eau installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 6,
+   "label": "PAC air/eau installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 7,
+   "label": "PAC air/eau installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 8,
+   "label": "PAC eau/eau installée avant 2008",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2007,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 9,
+   "label": "PAC eau/eau installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 10,
+   "label": "PAC eau/eau installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 11,
+   "label": "PAC eau/eau installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 12,
+   "label": "PAC eau glycolée/eau installée avant 2008",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2007,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 13,
+   "label": "PAC eau glycolée/eau installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 14,
+   "label": "PAC eau glycolée/eau installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 15,
+   "label": "PAC eau glycolée/eau installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 16,
+   "label": "PAC géothermique installée avant 2008",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2007,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 17,
+   "label": "PAC géothermique installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 18,
+   "label": "PAC géothermique installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 19,
+   "label": "PAC géothermique installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 20,
+   "label": "Cuisinière installé avant 1990",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1989,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 21,
+   "label": "Foyer fermé installé avant 1990",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1989,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 22,
+   "label": "Poêle bûche installé avant 1990",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1989,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 23,
+   "label": "insert installé avant 1990",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1989,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 24,
+   "label": "Cuisinière installé entre 1990 et 2004",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2004,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 25,
+   "label": "Foyer fermé installé entre 1990 et 2004",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2004,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 26,
+   "label": "Poêle bûche installé entre 1990 et 2004",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2004,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 27,
+   "label": "insert installé entre 1990 et 2004",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2004,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 28,
+   "label": "Cuisinière installé à partir de 2005 sans label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 29,
+   "label": "Foyer fermé installé à partir de 2005 sans label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 30,
+   "label": "Poêle bûche installé à partir de 2005 sans label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 31,
+   "label": "insert installé à partir de 2005 sans label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 32,
+   "label": "Cuisinière installé installé de 2005 à 2006 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2006,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 33,
+   "label": "Foyer fermé installé installé de 2005 à 2006 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2006,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 34,
+   "label": "Poêle bûche installé installé de 2005 à 2006 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2006,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 35,
+   "label": "insert installé installé de 2005 à 2006 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2005,
+    "periode_installation_max": 2006,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 36,
+   "label": "Cuisinière installé installé de 2007 à 2017 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2007,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 37,
+   "label": "Foyer fermé installé installé de 2007 à 2017 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2007,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 38,
+   "label": "Poêle bûche installé installé de 2007 à 2017 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2007,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 39,
+   "label": "insert installé installé de 2007 à 2017 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2007,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 40,
+   "label": "Cuisinière installé installé à partir de 2018 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 41,
+   "label": "Foyer fermé installé installé à partir de 2018 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 42,
+   "label": "Poêle bûche installé installé à partir de 2018 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7|11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 43,
+   "label": "insert installé installé à partir de 2018 avec label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 44,
+   "label": "Poêle à granulés installée avant 2012 ou sans label flamme verte",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 45,
+   "label": "Poêle à granulés flamme verte installé entre 2012 et 2019",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2012,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 46,
+   "label": "Poêle à granulés flamme verte installé à partir de 2020",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 47,
+   "label": "Poêle fioul ou GPL ou charbon",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|9|10|11|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle fioul/GPL/charbon",
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 48,
+   "label": "poêle à bois bouilleur bûche installé avant 2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7",
+    "hors_methode": 0,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2011,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 49,
+   "label": "poêle à bois bouilleur bûche installé à partir de 2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|6|7",
+    "hors_methode": 0,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2012,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 50,
+   "label": "générateur à air chaud à combustion avant 2006",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Autres générateurs gaz",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2005,
+    "vecteur_distribution": "air",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 51,
+   "label": "générateur à air chaud à combustion standard a partir de 2006",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Autres générateurs gaz",
+    "periode_installation_min": 2006,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 52,
+   "label": "générateur à air chaud à combustion à condensation a partir de 2006",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Autres générateurs gaz",
+    "periode_installation_min": 2006,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 53,
+   "label": "radiateur à gaz indépendant ou autonome avant 2006",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,rpn,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|9|10|13",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Autres générateurs gaz",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2005,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 54,
+   "label": "radiateur à gaz indépendant ou autonome après 2006",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,rpn,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|9|10|13",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Autres générateurs gaz",
+    "periode_installation_min": 2006,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "aucun_ou_air",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 55,
+   "label": "Chaudière bois bûche avant 1978",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 56,
+   "label": "Chaudière bois bûche 1978-1994",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 57,
+   "label": "Chaudière bois bûche 1995-2003",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 58,
+   "label": "Chaudière bois bûche 2004-2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 59,
+   "label": "Chaudière bois bûche 2013-2017",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 60,
+   "label": "Chaudière bois bûche 2018-2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 61,
+   "label": "Chaudière bois bûche après 2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 62,
+   "label": "Chaudière bois plaquette avant 1978",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 63,
+   "label": "Chaudière bois plaquette 1978-1994",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 64,
+   "label": "Chaudière bois plaquette 1995-2003",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 65,
+   "label": "Chaudière bois plaquette 2004-2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 66,
+   "label": "Chaudière bois plaquette 2013-2017",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 67,
+   "label": "Chaudière bois plaquette 2018-2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 68,
+   "label": "Chaudière bois plaquette après 2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 69,
+   "label": "Chaudière bois granulés avant 1978",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 70,
+   "label": "Chaudière bois granulés 1978-1994",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 71,
+   "label": "Chaudière bois granulés 1995-2003",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 72,
+   "label": "Chaudière bois granulés 2004-2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 73,
+   "label": "Chaudière bois granulés 2013-2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 74,
+   "label": "Chaudière bois granulés 2020-2024",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2024,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 75,
+   "label": "Chaudière fioul classique avant 1970",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1969,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 76,
+   "label": "Chaudière fioul classique 1970-1975",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1970,
+    "periode_installation_max": 1975,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 77,
+   "label": "Chaudière fioul classique 1976-1980",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1976,
+    "periode_installation_max": 1980,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 78,
+   "label": "Chaudière fioul classique 1981-1990",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1990,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 79,
+   "label": "Chaudière fioul standard 1991-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 80,
+   "label": "Chaudière fioul standard après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 81,
+   "label": "Chaudière fioul basse température 1991-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 82,
+   "label": "Chaudière fioul basse température après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 83,
+   "label": "Chaudière fioul à condensation 1996-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 84,
+   "label": "Chaudière fioul à condensation après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 85,
+   "label": "Chaudière gaz classique avant 1981",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gaz classique",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1980,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 86,
+   "label": "Chaudière gaz classique 1981-1985",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gaz classique",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 87,
+   "label": "Chaudière gaz classique 1986-1990",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gaz classique",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 1990,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 88,
+   "label": "Chaudière gaz standard 1991-2000",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gaz classique",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 89,
+   "label": "Chaudière gaz standard 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gaz classique",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 90,
+   "label": "Chaudière gaz standard après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gaz classique",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 91,
+   "label": "Chaudière gaz basse température 1991-2000",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gaz basse température",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 92,
+   "label": "Chaudière gaz basse température 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gaz basse température",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 93,
+   "label": "Chaudière gaz basse température après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gaz basse température",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 94,
+   "label": "Chaudière gaz à condensation 1981-1985",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gaz à condensation",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 95,
+   "label": "Chaudière gaz à condensation 1986-2000",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gaz à condensation",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 2000,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 96,
+   "label": "Chaudière gaz à condensation 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gaz à condensation",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 97,
+   "label": "Chaudière gaz à condensation après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gaz à condensation",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 98,
+   "label": "Convecteur électrique NFC, NF** et NF***",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 99,
+   "label": "Panneau rayonnant électrique NFC, NF** et NF***",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 100,
+   "label": "radiateur électrique NFC, NF** et NF***",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 101,
+   "label": "Autres émetteurs à effet joule",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 102,
+   "label": "Plancher ou plafond rayonnant électrique avec régulation terminale",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 103,
+   "label": "Plancher ou plafond rayonnant électrique sans régulation terminale",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 104,
+   "label": "Radiateur électrique à accumulation",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 105,
+   "label": "convecteur bi-jonction",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Générateurs électriques à effet joule (Convecteurs/Radiateurs/Panneaux rayonnants)",
+    "vecteur_distribution": "aucun",
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 106,
+   "label": "Chaudière électrique",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière électrique",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 107,
+   "label": "Réseau de chaleur non isolé",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop",
+    "enum_type_energie_id": 8,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Réseau de chaleur",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 108,
+   "label": "Réseau de chaleur isolé",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop",
+    "enum_type_energie_id": 8,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Réseau de chaleur",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 109,
+   "label": "Chaudière(s) bois multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 110,
+   "label": "Chaudière(s) fioul multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 111,
+   "label": "Chaudière(s) gaz multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|9|10|13|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière gaz classique",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 112,
+   "label": "Pompe(s) à chaleur multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 113,
+   "label": "autre système à combustion gaz",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|9|10|13",
+    "hors_methode": 1,
+    "categorie_open_data": "Autres générateurs gaz",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 114,
+   "label": "autre système à combustion fioul",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 115,
+   "label": "autre système à combustion bois",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "4|5|6|7",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 116,
+   "label": "autre système à combustion autres energies fossiles (charbon,pétrole etc…)",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 117,
+   "label": "autre système thermodynamique électrique",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 118,
+   "label": "autre système thermodynamique gaz",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "2|9|10|13",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 119,
+   "label": "système collectif par défaut en abscence d'information : chaudière fioul pénalisante",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|2|3|4|5|6|7|9|10|11|12|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Système divers",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 120,
+   "label": "Chaudière charbon avant 1978",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 121,
+   "label": "Chaudière charbon 1978-1994",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 122,
+   "label": "Chaudière charbon 1995-2003",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 123,
+   "label": "Chaudière charbon 2004-2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 124,
+   "label": "Chaudière charbon 2013-2017",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 125,
+   "label": "Chaudière charbon 2018-2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 126,
+   "label": "Chaudière charbon après 2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,rendement_generation,presence_ventouse",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 127,
+   "label": "Chaudière gpl/propane/butane classique avant 1981",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1980,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 128,
+   "label": "Chaudière gpl/propane/butane classique 1981-1985",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 129,
+   "label": "Chaudière gpl/propane/butane classique 1986-1990",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 1990,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 130,
+   "label": "Chaudière gpl/propane/butane standard 1991-2000",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 131,
+   "label": "Chaudière gpl/propane/butane standard 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 132,
+   "label": "Chaudière gpl/propane/butane standard après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 1,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 133,
+   "label": "Chaudière gpl/propane/butane basse température 1991-2000",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 134,
+   "label": "Chaudière gpl/propane/butane basse température 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 135,
+   "label": "Chaudière gpl/propane/butane basse température après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 136,
+   "label": "Chaudière gpl/propane/butane à condensation 1981-1985",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 137,
+   "label": "Chaudière gpl/propane/butane à condensation 1986-2000",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 2000,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 138,
+   "label": "Chaudière gpl/propane/butane à condensation 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 139,
+   "label": "Chaudière gpl/propane/butane à condensation après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 140,
+   "label": "poêle à bois bouilleur granulés installé avant 2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "5|6|7",
+    "hors_methode": 0,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2011,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 141,
+   "label": "poêle à bois bouilleur granulés installé à partir de 2012",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "5|6|7",
+    "hors_methode": 0,
+    "categorie_open_data": "Poêle/Insert/Foyer fermé/Cuisinière (En majorité bois)",
+    "periode_installation_min": 2012,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 142,
+   "label": "réseau de chaleur non répertorié ou inconnu",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,presence_ventouse,presence_regulation_combustion,scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 8,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Réseau de chaleur",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 143,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur (SUPPRIME)",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation",
+    "enum_type_energie_id": "2|12",
+    "hors_methode": 0,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 144,
+   "label": "pompe à chaleur hybride : partie chaudière (SUPPRIME)",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id",
+    "enum_type_energie_id": "3|4|5|6|7|9|10|11|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 10
+   }
+  },
+  {
+   "code": 145,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC air/eau installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 146,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC air/eau installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 147,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC air/eau installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 148,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gaz à condensation 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gaz à condensation",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 149,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gaz à condensation après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gaz à condensation",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 150,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière fioul à condensation 1996-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1996,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 151,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière fioul à condensation après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 152,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés 2013-2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 153,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés 2020-2024",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2024,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 154,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois bûche 2013-2017",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 155,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois bûche 2018-2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 156,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois bûche après 2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 4,
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 157,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois plaquette 2013-2017",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 158,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois plaquette 2018-2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 159,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois plaquette après 2019",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 160,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gpl/propane/butane à condensation 2001-2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 161,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gpl/propane/butane à condensation après 2015",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion",
+    "variables_interdites": "scop,tv_rendement_generation_id,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "rpn_sup_rpint": 0,
+    "categorie_open_data": "Chaudière gpl/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 162,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau/eau installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 163,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau/eau installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 164,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau/eau installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 165,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau glycolée/eau installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 166,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau glycolée/eau installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 167,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau glycolée/eau installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 168,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC géothermique installée entre 2008 et 2014",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 1,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2008,
+    "periode_installation_max": 2014,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 169,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC géothermique installée entre 2015 et 2016",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 1,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2016,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 170,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC géothermique installée entre 2017 et 2026",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 1,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2017,
+    "periode_installation_max": 2026,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 171,
+   "label": "Chaudière(s) charbon multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "tv_rendement_generation_id,rendement_generation",
+    "variables_interdites": "scop,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "11|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 172,
+   "label": "PAC air/air installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC air/air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 173,
+   "label": "PAC air/eau installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 174,
+   "label": "PAC eau/eau installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 175,
+   "label": "PAC eau glycolée/eau installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 176,
+   "label": "PAC géothermique installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 177,
+   "label": "Chaudière bois granulés à condensation après 2024",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 178,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC air/eau installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 179,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau/eau installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 180,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC eau glycolée/eau installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 181,
+   "label": "pompe à chaleur hybride : partie pompe à chaleur PAC géothermique installée à partir de 2027",
+   "metadonnees": {
+    "calcul_combustion": 0,
+    "variables_requises": "scop",
+    "variables_interdites": "qp0,temp_fonc_30,temp_fonc_100,rpn,rpint,rendement_generation,presence_ventouse,presence_regulation_combustion,tv_rendement_generation_id,rendement_generation,identifiant_reseau_chaleur",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 1,
+    "categorie_open_data": "PAC autre que Air/Air",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 0
+   }
+  },
+  {
+   "code": 182,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés à condensation après 2024",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 183,
+   "label": "Chaudière bois granulés sans condensation après 2024",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 184,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés sans condensation après 2024",
+   "metadonnees": {
+    "calcul_combustion": 1,
+    "variables_requises": "pn,qp0,rpn,rpint,presence_ventouse,rendement_generation",
+    "variables_interdites": "scop,tv_rendement_generation_id,temp_fonc_30,temp_fonc_100,identifiant_reseau_chaleur",
+    "enum_type_energie_id": 5,
+    "hors_methode": 1,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "vecteur_distribution": "air_ou_eau",
+    "priorite_generateur_principal_defaut": 1
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_generateur_ch"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "immo:n:ademe.type_stockage_ecs",
+ "label": "Type de stockage d'ECS",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_stockage_ecs » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_stockage_ecs",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "abscence de stockage d'ECS (production instantanée)"
+  },
+  {
+   "code": 2,
+   "label": "stockage indépendant de la production"
+  },
+  {
+   "code": 3,
+   "label": "stockage intégré à la production"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_stockage_ecs"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

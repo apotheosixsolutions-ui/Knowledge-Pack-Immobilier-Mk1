@@ -1,0 +1,50 @@
+{
+ "id": "immo:n:ademe.typologie_logement",
+ "label": "Typologie du logement",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « typologie_logement » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "typologie_logement",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "T1"
+  },
+  {
+   "code": 2,
+   "label": "T2"
+  },
+  {
+   "code": 3,
+   "label": "T3"
+  },
+  {
+   "code": 4,
+   "label": "T4"
+  },
+  {
+   "code": 5,
+   "label": "T5"
+  },
+  {
+   "code": 6,
+   "label": "T6"
+  },
+  {
+   "code": 7,
+   "label": "T7 ou plus"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille typologie_logement"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

@@ -1,0 +1,2104 @@
+{
+ "id": "immo:n:ademe.type_generateur_ecs",
+ "label": "Type de générateur d'ECS",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_generateur_ecs » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_generateur_ecs",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "CET sur air ambiant (sur local non chauffé) avant 2010",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2009,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 2,
+   "label": "CET sur air ambiant (sur local non chauffé) 2010-2014",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2010,
+    "periode_installation_max": 2014,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 3,
+   "label": "CET sur air ambiant (sur local non chauffé) 2015-2026",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2026,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 4,
+   "label": "CET sur air extérieur avant 2010",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2009,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 5,
+   "label": "CET sur air extérieur 2010-2014",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2010,
+    "periode_installation_max": 2014,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 6,
+   "label": "CET sur air extérieur 2015-2026",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2026,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 7,
+   "label": "CET sur air extrait avant 2010",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2009,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 8,
+   "label": "CET sur air extrait 2010-2014",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2010,
+    "periode_installation_max": 2014,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 9,
+   "label": "CET sur air extrait 2015-2026",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2026,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 10,
+   "label": "PAC double service avant 2010",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2009,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 11,
+   "label": "PAC double service 2010-2014",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2010,
+    "periode_installation_max": 2014,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 12,
+   "label": "PAC double service 2015-2026",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2026,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 13,
+   "label": "poêle à bois bouilleur bûche installé avant 2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "4|6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2011,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 14,
+   "label": "poêle à bois bouilleur bûche installé à partir de 2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "4|6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle bois",
+    "periode_installation_min": 2012,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 15,
+   "label": "Chaudière bois bûche avant 1978",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 16,
+   "label": "Chaudière bois bûche 1978-1994",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 17,
+   "label": "Chaudière bois bûche 1995-2003",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 18,
+   "label": "Chaudière bois bûche 2004-2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 19,
+   "label": "Chaudière bois bûche 2013-2017",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 20,
+   "label": "Chaudière bois bûche 2018-2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 21,
+   "label": "Chaudière bois bûche après 2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 22,
+   "label": "Chaudière bois plaquette avant 1978",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 23,
+   "label": "Chaudière bois plaquette 1978-1994",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 24,
+   "label": "Chaudière bois plaquette 1995-2003",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 25,
+   "label": "Chaudière bois plaquette 2004-2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 26,
+   "label": "Chaudière bois plaquette 2013-2017",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 27,
+   "label": "Chaudière bois plaquette 2018-2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 28,
+   "label": "Chaudière bois plaquette après 2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 29,
+   "label": "Chaudière bois granulés avant 1978",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 30,
+   "label": "Chaudière bois granulés 1978-1994",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 31,
+   "label": "Chaudière bois granulés 1995-2003",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 32,
+   "label": "Chaudière bois granulés 2004-2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 33,
+   "label": "Chaudière bois granulés 2013-2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2019,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 34,
+   "label": "Chaudière bois granulés 2020-2024",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2024,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 35,
+   "label": "Chaudière fioul classique avant 1970",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1969,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 36,
+   "label": "Chaudière fioul classique 1970-1975",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1970,
+    "periode_installation_max": 1975,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 37,
+   "label": "Chaudière fioul classique 1976-1980",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1976,
+    "periode_installation_max": 1980,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 38,
+   "label": "Chaudière fioul classique 1981-1990",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1990,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 39,
+   "label": "Chaudière fioul standard 1991-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 40,
+   "label": "Chaudière fioul standard après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 41,
+   "label": "Chaudière fioul basse température 1991-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 42,
+   "label": "Chaudière fioul basse température après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 43,
+   "label": "Chaudière fioul à condensation 1996-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 44,
+   "label": "Chaudière fioul à condensation après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 45,
+   "label": "Chaudière gaz classique avant 1981",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1980,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 46,
+   "label": "Chaudière gaz classique 1981-1985",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 47,
+   "label": "Chaudière gaz classique 1986-1990",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 1990,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 48,
+   "label": "Chaudière gaz standard 1991-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 49,
+   "label": "Chaudière gaz standard 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 50,
+   "label": "Chaudière gaz standard après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 51,
+   "label": "Chaudière gaz basse température 1991-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gaz basse température",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 52,
+   "label": "Chaudière gaz basse température 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gaz basse température",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 53,
+   "label": "Chaudière gaz basse température après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière gaz basse température",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 54,
+   "label": "Chaudière gaz à condensation 1981-1985",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 55,
+   "label": "Chaudière gaz à condensation 1986-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 56,
+   "label": "Chaudière gaz à condensation 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 57,
+   "label": "Chaudière gaz à condensation après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 58,
+   "label": "Accumulateur gaz classique avant 1990",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1989,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 59,
+   "label": "Accumulateur gaz classique 1990-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 60,
+   "label": "Accumulateur gaz classique après 2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 61,
+   "label": "Accumulateur gaz à condensation 1996-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 1996,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 62,
+   "label": "Accumulateur gaz à condensation après 2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 63,
+   "label": "Chauffe-eau gaz à production instantanée avant 1980",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gaz à production instantanée",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1980,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 64,
+   "label": "Chauffe-eau gaz à production instantanée 1981-1989",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gaz à production instantanée",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1989,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 65,
+   "label": "Chauffe-eau gaz à production instantanée 1990-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gaz à production instantanée",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 66,
+   "label": "Chauffe-eau gaz à production instantanée 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gaz à production instantanée",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 67,
+   "label": "Chauffe-eau gaz à production instantanée après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gaz à production instantanée",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 68,
+   "label": "Ballon électrique à accumulation horizontal sans commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop,enum_methode_saisie_scf_id,scf_saisi,scf",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 69,
+   "label": "Ballon électrique à accumulation vertical Autres ou inconnue sans commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop,enum_methode_saisie_scf_id,scf_saisi,scf",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 70,
+   "label": "Ballon électrique à accumulation vertical Catégorie B ou 2 étoiles sans commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop,enum_methode_saisie_scf_id,scf_saisi,scf",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 71,
+   "label": "Ballon électrique à accumulation vertical Catégorie C ou 3 étoiles sans commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop,enum_methode_saisie_scf_id,scf_saisi,scf",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 72,
+   "label": "Réseau de chaleur non isolé",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage,identifiant_reseau_chaleur",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": 8,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Réseau de chaleur",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 73,
+   "label": "Réseau de chaleur isolé",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage,identifiant_reseau_chaleur",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": 8,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Réseau de chaleur",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 74,
+   "label": "Chaudière(s) bois multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": "4|5|6|7|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 75,
+   "label": "Chaudière(s) fioul multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": "3|14|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 76,
+   "label": "Chaudière(s) gaz multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": "2|9|10|13|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz classique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 77,
+   "label": "Pompe(s) à chaleur multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": "1|12|8",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 78,
+   "label": "autre système à combustion gaz",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 79,
+   "label": "autre système à combustion fioul",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 3,
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 80,
+   "label": "autre système à combustion bois",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "4|5|6|7",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 81,
+   "label": "autre système à combustion autres energies fossiles (charbon,pétrole etc…)",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|11|13|14",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 82,
+   "label": "autre système thermodynamique électrique",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 83,
+   "label": "autre système thermodynamique gaz",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "enum_type_energie_id": "2|9|10|13",
+    "hors_methode": 1,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 6
+   }
+  },
+  {
+   "code": 84,
+   "label": "système collectif par défaut en abscence d'information : chaudière fioul pénalisante",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "1|2|3|4|5|6|7|9|10|11|12|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Système divers",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 85,
+   "label": "Chaudière charbon avant 1978",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1977,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 86,
+   "label": "Chaudière charbon 1978-1994",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 1978,
+    "periode_installation_max": 1994,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 87,
+   "label": "Chaudière charbon 1995-2003",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 1995,
+    "periode_installation_max": 2003,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 88,
+   "label": "Chaudière charbon 2004-2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2004,
+    "periode_installation_max": 2012,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 89,
+   "label": "Chaudière charbon 2013-2017",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 90,
+   "label": "Chaudière charbon 2018-2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 91,
+   "label": "Chaudière charbon après 2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "11|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 92,
+   "label": "Chaudière gpl/propane/butane classique avant 1981",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1980,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 93,
+   "label": "Chaudière gpl/propane/butane classique 1981-1985",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 94,
+   "label": "Chaudière gpl/propane/butane classique 1986-1990",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 1990,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 95,
+   "label": "Chaudière gpl/propane/butane standard 1991-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 96,
+   "label": "Chaudière gpl/propane/butane standard 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 97,
+   "label": "Chaudière gpl/propane/butane standard après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 98,
+   "label": "Chaudière gpl/propane/butane basse température 1991-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1991,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 99,
+   "label": "Chaudière gpl/propane/butane basse température 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 100,
+   "label": "Chaudière gpl/propane/butane basse température après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 101,
+   "label": "Chaudière gpl/propane/butane à condensation 1981-1985",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1985,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 102,
+   "label": "Chaudière gpl/propane/butane à condensation 1986-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1986,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 103,
+   "label": "Chaudière gpl/propane/butane à condensation 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 104,
+   "label": "Chaudière gpl/propane/butane à condensation après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 105,
+   "label": "Accumulateur gpl/propane/butane classique avant 1990",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1989,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 106,
+   "label": "Accumulateur gpl/propane/butane classique 1990-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 107,
+   "label": "Accumulateur gpl/propane/butane classique après 2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 108,
+   "label": "Accumulateur gpl/propane/butane à condensation 1996-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 1996,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 109,
+   "label": "Accumulateur gpl/propane/butane à condensation après 2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 110,
+   "label": "Chauffe-eau gpl/propane/butane à production instantanée avant 1980",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gpl/propane/butane à production instantanée",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 1980,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 111,
+   "label": "Chauffe-eau gpl/propane/butane à production instantanée 1981-1989",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gpl/propane/butane à production instantanée",
+    "periode_installation_min": 1981,
+    "periode_installation_max": 1989,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 112,
+   "label": "Chauffe-eau gpl/propane/butane à production instantanée 1990-2000",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gpl/propane/butane à production instantanée",
+    "periode_installation_min": 1990,
+    "periode_installation_max": 2000,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 113,
+   "label": "Chauffe-eau gpl/propane/butane à production instantanée 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gpl/propane/butane à production instantanée",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 114,
+   "label": "Chauffe-eau gpl/propane/butane à production instantanée après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chauffe-eau gpl/propane/butane à production instantanée",
+    "periode_installation_min": 2015,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 115,
+   "label": "poêle à bois bouilleur granulés installé avant 2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "5|6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle bois",
+    "periode_installation_min": 1900,
+    "periode_installation_max": 2011,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 116,
+   "label": "poêle à bois bouilleur granulés installé à partir de 2012",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "5|6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Poêle bois",
+    "periode_installation_min": 2012,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 5
+   }
+  },
+  {
+   "code": 117,
+   "label": "chauffe-eau électrique instantané",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Chauffe-eau électrique instantanée",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 118,
+   "label": "Chaudière électrique",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière électrique",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 119,
+   "label": "réseau de chaleur non répertorié ou inconnu",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": 8,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Réseau de chaleur",
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 120,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gaz à condensation 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 121,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gaz à condensation après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 2,
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière/Accumulateur gaz condensation",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 122,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière fioul à condensation 1996-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 1996,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 123,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière fioul à condensation après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "3|14",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière fioul",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 124,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés 2013-2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2019,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 125,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés 2020-2024",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2024,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 126,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois bûche 2013-2017",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 127,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois bûche 2018-2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 128,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois bûche après 2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 4,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 129,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois plaquette 2013-2017",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2013,
+    "periode_installation_max": 2017,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 130,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois plaquette 2018-2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2018,
+    "periode_installation_max": 2019,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 131,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois plaquette après 2019",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "6|7",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2020,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 132,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gpl/propane/butane à condensation 2001-2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2001,
+    "periode_installation_max": 2015,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 133,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière gpl/propane/butane à condensation après 2015",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn,presence_ventouse",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": "9|10|13|14",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière/Accumulateur GPL/propane/butane",
+    "periode_installation_min": 2016,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 134,
+   "label": "Chaudière(s) charbon multi bâtiment modélisée comme un réseau de chaleur",
+   "metadonnees": {
+    "variables_requises": "rendement_generation_stockage",
+    "variables_interdites": "rendement_generation,rendement_stockage",
+    "enum_type_energie_id": "11|8",
+    "hors_methode": 0,
+    "categorie_open_data": "Chaudière charbon",
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 135,
+   "label": "CET sur air ambiant (sur local non chauffé) à partir de 2027",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 136,
+   "label": "CET sur air extérieur à partir de 2027",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 137,
+   "label": "CET sur air extrait à partir de 2027",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 138,
+   "label": "PAC double service à partir de 2027",
+   "metadonnees": {
+    "variables_requises": "cop",
+    "variables_interdites": "qp0,rpn,presence_ventouse,rendement_generation,rendement_stockage,rendement_generation_stockage",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "PAC/CET",
+    "periode_installation_min": 2027,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 1
+   }
+  },
+  {
+   "code": 139,
+   "label": "Chaudière bois granulés à condensation après 2024",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 140,
+   "label": "Ballon électrique à accumulation horizontal avec commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage,enum_methode_saisie_scf_id,scf",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 141,
+   "label": "Ballon électrique à accumulation vertical Autres ou inconnue avec commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage,enum_methode_saisie_scf_id,scf",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 142,
+   "label": "Ballon électrique à accumulation vertical Catégorie B ou 2 étoiles avec commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage,enum_methode_saisie_scf_id,scf",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 143,
+   "label": "Ballon électrique à accumulation vertical Catégorie C ou 3 étoiles avec commande intelligente",
+   "metadonnees": {
+    "variables_requises": "rendement_generation,rendement_stockage,enum_methode_saisie_scf_id,scf",
+    "variables_interdites": "rendement_generation_stockage,qp0,rpn,presence_ventouse,cop",
+    "enum_type_energie_id": "1|12",
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 1,
+    "categorie_open_data": "Ballon électrique",
+    "priorite_generateur_principal_defaut": 2
+   }
+  },
+  {
+   "code": 144,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés à condensation après 2024",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  },
+  {
+   "code": 145,
+   "label": "Chaudière bois granulés sans condensation après 2024",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 4
+   }
+  },
+  {
+   "code": 146,
+   "label": "pompe à chaleur hybride : partie chaudière Chaudière bois granulés sans condensation après 2024",
+   "metadonnees": {
+    "variables_requises": "pn,qp0,rpn",
+    "variables_interdites": "cop",
+    "enum_type_energie_id": 5,
+    "hors_methode": 0,
+    "position_probable_volume_chauffe": 0,
+    "categorie_open_data": "Chaudière bois",
+    "periode_installation_min": 2025,
+    "periode_installation_max": 2100,
+    "priorite_generateur_principal_defaut": 3
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_generateur_ecs"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

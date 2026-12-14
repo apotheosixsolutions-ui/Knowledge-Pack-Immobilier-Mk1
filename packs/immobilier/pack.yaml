@@ -1,0 +1,28 @@
+# Manifeste du Knowledge Pack Immobilier (niveau B)
+id: immobilier
+nom: Knowledge Pack Immobilier — diagnostic technique, périmètre initial DPE logement
+version: 0.1.0
+niveau: B
+domaine: immobilier.diagnostic_technique
+prefixe_id: immo
+langue: fr-FR
+description: >
+  Connaissances métier structurées pour comprendre, contextualiser, structurer et contrôler les dictées
+  d'un diagnostiqueur immobilier lors du relevé DPE d'un logement existant. Indépendant de tout modèle d'IA
+  et de tout logiciel métier. Ne calcule pas le DPE.
+licence: "Contenu original : à définir par le propriétaire du dépôt. Contenus tiers : Licence Ouverte 2.0 (ADEME, Ministère) — attribution dans sources/registry.yaml."
+date_gel_connaissances: "2026-12-14"
+versions_reglementaires:
+  - {nom: "Méthode 3CL-DPE 2021", version: "mise à jour octobre 2021 (version consolidée consultée)", source: src:mte-arrete-2021-03-31-methodes-annexe1-3cl}
+  - {nom: "Modèle de données DPE ADEME", version: "10.1.0 (DPE 2.7)", valide_du: "2027-01-01", note: "DPE 2.6 valide jusqu'au 2026-12-31", source: src:ademe-observatoire-dpe}
+  - {nom: "Facteur de conversion électricité", valeurs: "2,3 (2021-2025) ; 1,9 (2026) ; 1,7 (à partir du 2027-01-01)", source: src:mte-faq-pef-electricite, note: "Information de contexte uniquement : le pack ne calcule pas d'étiquette."}
+modules:
+  sources: {chemin: sources/registry.yaml, schema: core/schemas/source.schema.json, description: Registre des sources}
+  ontologie: {chemin: ontology/, schema: core/schemas/concept.schema.json, description: Concepts et relations}
+  nomenclatures: {chemin: nomenclatures/, schema: core/schemas/nomenclature.schema.json, description: Nomenclatures officielles extraites et nomenclatures de terrain}
+  lexique: {chemin: lexicon/, schema: core/schemas/term.schema.json, description: Lexique technique et variantes}
+  schemas_donnees: {chemin: schemas/, description: Schémas JSON du relevé issu d'une dictée}
+  regles: {chemin: rules/, schema: core/schemas/rule.schema.json, description: Règles de validation déterministes}
+  base_documentaire: {chemin: kb/, schema: core/schemas/kb.schema.json, description: Fiches documentaires sourcées}
+  corpus: {chemin: corpus/, schema: core/schemas/testcase.schema.json, description: Corpus synthétique dev / test}
+mainteneurs: ["À désigner (voir docs/maintenance.md)"]

@@ -1,0 +1,30 @@
+{
+ "id": "immo:n:ademe.type_regulation",
+ "label": "Type de régulation",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_regulation » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_regulation",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "sans régulation pièce par pièce"
+  },
+  {
+   "code": 2,
+   "label": "avec régulation pièce par pièce"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_regulation"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

@@ -1,0 +1,82 @@
+# ONTOLOGY — Baies, portes, vitrages, menuiseries, fermetures, masques, orientations.
+_s:
+  K: &K {id: src:redaction-kp}
+  A: &A {id: src:ademe-observatoire-dpe}
+  M: &M {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+concepts:
+  - id: immo:c:baie
+    label: baie vitrée
+    est_un: immo:c:paroi
+    definition: "Paroi vitrée ou translucide (fenêtre, porte-fenêtre, fenêtre de toit, brique de verre, polycarbonate), portée par une paroi opaque."
+    relations: [{type: possede_vitrage, cible: immo:c:vitrage, cardinalite: "1..2"}, {type: possede_menuiserie, cible: immo:c:menuiserie, cardinalite: "0..1"}, {type: protege_par, cible: immo:c:fermeture, cardinalite: "0..1"}, {type: protege_par, cible: immo:c:masque, cardinalite: "0..n"}]
+    proprietes: [{nom: type_baie, type: enum, nomenclature: immo:n:ademe.type_baie}, {nom: largeur, type: nombre, unite: m}, {nom: hauteur, type: nombre, unite: m}, {nom: surface, type: nombre, unite: m2}, {nom: nombre, type: entier}, {nom: inclinaison, type: enum, nomenclature: immo:n:ademe.inclinaison_vitrage}, {nom: type_pose, type: enum, nomenclature: immo:n:ademe.type_pose}, {nom: uw, type: nombre, unite: W/m2.K}]
+    sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84 (métrés fenêtres sur chaque mur : type, nombre, dimensions, masques)"}, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.3"}]
+  - {id: immo:c:fenetre, label: fenêtre, est_un: immo:c:baie, definition: "Baie ouvrante en façade, à allège.", mapping: [{referentiel: ademe.type_baie, codes: [4, 5]}], sources: [*A]}
+  - {id: immo:c:fenetre_battante, label: fenêtre battante, est_un: immo:c:fenetre, definition: "Fenêtre à vantaux pivotant sur un axe vertical (à la française) ou oscillo-battante.", mapping: [{referentiel: ademe.type_baie, codes: [4]}], sources: [*A]}
+  - {id: immo:c:fenetre_coulissante, label: fenêtre coulissante, est_un: immo:c:fenetre, definition: "Fenêtre dont les vantaux coulissent horizontalement.", mapping: [{referentiel: ademe.type_baie, codes: [5]}], sources: [*A]}
+  - {id: immo:c:porte_fenetre, label: porte-fenêtre, est_un: immo:c:baie, definition: "Baie vitrée descendant jusqu'au sol, permettant le passage.", mapping: [{referentiel: ademe.type_baie, codes: [6, 7, 8]}], sources: [*A]}
+  - {id: immo:c:porte_fenetre_battante, label: porte-fenêtre battante, est_un: immo:c:porte_fenetre, definition: "Porte-fenêtre à vantaux battants, avec ou sans soubassement opaque.", mapping: [{referentiel: ademe.type_baie, codes: [7, 8]}], sources: [*A]}
+  - {id: immo:c:porte_fenetre_coulissante, label: porte-fenêtre coulissante (baie coulissante), est_un: immo:c:porte_fenetre, definition: "Porte-fenêtre à vantaux coulissants.", mapping: [{referentiel: ademe.type_baie, codes: [6]}], sources: [*A]}
+  - {id: immo:c:fenetre_de_toit, label: fenêtre de toit, est_un: immo:c:baie, definition: "Baie intégrée dans la pente de la toiture ; inclinaison < 75° (nomenclature inclinaison_vitrage).", mapping: [{referentiel: ademe.inclinaison_vitrage, codes: [1, 2]}], sources: [*K, *A]}
+  - {id: immo:c:brique_de_verre, label: paroi en briques de verre, est_un: immo:c:baie, definition: "Paroi translucide en briques de verre pleines ou creuses.", mapping: [{referentiel: ademe.type_baie, codes: [1, 2]}, {referentiel: ademe.type_vitrage, codes: [5]}], sources: [*A]}
+  - {id: immo:c:paroi_polycarbonate, label: paroi en polycarbonate, est_un: immo:c:baie, definition: "Paroi translucide en plaques de polycarbonate.", mapping: [{referentiel: ademe.type_baie, codes: [3]}, {referentiel: ademe.type_vitrage, codes: [6]}], sources: [*A]}
+  - {id: immo:c:double_fenetre, label: double fenêtre, est_un: immo:c:entite, definition: "Deux fenêtres successives dans la même baie, séparées par un espace d'air ; chacune est décrite.", sources: [*A, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.3.2 (double fenêtre)"}, {id: src:ademe-observatoire-dpe, ref: "controle_coherence_double_fenetre (sous-élément baie_vitree_double_fenetre requis)"}], validation: verifie_source}
+
+  # --- Portes
+  - id: immo:c:porte
+    label: porte
+    est_un: immo:c:paroi
+    definition: "Porte donnant sur l'extérieur ou un local non chauffé (porte d'entrée, porte palière, porte de garage communicante)."
+    proprietes: [{nom: type_porte, type: enum, nomenclature: immo:n:ademe.type_porte}, {nom: surface, type: nombre, unite: m2}]
+    sources: [*A]
+  - {id: immo:c:porte_opaque, label: porte opaque pleine, est_un: immo:c:porte, definition: "Porte sans vitrage.", mapping: [{referentiel: ademe.type_porte, codes: [1, 5, 9]}], sources: [*A]}
+  - {id: immo:c:porte_vitree, label: porte vitrée, est_un: immo:c:porte, definition: "Porte comportant une part de vitrage (simple ou double).", mapping: [{referentiel: ademe.type_porte, codes: [2, 3, 4, 6, 7, 8, 10, 11, 12, 15]}], sources: [*A]}
+  - {id: immo:c:porte_isolee, label: porte isolée, est_un: immo:c:porte, definition: "Porte opaque pleine isolée, ou porte isolée avec double vitrage.", mapping: [{referentiel: ademe.type_porte, codes: [13, 15]}], sources: [*A]}
+  - {id: immo:c:porte_avec_sas, label: porte précédée d'un sas, est_un: immo:c:porte, definition: "Porte d'entrée précédée d'un sas.", mapping: [{referentiel: ademe.type_porte, codes: [14]}], sources: [*A]}
+  - {id: immo:c:porte_palliere, label: porte palière, est_un: immo:c:porte, definition: "Porte d'entrée d'un appartement donnant sur une circulation commune.", sources: [*K]}
+
+  # --- Vitrages
+  - {id: immo:c:vitrage, label: vitrage, est_un: immo:c:entite, definition: "Partie vitrée d'une baie, caractérisée par le nombre de verres, la lame, le gaz et le traitement faible émissivité.", proprietes: [{nom: type_vitrage, type: enum, nomenclature: immo:n:ademe.type_vitrage}, {nom: epaisseur_lame, type: nombre, unite: mm}, {nom: gaz_lame, type: enum, nomenclature: immo:n:ademe.type_gaz_lame}, {nom: faible_emissivite, type: booleen}, {nom: ug, type: nombre, unite: W/m2.K}], sources: [*A, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.3.1 coefficients Ug"}]}
+  - {id: immo:c:simple_vitrage, label: simple vitrage, est_un: immo:c:vitrage, definition: "Vitrage à un seul verre, sans lame (lame et gaz interdits dans le modèle ADEME).", mapping: [{referentiel: ademe.type_vitrage, codes: [1]}], sources: [*A, {id: src:ademe-observatoire-dpe, ref: "enum_tables type_vitrage:1 variables_interdites epaisseur_lame,enum_type_gaz_lame_id"}], validation: verifie_source}
+  - {id: immo:c:double_vitrage, label: double vitrage, est_un: immo:c:vitrage, definition: "Deux verres séparés par une lame d'air ou de gaz ; épaisseur de lame, gaz et VIR requis dans le modèle ADEME.", mapping: [{referentiel: ademe.type_vitrage, codes: [2]}], sources: [*A, {id: src:ademe-observatoire-dpe, ref: "enum_tables type_vitrage:2 variables_requises"}], validation: verifie_source}
+  - {id: immo:c:triple_vitrage, label: triple vitrage, est_un: immo:c:vitrage, definition: "Trois verres séparés par deux lames.", mapping: [{referentiel: ademe.type_vitrage, codes: [3]}], sources: [*A]}
+  - {id: immo:c:survitrage, label: survitrage, est_un: immo:c:vitrage, definition: "Verre additionnel rapporté sur un simple vitrage existant, créant une lame d'air.", mapping: [{referentiel: ademe.type_vitrage, codes: [4]}], sources: [*A, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.3.1 p.23 (Ug du survitrage)"}]}
+  - {id: immo:c:vitrage_faible_emissivite, label: vitrage à faible émissivité (VIR), est_un: immo:c:entite, definition: "Vitrage à isolation renforcée par une couche faiblement émissive ; détectable avec un vitromètre / détecteur de couche.", sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.42 (vitromètre permettant de caractériser l'émissivité)"}]}
+  - {id: immo:c:lame_gaz, label: lame de gaz (argon / krypton), est_un: immo:c:entite, definition: "Lame d'un vitrage remplie d'un gaz isolant (argon ou krypton) au lieu d'air.", mapping: [{referentiel: ademe.type_gaz_lame, codes: [2]}], sources: [*A]}
+
+  # --- Menuiseries
+  - {id: immo:c:menuiserie, label: menuiserie, est_un: immo:c:entite, definition: "Cadre de la baie (dormant fixé à la maçonnerie et ouvrants), caractérisé par son matériau.", proprietes: [{nom: materiau, type: enum, nomenclature: immo:n:ademe.type_materiaux_menuiserie}, {nom: largeur_dormant, type: nombre, unite: cm}], sources: [*A]}
+  - {id: immo:c:dormant, label: dormant, est_un: immo:c:entite, definition: "Partie fixe du cadre de menuiserie ; sa largeur (≈ 5 ou 10 cm) intervient dans le pont thermique menuiserie / mur.", sources: [*K, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84"}]}
+  - {id: immo:c:menuiserie_bois, label: menuiserie bois, est_un: immo:c:menuiserie, definition: "Cadre en bois.", mapping: [{referentiel: ademe.type_materiaux_menuiserie, codes: [3]}], sources: [*A]}
+  - {id: immo:c:menuiserie_pvc, label: menuiserie PVC, est_un: immo:c:menuiserie, definition: "Cadre en PVC.", mapping: [{referentiel: ademe.type_materiaux_menuiserie, codes: [5]}], sources: [*A]}
+  - {id: immo:c:menuiserie_bois_metal, label: menuiserie mixte bois / métal, est_un: immo:c:menuiserie, definition: "Cadre mixte bois intérieur / métal extérieur.", mapping: [{referentiel: ademe.type_materiaux_menuiserie, codes: [4]}], sources: [*A]}
+  - {id: immo:c:menuiserie_metal_rupture, label: menuiserie métal à rupture de pont thermique, est_un: immo:c:menuiserie, definition: "Cadre métallique (souvent aluminium) avec barrette isolante séparant faces intérieure et extérieure.", mapping: [{referentiel: ademe.type_materiaux_menuiserie, codes: [6]}], sources: [*A]}
+  - {id: immo:c:menuiserie_metal_sans_rupture, label: menuiserie métal sans rupture de pont thermique, est_un: immo:c:menuiserie, definition: "Cadre métallique continu, sans barrette isolante.", mapping: [{referentiel: ademe.type_materiaux_menuiserie, codes: [7]}], sources: [*A]}
+
+  # --- Pose
+  - {id: immo:c:type_pose, label: type de pose de menuiserie, est_un: immo:c:entite, definition: "Position de la menuiserie dans l'épaisseur du mur : nu intérieur, nu extérieur ou tunnel.", mapping: [{referentiel: ademe.type_pose, codes: [1, 2, 3, 4]}], sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.84"}], validation: verifie_source}
+  - {id: immo:c:pose_nu_interieur, label: pose au nu intérieur, est_un: immo:c:type_pose, definition: "Menuiserie alignée sur la face intérieure du mur.", mapping: [{referentiel: ademe.type_pose, codes: [2]}], sources: [*A]}
+  - {id: immo:c:pose_nu_exterieur, label: pose au nu extérieur, est_un: immo:c:type_pose, definition: "Menuiserie alignée sur la face extérieure du mur.", mapping: [{referentiel: ademe.type_pose, codes: [1]}], sources: [*A]}
+  - {id: immo:c:pose_tunnel, label: pose en tunnel, est_un: immo:c:type_pose, definition: "Menuiserie placée dans l'épaisseur du mur, en retrait des deux faces.", mapping: [{referentiel: ademe.type_pose, codes: [3]}], sources: [*A]}
+
+  # --- Fermetures et protections
+  - {id: immo:c:fermeture, label: fermeture (occultation), est_un: immo:c:entite, definition: "Volet, persienne ou jalousie qui apporte une résistance thermique supplémentaire à la baie (Ujn).", mapping: [{referentiel: ademe.type_fermeture, codes: [1, 2, 3, 4, 5, 6, 7, 8]}], sources: [*A, {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§3.3.3 coefficients Ujn"}], validation: verifie_source}
+  - {id: immo:c:volet_roulant, label: volet roulant, est_un: immo:c:fermeture, definition: "Tablier à lames s'enroulant dans un coffre ; la nomenclature distingue alu et PVC/bois selon l'épaisseur des lames (12 mm).", mapping: [{referentiel: ademe.type_fermeture, codes: [3, 4, 6]}], sources: [*A]}
+  - {id: immo:c:volet_battant, label: volet battant, est_un: immo:c:fermeture, definition: "Volet à vantaux pivotants ; la nomenclature distingue PVC/bois selon l'épaisseur (22 mm) et les volets à ajours.", mapping: [{referentiel: ademe.type_fermeture, codes: [2, 5, 7]}], sources: [*A]}
+  - {id: immo:c:persienne, label: persienne, est_un: immo:c:fermeture, definition: "Volet à lames (fixes ou orientables), battant, coulissant ou repliable.", mapping: [{referentiel: ademe.type_fermeture, codes: [2, 5, 7]}], sources: [*A]}
+  - {id: immo:c:jalousie, label: jalousie / fermeture à lames orientables, est_un: immo:c:fermeture, definition: "Fermeture à lames orientables (jalousie accordéon, vénitien extérieur métallique).", mapping: [{referentiel: ademe.type_fermeture, codes: [2]}], sources: [*A]}
+  - {id: immo:c:fermeture_isolee, label: fermeture isolée, est_un: immo:c:fermeture, definition: "Fermeture isolée sans ajours en position déployée.", mapping: [{referentiel: ademe.type_fermeture, codes: [8]}], sources: [*A]}
+  - {id: immo:c:masque, label: masque solaire, est_un: immo:c:entite, definition: "Obstacle réduisant les apports solaires d'une baie : masque proche (balcon, loggia, avancée) ou masque lointain (relief, bâtiment).", sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§ apports solaires p.45 (masques proches, masques lointains)"}], validation: verifie_source}
+  - {id: immo:c:masque_proche, label: masque proche, est_un: immo:c:masque, definition: "Balcon, loggia ou avancée au-dessus ou à côté de la baie ; relevé par sa profondeur.", sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "p.45"}]}
+  - {id: immo:c:masque_lointain, label: masque lointain, est_un: immo:c:masque, definition: "Relief ou construction éloignée ; relevé par son angle de vue et sa position.", sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "p.45"}]}
+
+  # --- Orientations
+  - {id: immo:c:orientation, label: orientation, est_un: immo:c:entite, definition: "Direction vers laquelle fait face la paroi ; la méthode retient Nord, Sud, Est, Ouest et horizontal, relevés à la boussole ou sur carte.", mapping: [{referentiel: ademe.orientation, codes: [1, 2, 3, 4, 5]}], sources: [*A, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "Annexe 1 p.84-85 (boussole, Google Earth, geoportail ; Nord, Sud, Est, Ouest)"}], validation: verifie_source}
+  - {id: immo:c:nord, label: nord, est_un: immo:c:orientation, definition: "Orientation nord.", mapping: [{referentiel: ademe.orientation, codes: [2]}], sources: [*A]}
+  - {id: immo:c:sud, label: sud, est_un: immo:c:orientation, definition: "Orientation sud.", mapping: [{referentiel: ademe.orientation, codes: [1]}], sources: [*A]}
+  - {id: immo:c:est, label: est, est_un: immo:c:orientation, definition: "Orientation est.", mapping: [{referentiel: ademe.orientation, codes: [3]}], sources: [*A]}
+  - {id: immo:c:ouest, label: ouest, est_un: immo:c:orientation, definition: "Orientation ouest.", mapping: [{referentiel: ademe.orientation, codes: [4]}], sources: [*A]}
+  - {id: immo:c:horizontal, label: horizontal, est_un: immo:c:orientation, definition: "Paroi ou baie horizontale (toiture-terrasse, puits de lumière).", mapping: [{referentiel: ademe.orientation, codes: [5]}], sources: [*A]}
+  - {id: immo:c:orientation_intermediaire, label: orientation intermédiaire (NE, NO, SE, SO), est_un: immo:c:orientation, definition: "Orientation dictée entre deux points cardinaux. Règle conventionnelle de la méthode : le Nord va du Nord-Est au Nord-Ouest bornes comprises, le Sud du Sud-Est au Sud-Ouest bornes comprises ; Est et Ouest excluent ces bornes. Une façade « nord-est » est donc rattachée au Nord.", sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§ apports solaires, p.47", citation: "les orientations Nord, Sud, Est et Ouest correspondent aux secteurs situés de part et d'autre de ces orientations dans un angle de 45°"}, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "ZOOM sur les apports solaires, p.65"}], validation: verifie_source}

@@ -1,0 +1,797 @@
+{
+ "id": "immo:n:ademe.methode_application_dpe_log",
+ "label": "Méthode d'application du DPE logement",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « methode_application_dpe_log » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "methode_application_dpe_log",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "dpe maison individuelle",
+   "metadonnees": {
+    "methode_application_dpe": "dpe maison individuelle",
+    "type_batiment": "maison",
+    "declare_surface_immeuble": "non",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement",
+    "variables_interdites": "surface_habitable_immeuble",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 2,
+   "label": "dpe appartement individuel chauffage individuel ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "individuel",
+    "declare_surface_immeuble": "non",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 3,
+   "label": "dpe appartement individuel chauffage collectif ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 4,
+   "label": "dpe appartement individuel chauffage individuel ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 5,
+   "label": "dpe appartement individuel chauffage collectif ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 6,
+   "label": "dpe immeuble collectif chauffage individuel ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 7,
+   "label": "dpe immeuble collectif chauffage collectif ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 8,
+   "label": "dpe immeuble collectif chauffage individuel ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 9,
+   "label": "dpe immeuble collectif chauffage collectif ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "collectif",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 10,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage individuel ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "individuel",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 11,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage collectif ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "consommation chauffage collectif rapporté à l'appartement (proportion surface)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 12,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage individuel ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "consommation ecs collectif rapporté à l'appartement (proportion besoin ECS)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 13,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage collectif ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "consommation chauffage collectif rapporté à l'appartement (proportion surface) +consommation ecs collectif rapporté à l'appartement (proportion besoin ECS)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 14,
+   "label": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : maison individuelle",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : maison individuelle",
+    "type_batiment": "maison",
+    "declare_surface_immeuble": "non",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement",
+    "variables_interdites": "surface_habitable_immeuble",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 2,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 15,
+   "label": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement chauffage collectif ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 2,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 16,
+   "label": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement chauffage individuel ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 2,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 17,
+   "label": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : immeuble",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : immeuble",
+    "type_batiment": "immeuble",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 2,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 18,
+   "label": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : maison individuelle",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : maison individuelle",
+    "type_batiment": "maison",
+    "declare_surface_immeuble": "non",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement",
+    "variables_interdites": "surface_habitable_immeuble",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 3,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 19,
+   "label": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement chauffage collectif ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 3,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 20,
+   "label": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement chauffage individuel ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 3,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 21,
+   "label": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : immeuble",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : immeuble",
+    "type_batiment": "immeuble",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 3,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 22,
+   "label": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement chauffage individuel ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 2,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 23,
+   "label": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement chauffage collectif ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude thermique réglementaire RT2012 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 2,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 24,
+   "label": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement chauffage collectif ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 3,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 25,
+   "label": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement chauffage individuel ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe issu d'une étude energie environement réglementaire RE2020 bâtiment : appartement",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "répartition des consommations de chauffage selon la méthode de clé de répartition de chauffage du DPE neuf + répartition des consommation d'ECS selon la méthode de clé de répartition de l'ECS",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 3,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 26,
+   "label": "dpe immeuble collectif chauffage mixte (collectif-individuel) ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 27,
+   "label": "dpe immeuble collectif chauffage mixte (collectif-individuel) ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 28,
+   "label": "dpe immeuble collectif chauffage mixte (collectif-individuel) ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 29,
+   "label": "dpe immeuble collectif chauffage individuel ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 30,
+   "label": "dpe immeuble collectif chauffage collectif ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe immeuble collectif",
+    "type_batiment": "immeuble",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "échantillonage sur les équipements individuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_immeuble,nombre_appartement",
+    "variables_interdites": "surface_habitable_logement,nombre_niveau_logement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_immeuble",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2|3",
+    "type_habilitation_auditeur": "LC",
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 31,
+   "label": "dpe appartement individuel chauffage mixte (collectif-individuel) ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 32,
+   "label": "dpe appartement individuel chauffage mixte (collectif-individuel) ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 33,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage mixte (collectif-individuel) ecs individuel",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "individuel",
+    "type_virtualisation_extrapolation": "consommation chauffage collectif rapporté à l'appartement (proportion surface)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 34,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage mixte (collectif-individuel) ecs collectif",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "collectif",
+    "type_virtualisation_extrapolation": "consommation chauffage collectif rapporté à l'appartement (proportion surface) +consommation ecs collectif rapporté à l'appartement (proportion besoin ECS)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 35,
+   "label": "dpe appartement individuel chauffage mixte (collectif-individuel) ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 36,
+   "label": "dpe appartement individuel chauffage individuel ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 37,
+   "label": "dpe appartement individuel chauffage collectif ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement individuel",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "virtualisation des générateurs collectifs en générateurs individuels virtuels",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_logement",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE individuel)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": "1|2",
+    "type_habilitation_auditeur": "MI",
+    "obligation_numero_fiscal": 1
+   }
+  },
+  {
+   "code": 38,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage mixte (collectif-individuel) ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "mixte (collectif-individuel)",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "consommation chauffage collectif rapporté à l'appartement (proportion surface)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 39,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage individuel ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "individuel",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "consommation chauffage collectif rapporté à l'appartement (proportion surface) +consommation ecs collectif rapporté à l'appartement (proportion besoin ECS)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  },
+  {
+   "code": 40,
+   "label": "dpe appartement généré à partir des données DPE immeuble chauffage collectif ecs mixte (collectif-individuel)",
+   "metadonnees": {
+    "methode_application_dpe": "dpe appartement généré à partir des données DPE immeuble",
+    "type_batiment": "appartement",
+    "type_installation_chauffage": "collectif",
+    "type_installation_ecs": "mixte (collectif-individuel)",
+    "type_virtualisation_extrapolation": "consommation chauffage collectif rapporté à l'appartement (proportion surface) +consommation ecs collectif rapporté à l'appartement (proportion besoin ECS)",
+    "declare_surface_immeuble": "oui",
+    "variables_requises": "surface_habitable_logement,nombre_niveau_logement,surface_habitable_immeuble,nombre_appartement",
+    "surface_reference": "surface_habitable_immeuble",
+    "surface_reference_calcul_etiquette": "surface_habitable_logement",
+    "niveau_certification_diagnostiqueur": "Performance énergétique (DPE par immeuble, bâtiments à  usage autre que d'habitation)",
+    "enum_modele_dpe_id": 1,
+    "enum_modele_audit_id": 0,
+    "obligation_numero_fiscal": 0
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille methode_application_dpe_log"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

@@ -1,0 +1,54 @@
+{
+ "id": "immo:n:ademe.zone_climatique",
+ "label": "Zone climatique",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « zone_climatique » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "zone_climatique",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "H1a"
+  },
+  {
+   "code": 2,
+   "label": "H1b"
+  },
+  {
+   "code": 3,
+   "label": "H1c"
+  },
+  {
+   "code": 4,
+   "label": "H2a"
+  },
+  {
+   "code": 5,
+   "label": "H2b"
+  },
+  {
+   "code": 6,
+   "label": "H2c"
+  },
+  {
+   "code": 7,
+   "label": "H2d"
+  },
+  {
+   "code": 8,
+   "label": "H3"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille zone_climatique"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

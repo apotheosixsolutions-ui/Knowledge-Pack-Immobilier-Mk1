@@ -1,0 +1,82 @@
+{
+ "id": "immo:n:ademe.type_energie",
+ "label": "Type d'énergie",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_energie » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_energie",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Électricité"
+  },
+  {
+   "code": 2,
+   "label": "Gaz naturel"
+  },
+  {
+   "code": 3,
+   "label": "Fioul domestique"
+  },
+  {
+   "code": 4,
+   "label": "Bois – Bûches"
+  },
+  {
+   "code": 5,
+   "label": "Bois – Granulés (pellets) ou briquettes"
+  },
+  {
+   "code": 6,
+   "label": "Bois – Plaquettes forestières"
+  },
+  {
+   "code": 7,
+   "label": "Bois – Plaquettes d’industrie"
+  },
+  {
+   "code": 8,
+   "label": "Réseau de Chauffage urbain"
+  },
+  {
+   "code": 9,
+   "label": "Propane"
+  },
+  {
+   "code": 10,
+   "label": "Butane"
+  },
+  {
+   "code": 11,
+   "label": "Charbon"
+  },
+  {
+   "code": 12,
+   "label": "Électricité d'origine renouvelable utilisée dans le bâtiment"
+  },
+  {
+   "code": 13,
+   "label": "GPL"
+  },
+  {
+   "code": 14,
+   "label": "autre combustible fossile"
+  },
+  {
+   "code": 15,
+   "label": "Réseau de Froid Urbain"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_energie"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}

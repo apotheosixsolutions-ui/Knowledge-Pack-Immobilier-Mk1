@@ -1,0 +1,242 @@
+{
+ "id": "immo:n:ademe.type_adjacence",
+ "label": "Type d'adjacence d'une paroi",
+ "type": "officielle_extraite",
+ "description": "Énumérateur officiel « type_adjacence » du modèle de données DPE (ADEME/CSTB), recopié sans modification.",
+ "referentiel": {
+  "nom": "ADEME observatoire DPE — enum_tables",
+  "table": "type_adjacence",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "date_commit": "2026-12-02T11:18:07+01:00"
+ },
+ "version_referentiel": "modèle DPE 10.1.0",
+ "valeurs": [
+  {
+   "code": 1,
+   "label": "Extérieur",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 2,
+   "label": "Paroi enterrée",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "plancher_bas|mur",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 3,
+   "label": "Vide Sanitaire",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "plancher_bas",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 1
+   }
+  },
+  {
+   "code": 4,
+   "label": "Bâtiment ou local à usage autre que d'habitation",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|porte|baie_vitree|porte",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 5,
+   "label": "Terre-Plein",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "plancher_bas",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 1
+   }
+  },
+  {
+   "code": 6,
+   "label": "Sous-sol non chauffé",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "plancher_bas|mur",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 1
+   }
+  },
+  {
+   "code": 7,
+   "label": "Locaux non chauffés non accessible",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_requises": "enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 8,
+   "label": "Garage",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "plancher_bas|mur|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 9,
+   "label": "Cellier",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 10,
+   "label": "espace tampon solarisé (véranda,loggia fermée)",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_requises": "enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 11,
+   "label": "Comble fortement ventilé",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "plancher_haut|mur",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 12,
+   "label": "Comble faiblement ventilé",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "plancher_haut|mur",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 13,
+   "label": "Comble très faiblement ventilé",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "plancher_haut|mur",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 14,
+   "label": "Circulation sans ouverture directe sur l'extérieur",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 15,
+   "label": "Circulation avec ouverture directe sur l'extérieur",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 16,
+   "label": "Circulation avec bouche ou gaine de désenfumage ouverte en permanence",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 17,
+   "label": "Hall d'entrée avec dispositif de fermeture automatique",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 18,
+   "label": "Hall d'entrée sans dispositif de fermeture automatique",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 19,
+   "label": "Garage privé collectif",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "plancher_bas|mur|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 20,
+   "label": "Local tertiaire à l'intérieur de l'immeuble en contact avec l'appartement",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 21,
+   "label": "Autres dépendances",
+   "metadonnees": {
+    "local_non_chauffe": "oui",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_requises": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  },
+  {
+   "code": 22,
+   "label": "Local non déperditif ( local à usage d'habitation chauffé)",
+   "metadonnees": {
+    "local_non_chauffe": "non",
+    "type_paroi_autorise": "mur|plancher_bas|plancher_haut|baie_vitree|porte",
+    "variables_interdites": "surface_aiu,surface_aue,enum_cfg_isolation_lnc_id",
+    "calcul_ue_plancher_bas": 0
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "src:ademe-observatoire-dpe",
+   "ref": "modele_donnee/enum_tables.xlsx, feuille type_adjacence"
+  }
+ ],
+ "genere_par": "tools/build/extract_official_nomenclatures.py"
+}
