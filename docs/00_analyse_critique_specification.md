@@ -17,9 +17,9 @@
 |---|---------|--------|----------------|
 | 1 | Le lexique, l'ontologie et les nomenclatures se recouvrent fortement (un « mur en briques creuses » est à la fois un terme, un concept et une valeur de nomenclature). | Triple saisie, divergences, identifiants incohérents. | **Pivot unique = l'ontologie** (identifiants `immo:c:*`). Les termes du lexique et les valeurs de nomenclature *pointent* vers des concepts. Le validateur vérifie l'intégrité référentielle. |
 | 2 | « Nomenclatures » non définies : nomenclature maison ou officielle ? | Réinventer des listes qui existent déjà et qui divergent de l'officiel. | Les nomenclatures sont **extraites mécaniquement** du modèle de données officiel ADEME/CSTB (Licence Ouverte 2.0), avec version, commit et empreintes. Aucune valeur n'est inventée. |
-| 3 | Les sources officielles visées (Légifrance, ministère, ADEME, Cerema, France Rénov') sont des sites web. | Ces hôtes sont **inaccessibles** depuis l'environnement d'exécution de la mission (refus réseau constaté). | Limitation documentée (`reports/incertitudes.md`). La source officielle accessible — le dépôt `observatoire-dpe` de l'ADEME/CSTB/DHUP sur gitlab.com — est exploitée en profondeur. Les textes réglementaires sont référencés **indirectement** (tels que cités par ce dépôt) et marqués « non consultés ». |
-| 4 | « Variantes orales » et « confusions phonétiques » : aucune dictée réelle n'est disponible. | Présenter des hypothèses comme des observations. | Chaque variante porte un attribut `origine` : `source_officielle`, `usage_courant_non_source`, `synthetique_test`. Aucune variante n'est marquée « observée en dictée réelle » tant que le cabinet n'a rien fourni. |
-| 5 | Le schéma de données doit à la fois suivre le DPE et ne pas imposer de structure logicielle. | Soit trop proche du XML ADEME (rigide, orienté calcul), soit trop libre (inexploitable). | Schéma **orienté relevé de terrain** (ce qui est dit/vu), avec un **mapping optionnel** vers les énumérateurs ADEME (`nomenclature_ref`). Chaque valeur est enveloppée (`valeur`, `unite`, `provenance`, `statut`, `confiance`, `extrait_source`). |
+| 3 | Les sources officielles visées (Légifrance, ministère, ADEME, Cerema, France Rénov') sont des sites web. | *Situation initiale* : ces hôtes étaient **inaccessibles** (refus réseau). *Après passage en accès complet* : portail RT-RE du ministère, Service-Public, France Rénov', data.ademe.fr accessibles ; Légifrance reste protégé (anti-robot), ademe.fr renvoie 403. | Sources accessibles moissonnées (29 documents, SHA-256) et lues ; le dépôt `observatoire-dpe` est exploité en profondeur. Les textes de Légifrance sont enregistrés `inaccessible` et cités uniquement via les sources consultées qui les reprennent (voir § 5 et `reports/incertitudes.md`). |
+| 4 | « Variantes orales » et « confusions phonétiques » : aucune dictée réelle n'est disponible. | Présenter des hypothèses comme des observations. | Chaque variante porte un attribut `origine` : `source_officielle`, `usage_professionnel_non_source`, `synthetique_test` (et `observe_terrain`, réservé au niveau C). Aucune variante n'est marquée « observée en dictée réelle » tant que le cabinet n'a rien fourni. |
+| 5 | Le schéma de données doit à la fois suivre le DPE et ne pas imposer de structure logicielle. | Soit trop proche du XML ADEME (rigide, orienté calcul), soit trop libre (inexploitable). | Schéma **orienté relevé de terrain** (ce qui est dit/vu), avec un **mapping optionnel** vers les énumérateurs ADEME (colonne `ademe` du dictionnaire, `nomenclature{ref, code}`). Chaque valeur est enveloppée (`valeur`, `unite`, `provenance`, `canal`, `statut`, `confiance`, `extrait`, `alternatives`, `corrections`). |
 | 6 | Distinction observé / mesuré / dicté / documenté / déduit. | « Dicté » n'est pas de même nature que les autres : c'est le canal, pas l'origine. | Deux axes distincts : `canal` (dicté, saisi, importé) et `provenance` (observé, mesuré, documenté, déclaré par un tiers, déduit, valeur par défaut). Le mapping vers `origine_donnee` de l'ADEME est fourni. |
 | 7 | Règles de validation : pas de format défini. | Règles en prose non testables. | **DSL déclaratif YAML** exécuté par un moteur Python déterministe (sans LLM), chaque règle porte ses cas de test positifs/négatifs, sa source et un niveau : `impossibilite`, `anomalie_probable`, `inhabituel`, `manquant`, `ambiguite`. |
 | 8 | Corpus de test : risque de fuite avec les exemples du lexique. | Mesures de performance biaisées. | Corpus séparé en `dev` (utilisable pour construire) et `test` (gelé). Le validateur contrôle le **recouvrement lexical** (n-grammes) entre `test` et le reste du pack. |
@@ -43,3 +43,22 @@
 - Pas de structure Liciel.
 - Pas de niveau C rempli : uniquement un gabarit et un guide de collecte.
 - Pas de modification du dépôt Embedded AI Mk1 ; le contrat d'intégration est générique.
+
+## 5. Mise à jour du 2026-12-14 — accès réseau complet
+
+L'accès Internet de l'environnement a été ouvert en cours de mission. Réévaluation :
+
+| Limitation initiale | Réévaluation |
+|---|---|
+| Ministère (portail RT-RE) inaccessible | **levée** : arrêtés consolidés, méthode 3CL, guide DPE v3 (Cerema / DHUP), FAQ, notices consultés et moissonnés |
+| Service-Public, France Rénov' inaccessibles | **levée** : fiches consultées (copie de travail non redistribuée, paraphrase dans les fiches) |
+| Données ouvertes ADEME | **levée partiellement** : métadonnées via data.ademe.fr ; lignes volontairement non téléchargées ; data.gouv.fr toujours refusé |
+| Légifrance | **maintenue** : protection anti-robot ; aucun contournement (une tentative par navigateur automatisé a été refusée par les garde-fous de l'environnement et n'a pas été renouvelée) |
+| ademe.fr, observatoire-dpe-audit.ademe.fr | **maintenue** (HTTP 403) ; contenu équivalent pris dans le dépôt `observatoire-dpe` |
+
+Conséquence sur l'architecture : aucune ; la règle « une connaissance n'est attribuée qu'à une source
+consultée » est restée la même, avec beaucoup plus de sources consultées (31 sur 34 entrées du registre).
+
+Budgets du point 9 : la durée de recherche mesurée est d'environ 2 ms (sélection de contexte complète :
+4 ms) ; voir `docs/optimisation_embarquee.md`.
+

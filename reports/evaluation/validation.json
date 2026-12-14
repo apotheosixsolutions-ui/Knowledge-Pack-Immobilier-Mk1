@@ -1,0 +1,76 @@
+{
+ "schemas": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 11
+ },
+ "ids": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 1
+ },
+ "manifeste": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 1
+ },
+ "sources": {
+  "erreurs": [],
+  "avertissements": [
+   "source jamais citée ni moissonnée : src:decrets-2020-1609-1610"
+  ],
+  "controles": 35
+ },
+ "ontologie": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 772
+ },
+ "nomenclatures": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 55
+ },
+ "lexique": {
+  "erreurs": [],
+  "avertissements": [
+   "forme partagée par plusieurs termes : « W » → ['immo:t:ouest', 'immo:t:watt']"
+  ],
+  "controles": 278
+ },
+ "champs": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 111
+ },
+ "regles": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 52
+ },
+ "kb": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 39
+ },
+ "corpus": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 42
+ },
+ "exemples": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 1
+ },
+ "generes": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 3
+ },
+ "harvest": {
+  "erreurs": [],
+  "avertissements": [],
+  "controles": 39
+ }
+}
