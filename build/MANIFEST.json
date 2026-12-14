@@ -1,0 +1,120 @@
+{
+ "budgets": {
+  "compact_total_octets": {
+   "max": 1000000,
+   "ok": true,
+   "valeur": 172737
+  },
+  "contexte_dynamique_jetons": {
+   "max": 1200,
+   "valeur": "borné par retrieve.select_context(budget=...)"
+  },
+  "noyau_jetons": {
+   "max": 700,
+   "ok": true,
+   "valeur": 493
+  }
+ },
+ "comptes": {
+  "concepts": 375,
+  "concepts_compact": 208,
+  "fiches_kb": 39,
+  "fiches_kb_compact": 35,
+  "hotwords_compact": 209,
+  "hotwords_full": 209,
+  "nomenclatures": 55,
+  "regles": 52,
+  "termes": 278,
+  "termes_noyau": 155
+ },
+ "estimation_jetons": "caractères / 3,5 (français) ; indicatif, dépend du tokeniseur du modèle",
+ "fichiers": {
+  "compact/champs.json": {
+   "jetons_estimes": 6226,
+   "octets": 21909,
+   "sha256": "30f094d242c791f96ec2568760b750b51f0f89eec65929b8dbaf386a88e4c8b7"
+  },
+  "compact/concepts.json": {
+   "jetons_estimes": 5043,
+   "octets": 17791,
+   "sha256": "0682c566b88b0cc2c11dd2cdfa9e0fefe4647eb365622b336d0e1977d3d0dae7"
+  },
+  "compact/hotwords.txt": {
+   "jetons_estimes": 743,
+   "octets": 2687,
+   "sha256": "ec64c47b270996b33111e1279652561c7d41be5dd689a99beaa65f80c47accf5"
+  },
+  "compact/kb.json": {
+   "jetons_estimes": 6224,
+   "octets": 22255,
+   "sha256": "310f67693d45bea6c1e9ab45d07f12312caf33519a96810b4142551e0db04694"
+  },
+  "compact/lexique.json": {
+   "jetons_estimes": 17913,
+   "octets": 63453,
+   "sha256": "e84e9050bbca6a9f65065c36a84b71713847018b4587c43f9142c582e6d4199e"
+  },
+  "compact/meta.json": {
+   "jetons_estimes": 197,
+   "octets": 699,
+   "sha256": "4295423bf7c2f68735f4ee87cadef029dba05a6c00bc725089d8b635b3c4b346"
+  },
+  "compact/noyau.md": {
+   "jetons_estimes": 494,
+   "octets": 1775,
+   "sha256": "6ee6edd0b3adeba0cec8b6a32599de10c0f569b1f57d92319a06cd3898970bea"
+  },
+  "compact/regles.json": {
+   "jetons_estimes": 10318,
+   "octets": 36540,
+   "sha256": "4d49dcf7d584c1ada4206de78fad1015b6e21fda4bc1e505edacf10ac1dd34a5"
+  },
+  "compact/tables.json": {
+   "jetons_estimes": 1601,
+   "octets": 5628,
+   "sha256": "82ea48ac4d13781644c8bb08861b0ff4438856ff1e491cbd0196f0de93de1c14"
+  },
+  "full/hotwords.txt": {
+   "octets": 2687,
+   "sha256": "ec64c47b270996b33111e1279652561c7d41be5dd689a99beaa65f80c47accf5"
+  },
+  "full/noyau.md": {
+   "octets": 1775,
+   "sha256": "6ee6edd0b3adeba0cec8b6a32599de10c0f569b1f57d92319a06cd3898970bea"
+  },
+  "full/pack_complet.json": {
+   "octets": 769269,
+   "sha256": "f7e324d465e7d690566b5a3fa642a4009cb25d407213c216b1337a925740783e"
+  },
+  "full/releve_logement.schema.json": {
+   "octets": 23300,
+   "sha256": "7ede162c626b4a97c6a4a7f62f8b4b796fd0926884e99d5b0a5c9de9e414fcab"
+  }
+ },
+ "pack": {
+  "date_gel_connaissances": "2026-12-14",
+  "id": "immobilier",
+  "langue": "fr-FR",
+  "version": "0.1.0",
+  "versions_reglementaires": [
+   {
+    "nom": "Méthode 3CL-DPE 2021",
+    "source": "src:mte-arrete-2021-03-31-methodes-annexe1-3cl",
+    "version": "mise à jour octobre 2021 (version consolidée consultée)"
+   },
+   {
+    "nom": "Modèle de données DPE ADEME",
+    "note": "DPE 2.6 valide jusqu'au 2026-12-31",
+    "source": "src:ademe-observatoire-dpe",
+    "valide_du": "2027-01-01",
+    "version": "10.1.0 (DPE 2.7)"
+   },
+   {
+    "nom": "Facteur de conversion électricité",
+    "note": "Information de contexte uniquement : le pack ne calcule pas d'étiquette.",
+    "source": "src:mte-faq-pef-electricite",
+    "valeurs": "2,3 (2021-2025) ; 1,9 (2026) ; 1,7 (à partir du 2027-01-01)"
+   }
+  ]
+ }
+}

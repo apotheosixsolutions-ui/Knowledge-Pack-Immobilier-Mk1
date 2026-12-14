@@ -1,0 +1,209 @@
+1er
+aérothermie
+agglo
+aggloméré
+année de construction
+appart
+appartement
+au dire de
+BA13
+baie
+ballon d'eau chaude
+ballon électrique
+ballon thermodynamique
+bloc béton creux
+blocs de béton creux
+brique creuse
+brique pleine
+briques creuses
+briques pleines doubles avec lame d'air
+briques pleines simples
+capteurs photovoltaïques
+CET
+chambre
+châssis de toit
+chaudière
+chaudière à condensation
+chaudière au mazout
+chaudière fioul
+chaudière fuel
+chaudière gaz à condensation
+chaudière gaz condensation
+chauffage collectif
+chauffe-eau électrique
+chauffe-eau thermodynamique
+chaufferie collective
+clim réversible
+climatisation réversible
+comble
+combles aménagés sous rampant
+combles non aménagés
+combles perdus
+contre-cloison
+convecteur
+convecteur électrique
+couchant
+cuisine
+cumulus
+dallage sur terre-plein
+dalle
+dalle béton
+dalle pleine
+date de construction
+déclaratif
+DF
+diagnostic de performance énergétique
+dire du propriétaire
+document
+doublage
+doublage isolant
+double flux
+double vitrage
+DPE
+DV
+E
+eau chaude
+eau chaude sanitaire
+ECS
+élec
+électricité
+électrique
+épaisseur
+est
+étage
+F
+F3
+façade
+facture
+fenêtre
+fenêtre de toit
+fioul
+fioul domestique
+gaz
+gaz de ville
+gaz naturel
+grenier
+grille-pain
+hauteur sous plafond
+HSP
+HSPm
+isolation extérieure
+isolation intérieure
+isolation sous enduit
+isolation thermique par l'extérieur
+isolation thermique par l'intérieur
+isolé par l'extérieur
+isolé par l'intérieur
+ITE
+ITI
+justificatif
+laine de roche
+laine de verre
+LDR
+LDV
+levant
+LNC
+local non chauffé
+maison
+maison individuelle
+mazout
+menuiserie PVC
+midi
+moellons
+mur
+mur en mitoyenneté
+mur en pierre
+mur mitoyen
+N
+non isolé
+nord
+notice
+O
+ouest
+ouverture
+PAC
+PAC air/air
+PAC air/eau
+panneaux photovoltaïques
+panneaux solaires
+paroi verticale
+paroi vitrée
+parpaing
+pas d'isolation
+pavillon
+PB
+période de construction
+PF
+PH
+pièce de vie
+pierre
+pierre de taille
+placo
+plafond
+plancher bas
+plancher haut
+plaque de plâtre
+plaque signalétique
+plâtre
+poêle à bois
+poêle à bûches
+poêle à granulés
+poêle à pellets
+poêle bûches
+poêle granulés
+pompe à chaleur
+pompe à chaleur air/air
+pompe à chaleur air/eau
+pont thermique
+porte
+porte d'entrée
+porte-fenêtre
+preuve
+PT
+PV
+PVC
+R
+R+1
+radiateur à eau
+radiateur à eau chaude
+radiateur acier
+radiateur fonte
+rampant
+RDC
+RdC
+résistance thermique
+rez-de-chaussée
+S
+salle à manger
+salle de bain
+salon
+sans isolant
+SDB
+SdB
+séjour
+septentrion
+SH
+SHAB
+simple vitrage
+sol
+sous rampant
+split
+sud
+surface habitable
+SV
+T2
+tabatière
+terre-plein
+thermo
+Velux
+ventilation mécanique contrôlée
+vide sanitaire
+VMC
+VMC DF
+VMC double flux
+volet roulant
+volets roulants
+VR
+VR électrique
+VS
+W
