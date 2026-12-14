@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:kb",
+  "title": "En-tête de fiche documentaire",
+  "type": "object",
+  "required": [
+    "id",
+    "titre",
+    "nature",
+    "concepts",
+    "sources",
+    "resume",
+    "fiabilite",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "urn:kp:core:common#/$defs/kpId"
+    },
+    "titre": {
+      "type": "string"
+    },
+    "nature": {
+      "$ref": "urn:kp:core:common#/$defs/nature"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/kpId"
+      }
+    },
+    "mots_cles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "$ref": "urn:kp:core:common#/$defs/sources"
+    },
+    "resume": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "Résumé compact (≤ 400 caractères) utilisé par la version embarquée."
+    },
+    "fiabilite": {
+      "enum": [
+        "elevee",
+        "moyenne",
+        "faible"
+      ]
+    },
+    "validation": {
+      "$ref": "urn:kp:core:common#/$defs/statutValidation"
+    },
+    "periode": {
+      "$ref": "urn:kp:core:common#/$defs/periodeValidite"
+    },
+    "niveau": {
+      "$ref": "urn:kp:core:common#/$defs/niveauCharge"
+    },
+    "remplace": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/kpId"
+      }
+    }
+  }
+}

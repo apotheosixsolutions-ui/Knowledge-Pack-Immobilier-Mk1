@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:common",
+  "title": "Définitions communes (niveau A)",
+  "$defs": {
+    "kpId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*:[a-z]+:[a-z0-9_.\\-]+$",
+      "description": "<domaine>:<type>:<slug>. Types: c concept, t terme, n nomenclature, r règle, kb fiche, tc cas de test, f champ."
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^src:[a-z0-9][a-z0-9\\-]*$"
+    },
+    "sourceRef": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "ref": {
+          "type": "string",
+          "description": "Localisation précise : page, section, table, identifiant d'énumérateur…"
+        },
+        "citation": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Extrait court, verbatim."
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/sourceRef"
+      }
+    },
+    "origine": {
+      "enum": [
+        "source_officielle",
+        "usage_professionnel_non_source",
+        "synthetique_test",
+        "observe_terrain"
+      ],
+      "description": "observe_terrain est réservé aux données réelles d'un cabinet (niveau C)."
+    },
+    "statutValidation": {
+      "enum": [
+        "verifie_source",
+        "a_valider_par_professionnel",
+        "hypothese",
+        "obsolete",
+        "valide_professionnel"
+      ]
+    },
+    "nature": {
+      "enum": [
+        "technique_generale",
+        "reglementaire",
+        "modele_donnees",
+        "methode_terrain",
+        "definition"
+      ]
+    },
+    "niveauCharge": {
+      "enum": [
+        "noyau",
+        "etendu",
+        "documentaire"
+      ],
+      "description": "noyau : chargé en permanence dans la version compacte ; etendu : chargé à la demande ; documentaire : recherche uniquement."
+    },
+    "variante": {
+      "type": "object",
+      "required": [
+        "forme",
+        "origine"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "forme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origine": {
+          "$ref": "#/$defs/origine"
+        },
+        "note": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceRef"
+          }
+        }
+      }
+    },
+    "periodeValidite": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valide_du": {
+          "type": "string",
+          "format": "date"
+        },
+        "valide_au": {
+          "type": "string",
+          "format": "date"
+        },
+        "version_reglementaire": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:term",
+  "title": "Terme du lexique",
+  "type": "object",
+  "required": [
+    "id",
+    "terme",
+    "categorie",
+    "concept",
+    "sources",
+    "niveau"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "urn:kp:core:common#/$defs/kpId"
+    },
+    "terme": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Facultative si 'concept' est renseigné : la définition est alors héritée du concept (source unique, évite les divergences)."
+    },
+    "categorie": {
+      "type": "string"
+    },
+    "sous_categorie": {
+      "type": "string"
+    },
+    "concept": {
+      "anyOf": [
+        {
+          "$ref": "urn:kp:core:common#/$defs/kpId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "synonymes": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/variante"
+      }
+    },
+    "abreviations": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "urn:kp:core:common#/$defs/variante"
+          }
+        ]
+      }
+    },
+    "variantes_orthographiques": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/variante"
+      }
+    },
+    "variantes_orales": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/variante"
+      }
+    },
+    "confusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "forme",
+          "risque",
+          "origine"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "forme": {
+            "type": "string"
+          },
+          "cible": {
+            "$ref": "urn:kp:core:common#/$defs/kpId"
+          },
+          "risque": {
+            "enum": [
+              "faible",
+              "moyen",
+              "eleve"
+            ]
+          },
+          "change_sens": {
+            "type": "boolean"
+          },
+          "origine": {
+            "$ref": "urn:kp:core:common#/$defs/origine"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exemples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "texte",
+          "origine"
+        ],
+        "properties": {
+          "texte": {
+            "type": "string"
+          },
+          "origine": {
+            "$ref": "urn:kp:core:common#/$defs/origine"
+          }
+        }
+      }
+    },
+    "unite_associee": {
+      "type": "string"
+    },
+    "niveau": {
+      "$ref": "urn:kp:core:common#/$defs/niveauCharge"
+    },
+    "hotword": {
+      "type": "boolean",
+      "description": "Proposé comme mot-clé prioritaire au moteur de reconnaissance vocale."
+    },
+    "sources": {
+      "$ref": "urn:kp:core:common#/$defs/sources"
+    },
+    "validation": {
+      "$ref": "urn:kp:core:common#/$defs/statutValidation"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "concept": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "definition"
+        ]
+      }
+    }
+  ]
+}

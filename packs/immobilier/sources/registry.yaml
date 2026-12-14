@@ -1,0 +1,382 @@
+# SOURCE REGISTRY — Knowledge Pack Immobilier
+# Règle d'or : une connaissance n'est attribuée qu'à une source dont le statut est « consulte ».
+# Les textes cités par une source consultée mais non lus directement sont « reference_indirecte_non_consulte ».
+# Niveaux d'autorité : 1 texte réglementaire | 2 méthode / modèle de données officiel | 3 guide officiel
+#                      4 information officielle grand public / données ouvertes | 5 rédaction interne non vérifiée
+# Les empreintes SHA-256 des copies sont dans harvest/*/manifest.json (contrôlées par le validateur).
+sources:
+
+  # ---------------------------------------------------------------- Niveau 1-2 : textes et méthode
+  - id: src:mte-arrete-2021-03-31-dpe-habitation-consolide
+    organisme: Ministère de la Transition écologique (DHUP) — version consolidée publiée sur le portail RT-RE
+    titre: Arrêté du 31 mars 2021 relatif au diagnostic de performance énergétique pour les bâtiments ou parties de bâtiments à usage d'habitation en France métropolitaine (NOR LOGL2033917A) — version consolidée
+    type_document: texte_reglementaire_consolide
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_arrete_du_31_03_2021_relatif_au_dpe_habitation.pdf
+    date_publication: "2021-04-16 (métadonnées PDF)"
+    date_consultation: 2026-12-14
+    date_entree_vigueur: "2021-07-01"
+    licence: Licence Ouverte / Etalab 2.0 (mention du portail RT-RE)
+    redistribution: texte_integral
+    niveau_autorite: 1
+    statut_consultation: consulte
+    perimetre: Contenu du DPE logement (rubriques obligatoires, définitions, étiquettes, recommandations).
+    references_precises: ["Article 1 (définitions, dont surface habitable renvoyant à l'article R. 111-2 du CCH)", "Articles 3 à 8 (contenu du DPE)"]
+    restrictions: ["Version consolidée éditée par le ministère, non équivalente juridiquement au JORF.", "Consolidation datée d'avril 2021 (métadonnées) : ne reflète pas les modifications ultérieures (arrêté du 8 octobre 2021, petites surfaces 2024, facteur de conversion 2026/2027)."]
+    incertitudes: ["Renvoi à l'article R. 111-2 du CCH, recodifié en R. 156-1 (le guide DPE v3 cite R156-1)."]
+    copie_locale: harvest/web/text/mte-arrete-2021-03-31-dpe-habitation-consolide.txt
+    cite_par: [src:cerema-dhup-guide-dpe-v3-2024]
+
+  - id: src:mte-arrete-2021-03-31-dpe-habitation-annexes
+    organisme: Ministère de la Transition écologique (DHUP)
+    titre: Annexes de l'arrêté du 31 mars 2021 relatif au DPE des bâtiments à usage d'habitation — version consolidée (descriptif des caractéristiques du bâtiment, modèles)
+    type_document: texte_reglementaire_consolide
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexes_arrete_du_31_03_2021_relatif_au_dpe_habitation.pdf
+    date_publication: "2021-10-25 (métadonnées PDF)"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 1
+    statut_consultation: consulte
+    perimetre: Liste des caractéristiques techniques qui figurent sur le DPE (enveloppe, systèmes), modèles de DPE.
+    references_precises: ["Annexe 1 — descriptif des caractéristiques techniques du bâtiment", "Nota : toute grandeur physique sera accompagnée d'une unité de mesure appropriée"]
+    restrictions: ["Consolidation d'octobre 2021."]
+    copie_locale: harvest/web/text/mte-arrete-2021-03-31-dpe-habitation-annexes.txt
+
+  - id: src:mte-arrete-2021-03-31-methodes-consolide
+    organisme: Ministère de la Transition écologique (DHUP)
+    titre: Arrêté du 31 mars 2021 relatif aux méthodes et procédures applicables au diagnostic de performance énergétique et aux logiciels l'établissant (NOR LOGL2106175A) — version consolidée
+    type_document: texte_reglementaire_consolide
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf
+    date_publication: "2021-10-25 (métadonnées PDF)"
+    date_consultation: 2026-12-14
+    date_entree_vigueur: "2021-07-01"
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 1
+    statut_consultation: consulte
+    perimetre: Cadre de la méthode 3CL-DPE 2021 et de l'évaluation des logiciels.
+    restrictions: ["Consolidation d'octobre 2021."]
+    copie_locale: harvest/web/text/mte-arrete-2021-03-31-methodes-consolide.txt
+
+  - id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl
+    organisme: Ministère de la Transition écologique (DHUP)
+    titre: Annexe 1 — Méthode de calcul 3CL-DPE 2021 (logements existants), dernière mise à jour octobre 2021
+    type_document: methode_officielle
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf
+    date_publication: "Octobre 2021 (mention en page de titre ; PDF généré le 2022-05-05)"
+    date_consultation: 2026-12-14
+    version: "3CL-DPE 2021, mise à jour octobre 2021"
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 2
+    statut_consultation: consulte
+    perimetre: Définitions techniques (parois, adjacences, coefficients b, U, ponts thermiques, baies, systèmes de chauffage, ECS, ventilation, climatisation) et tables de valeurs forfaitaires.
+    references_precises: ["§3 Déperditions de l'enveloppe", "§3.1 coefficient b", "§3.2 U des parois opaques", "§3.3 baies vitrées", "§3.4 ponts thermiques", "§4 renouvellement d'air", "§9-12 systèmes"]
+    restrictions: ["Le Knowledge Pack n'implémente PAS le calcul 3CL : la méthode n'est utilisée que pour le vocabulaire, les définitions et les domaines de valeurs."]
+    incertitudes: ["Version d'octobre 2021 : les évolutions de méthode prévues au 1er janvier 2027 (DPE 2.7, 'nouvelles technologies') ne sont pas couvertes par ce document mais le sont partiellement par les énumérateurs ADEME 10.1.0."]
+    copie_locale: harvest/web/text/mte-arrete-2021-03-31-methodes-annexe1-3cl.txt
+
+  - id: src:mte-arrete-2021-03-31-methodes-annexes2-3
+    organisme: Ministère de la Transition écologique (DHUP)
+    titre: Annexes 2 et 3 de l'arrêté du 31 mars 2021 relatif aux méthodes — procédure d'évaluation des logiciels
+    type_document: texte_reglementaire_consolide
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexes_2_et_3_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 1
+    statut_consultation: consulte
+    perimetre: Évaluation des logiciels DPE (hors périmètre direct du pack ; consulté pour le contexte).
+    copie_locale: harvest/web/text/mte-arrete-2021-03-31-methodes-annexes2-3.txt
+
+  - id: src:ademe-observatoire-dpe
+    organisme: ADEME / CSTB / DHUP — dépôt officiel de l'Observatoire DPE-Audit
+    titre: Modèle de données DPE et audit (XSD, énumérateurs, tables de valeurs, guide du modèle de données) et moteur de contrôle de cohérence
+    type_document: modele_donnees_officiel
+    url: https://gitlab.com/observatoire-dpe/observatoire-dpe
+    date_publication: "2026-12-02 (commit 1ecc4f27144fb36231e4426fbced389b18a12044)"
+    date_consultation: 2026-12-14
+    version: "modèle DPE 10.1.0 (DPE 2.7) du 2026-11-06 ; contrôle de cohérence DPE 1.25.2 du 2026-12-02"
+    date_entree_vigueur: "DPE 2.6 valide jusqu'au 2026-12-31 ; DPE 2.7 à partir du 2027-01-01"
+    licence: Licence Ouverte 2.0 (Etalab) — fichier LICENCE.md du dépôt
+    redistribution: texte_integral
+    niveau_autorite: 2
+    statut_consultation: consulte
+    perimetre: Nomenclatures officielles (énumérateurs) des données d'entrée du DPE ; contraintes entre champs (variables requises/interdites, énergies admissibles par générateur, parois autorisées par adjacence) ; contrôles de cohérence.
+    references_precises: ["modele_donnee/enums.json", "modele_donnee/enum_tables.xlsx", "modele_donnee/modele_donnee.xlsx", "modele_donnee/valeur_tables.xlsx (umur0)", "modele_donnee/document_guide_modele_donnee_DPE.docx", "svc_controle_coherence/controle_coherence/controle_coherence.py"]
+    restrictions: ["Modèle conçu pour la transmission de DPE calculés, pas pour la dictée : certaines distinctions (ex. périodes d'installation dans les libellés de générateurs) sont propres au calcul."]
+    incertitudes: ["Les énumérateurs intègrent déjà la version 2.7 (2027) alors que la méthode consolidée consultée date d'octobre 2021.", "Écarts de numérotation documentés par l'ADEME entre énumérateurs 'TRIBU' et 'observatoire' (difference_enum_tribu_observatoire.md)."]
+    copie_locale: harvest/ademe_observatoire_dpe/manifest.json
+
+  # ---------------------------------------------------------------- Niveau 3 : guides officiels
+  - id: src:cerema-dhup-guide-dpe-v3-2024
+    organisme: Cerema et DHUP (Ministère chargé du logement)
+    titre: Guide DPE logements — Guide à l'attention des diagnostiqueurs, version 3, juillet 2024 (DPE 3CL-2021)
+    type_document: guide_officiel
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/v3_guidedpe.pdf
+    date_publication: "2024-07 (version 3)"
+    date_consultation: 2026-12-14
+    version: "v3 juillet 2024 (v1 juin 2021, v2 octobre 2021)"
+    licence: Licence Ouverte / Etalab 2.0 (mention du portail RT-RE)
+    redistribution: texte_integral
+    niveau_autorite: 3
+    statut_consultation: consulte
+    perimetre: Pratique du diagnostiqueur — préparation de visite, documents à collecter, matériel, référencement des données d'entrée et justificatifs acceptables, zooms techniques (surfaces, isolation, ponts thermiques, inertie, équipements, ENR, collectif).
+    references_precises: ["Annexe 1 — Référencement des données (p. 82-95)", "Je prépare ma visite (p. 36-41)", "Je récolte les données d'entrée (p. 42-81)", "ZOOM sur la surface du bien (p. 48)", "ZOOM sur l'isolation (p. 57)", "ZOOM sur les ponts thermiques (p. 61)"]
+    restrictions: ["Guide d'interprétation, non réglementaire en lui-même.", "Antérieur aux changements de facteur de conversion de 2026 et 2027."]
+    copie_locale: harvest/web/text/cerema-dhup-guide-dpe-v3-2024.txt
+
+  - id: src:mte-guide-recommandations-travaux-2025
+    organisme: Cerema / Ministère chargé du logement
+    titre: Guide DPE / Audit et recommandations — Travaux d'amélioration de la performance énergétique (mars 2025)
+    type_document: guide_officiel
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/guide_recommandations_travaux_diagnostiqueurs_vf.pdf
+    date_publication: "2025-03"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 3
+    statut_consultation: consulte
+    perimetre: Recommandations de travaux (hors périmètre principal ; vocabulaire des postes de travaux et des matériaux).
+    copie_locale: harvest/web/text/mte-guide-recommandations-travaux-2025.txt
+
+  - id: src:mte-notice-dpe
+    organisme: Ministère de la Transition écologique
+    titre: Notice explicative de l'arrêté du 8 octobre 2021 modifiant la méthode de calcul et les modalités d'établissement du DPE
+    type_document: guide_officiel
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/notice_dpe-3.pdf
+    date_publication: "2021-10"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 3
+    statut_consultation: consulte
+    perimetre: Évolutions d'octobre 2021 (justification des données d'entrée, observation indirecte, doublage, ventilation par ouverture des fenêtres).
+    copie_locale: harvest/web/text/mte-notice-dpe.txt
+
+  - id: src:mte-dpe-collectif-donnees-entree-syndicats
+    organisme: Ministère chargé du logement
+    titre: DPE collectif — données d'entrée à fournir (syndicats de copropriétaires)
+    type_document: guide_officiel
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/dpe_collectif_donnees_d_entree_syndicats.pdf
+    date_publication: "2022-03"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 3
+    statut_consultation: consulte
+    perimetre: Liste des données et documents à réunir pour un DPE collectif.
+    copie_locale: harvest/web/text/mte-dpe-collectif-donnees-entree-syndicats.txt
+
+  - id: src:mte-dpe-collectif-donnees-entree-bailleurs
+    organisme: Ministère chargé du logement
+    titre: DPE collectif — données d'entrée à fournir (bailleurs)
+    type_document: guide_officiel
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/dpe_collectif_donnees_d_entree_bailleurs.pdf
+    date_publication: "2022-03"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 3
+    statut_consultation: consulte
+    perimetre: Liste des données et documents à réunir pour un DPE collectif (bailleurs).
+    copie_locale: harvest/web/text/mte-dpe-collectif-donnees-entree-bailleurs.txt
+
+  # ---------------------------------------------------------------- Niveau 4 : information officielle / données ouvertes
+  - id: src:mte-faq-pef-electricite
+    organisme: Ministère chargé du logement — portail RT-RE
+    titre: FAQ DPE — Modification du facteur de conversion en énergie primaire de l'électricité
+    type_document: page_information_officielle
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/faq-dpe-modification-du-facteur-de-conversion-en-a1021.html
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Historique du facteur de conversion de l'électricité (2,58 → 2,3 en 2021 → 1,9 au 1er janvier 2026 → 1,7 au 1er janvier 2027).
+    references_precises: ["« abaissé à 2,3 en 2021 et à 1,9 en 2026 »", "« arrêté du 19 août 2026 […] qui entrera en vigueur le 1er janvier 2027 »"]
+    incertitudes: ["L'arrêté du 19 août 2026 lui-même n'a pas été consulté (Légifrance inaccessible)."]
+    copie_locale: harvest/web/text/mte-faq-pef-electricite.txt
+
+  - id: src:mte-portail-rtre-presentation-dpe
+    organisme: Ministère chargé du logement — portail RT-RE
+    titre: Présentation générale du DPE (liste des textes réglementaires et liens)
+    type_document: page_information_officielle
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/presentation-generale-du-dpe-a783.html
+    date_publication: "2024-05-30"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Corpus réglementaire DPE (décrets 2020-1609 et 2020-1610, arrêtés du 31 mars 2021, 17 juin 2021, 8 octobre 2021, 3 novembre 2022 ; articles L.126-26 à L.126-33 du CCH).
+    copie_locale: harvest/web/text/mte-portail-rtre-presentation-dpe.txt
+
+  - id: src:mte-portail-rtre-dpe-logement
+    organisme: Ministère chargé du logement — portail RT-RE
+    titre: DPE Logement (opposabilité, justification des données)
+    type_document: page_information_officielle
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/dpe-logement-a786.html
+    date_publication: "2024-05-30"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Opposabilité du DPE depuis le 1er juillet 2021 ; justification des données par documents et relevés.
+    copie_locale: harvest/web/text/mte-portail-rtre-dpe-logement.txt
+
+  - id: src:mte-infographie-dpe-10-points
+    organisme: Ministère de la Transition écologique
+    titre: Infographie — Le nouveau DPE en 10 points
+    type_document: page_information_officielle
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/infographie_le_nouveau_dpe_en_10_points-2.pdf
+    date_publication: "2021-06"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Synthèse grand public de la réforme 2021.
+    restrictions: ["Antérieure aux modifications d'octobre 2021 et de 2026-2027."]
+    copie_locale: harvest/web/text/mte-infographie-dpe-10-points.txt
+
+  - id: src:mte-comprendre-mon-dpe
+    organisme: Ministère de la Transition écologique
+    titre: Comprendre mon DPE (fiche grand public)
+    type_document: page_information_officielle
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/comprendre_mon_dpe.pdf
+    date_publication: "2022-12"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Etalab 2.0
+    redistribution: texte_integral
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Lecture d'un DPE par un particulier.
+    copie_locale: harvest/web/text/mte-comprendre-mon-dpe.txt
+
+  - id: src:mte-ecologie-page-dpe
+    organisme: Ministères Transition écologique, Aménagement du territoire
+    titre: Diagnostic de performance énergétique — DPE (page de politique publique)
+    type_document: page_information_officielle
+    url: https://www.ecologie.gouv.fr/politiques-publiques/diagnostic-performance-energetique-dpe
+    date_consultation: 2026-12-14
+    licence: "Non vérifiée explicitement sur la page — redistribution limitée aux métadonnées et citations courtes"
+    redistribution: extraits_courts
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Présentation institutionnelle du DPE.
+
+  - id: src:ademe-opendata-dpe03existant
+    organisme: ADEME — data.ademe.fr
+    titre: Jeu de données ouvert « DPE Logements existants (depuis juillet 2021) » — métadonnées et schéma des colonnes
+    type_document: jeu_donnees_ouvert
+    url: https://data.ademe.fr/datasets/dpe03existant
+    date_publication: "mise à jour 2026-10-29"
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte / Open Licence version 2.0
+    redistribution: texte_integral
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Vocabulaire et libellés des colonnes publiées (≈ 230 champs) ; seules les métadonnées ont été collectées (aucune donnée de logement).
+    restrictions: ["Les lignes du jeu de données (DPE réels) n'ont PAS été téléchargées : hors périmètre et potentiellement identifiantes."]
+    copie_locale: harvest/web/text/ademe-opendata-dpe03existant.txt
+
+  - id: src:france-renov-dpe-audit
+    organisme: France Rénov' (Anah)
+    titre: Réaliser un DPE ou un audit énergétique
+    type_document: page_information_officielle
+    url: https://france-renov.gouv.fr/preparer-projet/dpe-audit
+    date_consultation: 2026-12-14
+    licence: "Non vérifiée — métadonnées seulement"
+    redistribution: metadonnees_seulement
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Information grand public DPE / audit.
+
+  - id: src:sp-f16096-dpe
+    organisme: DILA — Service-Public.gouv.fr
+    titre: Diagnostic immobilier — diagnostic de performance énergétique (DPE)
+    type_document: page_information_officielle
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F16096
+    date_publication: "vérifié le 2026-01-01"
+    date_consultation: 2026-12-14
+    licence: "Non vérifiée pour ce contenu — métadonnées et citations courtes seulement"
+    redistribution: extraits_courts
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Obligations, durée de validité, cas d'usage du DPE.
+
+  - id: src:sp-f10798-diagnostics-vente
+    organisme: DILA — Service-Public.gouv.fr
+    titre: Quels sont les diagnostics immobiliers à fournir en cas de vente d'un logement ?
+    type_document: page_information_officielle
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F10798
+    date_publication: "vérifié le 2025-03-07"
+    date_consultation: 2026-12-14
+    licence: "Non vérifiée — métadonnées et citations courtes"
+    redistribution: extraits_courts
+    niveau_autorite: 4
+    statut_consultation: consulte
+    perimetre: Liste des diagnostics du dossier de diagnostic technique (base de l'architecture d'extension).
+  - {id: src:sp-f742-amiante, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic immobilier : état d'amiante", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F742", date_publication: "vérifié le 2026-10-16", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : diagnostic amiante."}
+  - {id: src:sp-f1142-plomb-crep, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic immobilier : constat de risque d'exposition au plomb (CREP)", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1142", date_publication: "vérifié le 2026-08-17", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : plomb (CREP)."}
+  - {id: src:sp-f17337-gaz, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic immobilier : état de l'installation intérieure de gaz", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F17337", date_publication: "vérifié le 2026-09-17", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : gaz."}
+  - {id: src:sp-f18692-electricite, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic immobilier : état de l'installation intérieure d'électricité", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F18692", date_publication: "vérifié le 2026-09-17", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : électricité."}
+  - {id: src:sp-f3150-termites, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic termites et autres insectes xylophages", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F3150", date_publication: "vérifié le 2026-02-26", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : termites."}
+  - {id: src:sp-f12239-etat-risques, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic immobilier : état des risques", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12239", date_publication: "vérifié le 2026-09-28", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : état des risques."}
+  - {id: src:sp-f31685-assainissement, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic immobilier : assainissement des eaux usées", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31685", date_publication: "vérifié le 2026-12-11", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : assainissement."}
+  - {id: src:sp-f35266-bruit-aeroports, organisme: DILA — Service-Public.gouv.fr, titre: "Diagnostic bruit des aéroports (état des nuisances sonores aériennes)", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F35266", date_publication: "vérifié le 2026-08-20", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : bruit aéroports."}
+  - {id: src:sp-f37110-audit-energetique, organisme: DILA — Service-Public.gouv.fr, titre: "Audit énergétique en cas de vente d'un bien dit « passoire thermique »", type_document: page_information_officielle, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F37110", date_publication: "vérifié le 2026-09-14", date_consultation: 2026-12-14, licence: "Non vérifiée — métadonnées", redistribution: metadonnees_seulement, niveau_autorite: 4, statut_consultation: consulte, perimetre: "Extension prévue : audit énergétique."}
+
+  # ---------------------------------------------------------------- Références indirectes (citées, non consultées)
+  - id: src:cch-r156-1
+    organisme: République française — Code de la construction et de l'habitation
+    titre: Article R. 156-1 du CCH (définition de la surface habitable ; ancien R. 111-2)
+    type_document: texte_reglementaire
+    url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043819491
+    date_consultation: 2026-12-14
+    licence: Licence Ouverte (données Légifrance)
+    redistribution: aucune
+    niveau_autorite: 1
+    statut_consultation: inaccessible
+    perimetre: Définition de la surface habitable.
+    incertitudes: ["Légifrance protégé par un filtre anti-robot : texte non consulté directement. Contenu connu uniquement via la citation qu'en fait le guide DPE v3 (p. 48-49)."]
+    cite_par: [src:cerema-dhup-guide-dpe-v3-2024]
+
+  - id: src:arrete-2026-08-19-pef-electricite
+    organisme: République française
+    titre: Arrêté du 19 août 2026 modifiant le facteur de conversion de l'énergie finale en énergie primaire de l'électricité relatif au DPE
+    type_document: texte_reglementaire
+    date_entree_vigueur: "2027-01-01"
+    licence: Licence Ouverte (données Légifrance)
+    redistribution: aucune
+    niveau_autorite: 1
+    statut_consultation: reference_indirecte_non_consulte
+    perimetre: Facteur de conversion 1,7 pour l'électricité.
+    cite_par: [src:mte-faq-pef-electricite]
+
+  - id: src:decrets-2020-1609-1610
+    organisme: République française
+    titre: Décrets n° 2020-1609 et n° 2020-1610 du 17 décembre 2020 (DPE et affichage ; durée de validité)
+    type_document: texte_reglementaire
+    url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042695121
+    licence: Licence Ouverte (données Légifrance)
+    redistribution: aucune
+    niveau_autorite: 1
+    statut_consultation: inaccessible
+    perimetre: Cadre du DPE réformé et validité des anciens DPE.
+    cite_par: [src:mte-portail-rtre-presentation-dpe]
+
+  # ---------------------------------------------------------------- Niveau 5 : rédaction interne
+  - id: src:redaction-kp
+    organisme: Knowledge Pack Immobilier Mk1 (rédaction)
+    titre: Connaissance générale du domaine rédigée pour le pack, non adossée à une source consultée
+    type_document: redaction_interne
+    date_consultation: 2026-12-14
+    licence: Licence du dépôt
+    redistribution: texte_integral
+    niveau_autorite: 5
+    statut_consultation: consulte
+    perimetre: Synonymes et variantes d'usage courant, ordres de grandeur, confusions phonétiques hypothétiques, formulations de règles. Tout élément s'appuyant uniquement sur cette source porte le statut « a_valider_par_professionnel » ou « hypothese ».
+    restrictions: ["Ne jamais présenter comme officiel.", "Doit être relu par un diagnostiqueur certifié (phase Beuneche)."]

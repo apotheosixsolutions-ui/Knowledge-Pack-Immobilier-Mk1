@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:nomenclature",
+  "title": "Nomenclature",
+  "type": "object",
+  "required": [
+    "id",
+    "label",
+    "type",
+    "valeurs",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "urn:kp:core:common#/$defs/kpId"
+    },
+    "label": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "officielle_extraite",
+        "terrain"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "referentiel": {
+      "type": "object"
+    },
+    "version_referentiel": {
+      "type": "string"
+    },
+    "valeurs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "label"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "concept": {
+            "$ref": "urn:kp:core:common#/$defs/kpId"
+          },
+          "metadonnees": {
+            "type": "object"
+          },
+          "correspondances": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "sources": {
+      "$ref": "urn:kp:core:common#/$defs/sources"
+    },
+    "genere_par": {
+      "type": "string"
+    }
+  }
+}

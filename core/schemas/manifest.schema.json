@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:manifest",
+  "title": "Manifeste de pack (niveau A)",
+  "type": "object",
+  "required": [
+    "id",
+    "nom",
+    "version",
+    "niveau",
+    "domaine",
+    "langue",
+    "modules",
+    "licence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9\\-]*$"
+    },
+    "nom": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-z0-9.]+)?$"
+    },
+    "niveau": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "domaine": {
+      "type": "string"
+    },
+    "prefixe_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*$"
+    },
+    "langue": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "etend": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pack",
+          "version_min"
+        ],
+        "properties": {
+          "pack": {
+            "type": "string"
+          },
+          "version_min": {
+            "type": "string"
+          },
+          "version_max_exclue": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "chemin"
+        ],
+        "properties": {
+          "chemin": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "licence": {
+      "type": "string"
+    },
+    "date_gel_connaissances": {
+      "type": "string",
+      "format": "date"
+    },
+    "versions_reglementaires": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "mainteneurs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "surcharges": {
+      "type": "array",
+      "description": "Niveau C uniquement : surcharges tracées d'éléments du niveau B.",
+      "items": {
+        "type": "object",
+        "required": [
+          "cible",
+          "champ",
+          "valeur",
+          "justification"
+        ],
+        "properties": {
+          "cible": {
+            "$ref": "urn:kp:core:common#/$defs/kpId"
+          },
+          "champ": {
+            "type": "string"
+          },
+          "valeur": {},
+          "justification": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:concept",
+  "title": "Concept d'ontologie",
+  "type": "object",
+  "required": [
+    "id",
+    "label",
+    "definition",
+    "est_un",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "urn:kp:core:common#/$defs/kpId"
+    },
+    "label": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 10
+    },
+    "est_un": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Concept parent (hiérarchie) ; null pour une racine."
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "cible"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "cible": {
+            "$ref": "urn:kp:core:common#/$defs/kpId"
+          },
+          "cardinalite": {
+            "type": "string",
+            "pattern": "^(0|1|\\d+)\\.\\.(1|\\d+|n)$"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "proprietes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nom",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "nom": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "nombre",
+              "entier",
+              "texte",
+              "booleen",
+              "date",
+              "annee",
+              "enum",
+              "reference"
+            ]
+          },
+          "unite": {
+            "type": "string"
+          },
+          "nomenclature": {
+            "$ref": "urn:kp:core:common#/$defs/kpId"
+          },
+          "cible": {
+            "$ref": "urn:kp:core:common#/$defs/kpId"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mapping": {
+      "type": "array",
+      "description": "Correspondances vers des référentiels externes (ex. énumérateurs ADEME).",
+      "items": {
+        "type": "object",
+        "required": [
+          "referentiel",
+          "codes"
+        ],
+        "properties": {
+          "referentiel": {
+            "type": "string"
+          },
+          "codes": {
+            "type": "array"
+          },
+          "methode": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "statut": {
+      "enum": [
+        "actif",
+        "extension_prevue",
+        "obsolete"
+      ]
+    },
+    "sources": {
+      "$ref": "urn:kp:core:common#/$defs/sources"
+    },
+    "validation": {
+      "$ref": "urn:kp:core:common#/$defs/statutValidation"
+    }
+  }
+}

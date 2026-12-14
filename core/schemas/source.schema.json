@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:source",
+  "title": "Entrée du registre des sources",
+  "type": "object",
+  "required": [
+    "id",
+    "organisme",
+    "titre",
+    "type_document",
+    "niveau_autorite",
+    "statut_consultation",
+    "licence",
+    "perimetre"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "urn:kp:core:common#/$defs/sourceId"
+    },
+    "organisme": {
+      "type": "string"
+    },
+    "titre": {
+      "type": "string"
+    },
+    "type_document": {
+      "enum": [
+        "texte_reglementaire",
+        "texte_reglementaire_consolide",
+        "methode_officielle",
+        "modele_donnees_officiel",
+        "guide_officiel",
+        "page_information_officielle",
+        "jeu_donnees_ouvert",
+        "code_source_officiel",
+        "redaction_interne"
+      ]
+    },
+    "url": {
+      "type": "string"
+    },
+    "url_hebergeur": {
+      "type": "string"
+    },
+    "date_publication": {
+      "type": "string"
+    },
+    "date_consultation": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "string"
+    },
+    "date_entree_vigueur": {
+      "type": "string"
+    },
+    "date_fin_vigueur": {
+      "type": "string"
+    },
+    "licence": {
+      "type": "string"
+    },
+    "redistribution": {
+      "enum": [
+        "texte_integral",
+        "extraits_courts",
+        "metadonnees_seulement",
+        "aucune"
+      ]
+    },
+    "niveau_autorite": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1 texte réglementaire ; 2 méthode / modèle de données officiel ; 3 guide officiel ; 4 information officielle grand public / données ouvertes ; 5 rédaction interne non vérifiée."
+    },
+    "statut_consultation": {
+      "enum": [
+        "consulte",
+        "reference_indirecte_non_consulte",
+        "inaccessible"
+      ]
+    },
+    "perimetre": {
+      "type": "string"
+    },
+    "references_precises": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "incertitudes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "empreinte_sha256": {
+      "type": "string"
+    },
+    "copie_locale": {
+      "type": "string"
+    },
+    "remplace": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/sourceId"
+      }
+    },
+    "remplace_par": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/sourceId"
+      }
+    },
+    "cite_par": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:kp:core:common#/$defs/sourceId"
+      }
+    }
+  }
+}
