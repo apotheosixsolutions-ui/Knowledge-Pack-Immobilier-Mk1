@@ -1,0 +1,133 @@
+# Nomenclatures « terrain » : listes contrôlées propres au pack, utiles à la capture vocale
+# et à la validation. Elles NE remplacent PAS les nomenclatures officielles ADEME (dossier
+# officielles/) : chaque valeur indique, quand elle existe, sa correspondance officielle.
+_s:
+  K: &K {id: src:redaction-kp}
+  A: &A {id: src:ademe-observatoire-dpe}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+  M: &M {id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl}
+
+nomenclatures:
+  - id: immo:n:terrain.provenance
+    label: Provenance d'une valeur relevée
+    type: terrain
+    description: >-
+      Comment la valeur a été obtenue. Distinct du canal (dicté, saisi, importé). La correspondance
+      avec ademe.origine_donnee est indicative : elle ne vaut pas recevabilité de la donnée, qui reste
+      une décision du diagnostiqueur. Une information déclarée (orale) n'est pas un relevé accepté
+      selon le guide DPE (p.10) : elle n'a pas de correspondance officielle.
+    valeurs:
+      - {code: mesure, label: mesurée (instrument, mètre, télémètre), concept: immo:c:mesure, correspondances: {ademe.origine_donnee: 2}}
+      - {code: observe, label: observée directement ou indirectement (commentée), concept: immo:c:observation_directe, correspondances: {ademe.origine_donnee: 2}}
+      - {code: documente, label: issue d'un document justificatif, concept: immo:c:document_justificatif, correspondances: {ademe.origine_donnee: 3}}
+      - {code: declare, label: déclarée oralement (propriétaire, occupant, syndic), concept: immo:c:information_orale, correspondances: {ademe.origine_donnee: null}}
+      - {code: deduit, label: déduite d'autres valeurs ou du contexte (par le système ou l'opérateur), correspondances: {ademe.origine_donnee: 5}, metadonnees: {note: "« estimé » ADEME (5) est la correspondance la plus proche ; à valider."}}
+      - {code: defaut, label: valeur par défaut de la méthode, concept: immo:c:valeur_par_defaut, correspondances: {ademe.origine_donnee: [1, 6]}}
+      - {code: inconnu, label: provenance non indiquée}
+    sources: [*G, *A, *K]
+
+  - id: immo:n:terrain.canal
+    label: Canal de saisie
+    type: terrain
+    valeurs:
+      - {code: dicte, label: dicté (transcription vocale)}
+      - {code: saisi, label: saisi au clavier ou par sélection}
+      - {code: importe, label: importé d'un fichier ou d'un autre logiciel}
+      - {code: photo, label: extrait d'une photographie (plaque signalétique, étiquette)}
+    sources: [*K]
+
+  - id: immo:n:terrain.statut_valeur
+    label: Statut d'une valeur
+    type: terrain
+    description: >-
+      Les statuts autres que « renseigne » ne sont jamais convertis silencieusement en valeur.
+      « inconnu » (constaté non déterminable) est différent de « non_renseigne » (pas encore abordé).
+    valeurs:
+      - {code: renseigne, label: valeur fournie}
+      - {code: inconnu, label: "non déterminable sur place (non visible, non accessible, pas de justificatif)"}
+      - {code: non_renseigne, label: pas encore abordé}
+      - {code: non_applicable, label: sans objet pour ce bien}
+      - {code: contradictoire, label: plusieurs valeurs incompatibles ont été données}
+      - {code: a_confirmer, label: "valeur proposée avec doute exprimé (« je crois », « à vérifier »)"}
+    sources: [*K]
+
+  - id: immo:n:terrain.confiance
+    label: Niveau de confiance de l'extraction
+    type: terrain
+    valeurs:
+      - {code: elevee, label: forme non ambiguë reconnue dans le lexique et contexte cohérent}
+      - {code: moyenne, label: forme reconnue mais confusion connue possible ou contexte partiel}
+      - {code: faible, label: forme incertaine, déduction ou transcription douteuse}
+    sources: [*K]
+
+  - id: immo:n:terrain.niveau_signalement
+    label: Niveau d'un signalement de validation
+    type: terrain
+    description: Aucun signalement ne corrige une valeur ; il propose au plus une question.
+    valeurs:
+      - {code: impossibilite, label: "configuration impossible (physiquement, ou refusée par les contrôles officiels)"}
+      - {code: anomalie_probable, label: très probablement une erreur (unité, transcription, association)}
+      - {code: inhabituel, label: possible mais rare ; à confirmer}
+      - {code: manquant, label: information requise dans ce contexte et absente}
+      - {code: ambiguite, label: formulation à plusieurs lectures}
+    sources: [*K]
+
+  - id: immo:n:terrain.unites
+    label: Unités reconnues et conversion vers l'unité de référence
+    type: terrain
+    description: >-
+      facteur = valeur en unité de référence pour 1 unité. Une conversion n'est appliquée que si
+      l'unité est explicitement exprimée ; une unité implicite (« parpaing de vingt ») reste à confirmer.
+    valeurs:
+      - {code: m, label: mètre, concept: immo:c:u_metre, metadonnees: {dimension: longueur, reference: m, facteur: 1}}
+      - {code: cm, label: centimètre, concept: immo:c:u_centimetre, metadonnees: {dimension: longueur, reference: m, facteur: 0.01}}
+      - {code: mm, label: millimètre, concept: immo:c:u_millimetre, metadonnees: {dimension: longueur, reference: m, facteur: 0.001}}
+      - {code: m2, label: mètre carré, concept: immo:c:u_metre_carre, metadonnees: {dimension: surface, reference: m2, facteur: 1}}
+      - {code: m3, label: mètre cube, concept: immo:c:u_metre_cube, metadonnees: {dimension: volume, reference: m3, facteur: 1}}
+      - {code: L, label: litre, concept: immo:c:u_litre, metadonnees: {dimension: volume, reference: m3, facteur: 0.001}}
+      - {code: kW, label: kilowatt, concept: immo:c:u_kilowatt, metadonnees: {dimension: puissance, reference: kW, facteur: 1}}
+      - {code: W, label: watt, concept: immo:c:u_watt, metadonnees: {dimension: puissance, reference: kW, facteur: 0.001}}
+      - {code: kWh, label: kilowattheure, concept: immo:c:u_kwh, metadonnees: {dimension: energie, reference: kWh, facteur: 1}}
+      - {code: deg, label: degré d'angle, concept: immo:c:u_degre, metadonnees: {dimension: angle, reference: deg, facteur: 1}}
+      - {code: degC, label: degré Celsius, concept: immo:c:u_degre_celsius, metadonnees: {dimension: temperature, reference: degC, facteur: 1}}
+      - {code: W/m2K, label: watt par mètre carré kelvin, concept: immo:c:u_w_m2k, metadonnees: {dimension: transmission_surfacique, reference: W/m2K, facteur: 1}}
+      - {code: m2K/W, label: mètre carré kelvin par watt, concept: immo:c:u_m2k_w, metadonnees: {dimension: resistance_thermique, reference: m2K/W, facteur: 1}}
+      - {code: W/mK, label: watt par mètre kelvin, concept: immo:c:u_w_mk, metadonnees: {dimension: conductivite, reference: W/mK, facteur: 1}}
+      - {code: pct, label: pour cent, concept: immo:c:u_pourcent, metadonnees: {dimension: ratio, reference: pct, facteur: 1}}
+      - {code: an, label: année civile, concept: immo:c:annee, metadonnees: {dimension: date, reference: an, facteur: 1}}
+    sources: [*K]
+
+  - id: immo:n:terrain.secteur_orientation
+    label: Secteurs d'orientation (azimut en degrés, 0 = nord, sens horaire)
+    type: terrain
+    description: >-
+      Règle officielle : quatre secteurs de 90° centrés sur les points cardinaux ; les orientations
+      intermédiaires (bornes à 45°) sont rattachées au Nord ou au Sud. Nord = [315 ; 45] bornes incluses,
+      Est = ]45 ; 135[, Sud = [135 ; 225] bornes incluses, Ouest = ]225 ; 315[.
+    valeurs:
+      - {code: nord, label: Nord, concept: immo:c:nord, metadonnees: {azimut_min: 315, azimut_max: 45, bornes_incluses: true}, correspondances: {ademe.orientation: 2}}
+      - {code: est, label: Est, concept: immo:c:est, metadonnees: {azimut_min: 45, azimut_max: 135, bornes_incluses: false}, correspondances: {ademe.orientation: 3}}
+      - {code: sud, label: Sud, concept: immo:c:sud, metadonnees: {azimut_min: 135, azimut_max: 225, bornes_incluses: true}, correspondances: {ademe.orientation: 1}}
+      - {code: ouest, label: Ouest, concept: immo:c:ouest, metadonnees: {azimut_min: 225, azimut_max: 315, bornes_incluses: false}, correspondances: {ademe.orientation: 4}}
+      - {code: horizontal, label: Horizontal, concept: immo:c:horizontal, metadonnees: {note: "Classes d'inclinaison des baies : <25°, 25°–75°, ≥75° (guide p.65). Le seuil exact qui fait retenir « horizontal » plutôt qu'une orientation n'a pas été trouvé explicitement : à confirmer."}, correspondances: {ademe.orientation: 5}}
+    sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§ apports solaires, p.47"}, {id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.65"}]
+
+  - id: immo:n:terrain.annee_vers_periode
+    label: Correspondance année → période de construction / d'isolation ADEME
+    type: terrain
+    description: >-
+      Dérivée des libellés de ademe.periode_construction (« avant 1948 », « 1948-1974 », …, « après 2021 »).
+      Hypothèse : les bornes des libellés « AAAA-AAAA » sont incluses. Une année approximative
+      (« années soixante-dix ») couvrant deux périodes reste « a_confirmer ».
+    valeurs:
+      - {code: 1, label: avant 1948, metadonnees: {annee_max: 1947}, correspondances: {ademe.periode_construction: 1, ademe.periode_isolation: 1}}
+      - {code: 2, label: 1948-1974, metadonnees: {annee_min: 1948, annee_max: 1974}, correspondances: {ademe.periode_construction: 2, ademe.periode_isolation: 2}}
+      - {code: 3, label: 1975-1977, metadonnees: {annee_min: 1975, annee_max: 1977}, correspondances: {ademe.periode_construction: 3, ademe.periode_isolation: 3}}
+      - {code: 4, label: 1978-1982, metadonnees: {annee_min: 1978, annee_max: 1982}, correspondances: {ademe.periode_construction: 4, ademe.periode_isolation: 4}}
+      - {code: 5, label: 1983-1988, metadonnees: {annee_min: 1983, annee_max: 1988}, correspondances: {ademe.periode_construction: 5, ademe.periode_isolation: 5}}
+      - {code: 6, label: 1989-2000, metadonnees: {annee_min: 1989, annee_max: 2000}, correspondances: {ademe.periode_construction: 6, ademe.periode_isolation: 6}}
+      - {code: 7, label: 2001-2005, metadonnees: {annee_min: 2001, annee_max: 2005}, correspondances: {ademe.periode_construction: 7, ademe.periode_isolation: 7}}
+      - {code: 8, label: 2006-2012, metadonnees: {annee_min: 2006, annee_max: 2012}, correspondances: {ademe.periode_construction: 8, ademe.periode_isolation: 8}}
+      - {code: 9, label: 2013-2021, metadonnees: {annee_min: 2013, annee_max: 2021}, correspondances: {ademe.periode_construction: 9, ademe.periode_isolation: 9}}
+      - {code: 10, label: après 2021, metadonnees: {annee_min: 2022}, correspondances: {ademe.periode_construction: 10, ademe.periode_isolation: 10}}
+    sources: [{id: src:ademe-observatoire-dpe, ref: "enum periode_construction / periode_isolation"}, *K]

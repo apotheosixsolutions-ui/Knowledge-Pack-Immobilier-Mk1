@@ -11,13 +11,21 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class _Loader(yaml.SafeLoader):
-    """SafeLoader qui laisse les dates en chaînes ISO (les schémas attendent des chaînes)."""
+    """SafeLoader adapté au pack.
+
+    - les dates restent des chaînes ISO (les schémas attendent des chaînes) ;
+    - seuls ``true``/``false`` sont des booléens : en YAML 1.1, ``NO`` (nord-ouest),
+      ``yes``, ``on``, ``off``… seraient sinon convertis silencieusement.
+    """
 
 
+_BOOL = re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$")
 _Loader.yaml_implicit_resolvers = {
-    k: [(tag, rx) for tag, rx in v if tag != "tag:yaml.org,2002:timestamp"]
+    k: [(tag, rx) for tag, rx in v if tag not in ("tag:yaml.org,2002:timestamp", "tag:yaml.org,2002:bool")]
     for k, v in yaml.SafeLoader.yaml_implicit_resolvers.items()
 }
+for _c in "tTfF":
+    _Loader.yaml_implicit_resolvers.setdefault(_c, []).insert(0, ("tag:yaml.org,2002:bool", _BOOL))
 
 
 def load_yaml(path: Path):

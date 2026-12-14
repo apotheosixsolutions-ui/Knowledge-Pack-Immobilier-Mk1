@@ -1,0 +1,253 @@
+# LEXICON — Enveloppe : parois, matériaux, isolation, planchers, toitures, ponts thermiques.
+# origine des variantes :
+#   source_officielle             forme attestée dans une source consultée (libellé ADEME, guide, méthode)
+#   usage_professionnel_non_source forme d'usage courant connue des rédacteurs, NON vérifiée sur une source
+#   synthetique_test              forme inventée pour les tests (variantes orales, erreurs de transcription)
+# Aucune variante n'est « observée en dictée réelle » : ce statut (observe_terrain) est réservé au niveau C.
+# La définition d'un terme est héritée de son concept lorsqu'elle est absente.
+_s:
+  K: &K {id: src:redaction-kp}
+  A: &A {id: src:ademe-observatoire-dpe}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+termes:
+  # ------------------------------------------------------------------ parois
+  - id: immo:t:mur
+    terme: mur
+    concept: immo:c:mur
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: noyau
+    hotword: true
+    synonymes: [{forme: paroi verticale, origine: usage_professionnel_non_source}, {forme: façade, origine: usage_professionnel_non_source, note: "Désigne l'ensemble des murs d'un côté ; ambigu si employé pour un seul mur."}]
+    variantes_orales: [{forme: le mur nord, origine: synthetique_test}, {forme: mur extérieur, origine: usage_professionnel_non_source}]
+    confusions: [{forme: mûr, risque: faible, change_sens: false, origine: synthetique_test, note: "homophone écrit, sans impact une fois normalisé"}]
+    exemples: [{texte: "Mur nord en parpaing de vingt, isolé par l'intérieur.", origine: synthetique_test}]
+    sources: [*A, *G]
+  - id: immo:t:mur_mitoyen
+    terme: mur mitoyen
+    concept: immo:c:mur_mitoyen
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: noyau
+    hotword: true
+    synonymes: [{forme: mur en mitoyenneté, origine: usage_professionnel_non_source}]
+    variantes_orales: [{forme: mitoyen avec le voisin, origine: synthetique_test}]
+    confusions: [{forme: mur mi-toyen, risque: faible, change_sens: false, origine: synthetique_test}]
+    sources: [*G]
+  - id: immo:t:pignon
+    terme: pignon
+    concept: immo:c:mur_pignon
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: etendu
+    synonymes: [{forme: mur pignon, origine: usage_professionnel_non_source}]
+    confusions: [{forme: pignon (cuisine), risque: faible, change_sens: true, origine: synthetique_test, note: "polysémie"}]
+    sources: [*K]
+  - id: immo:t:refend
+    terme: mur de refend
+    concept: immo:c:refend
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: etendu
+    synonymes: [{forme: refend, origine: source_officielle, sources: [*A]}]
+    confusions: [{forme: re fend, risque: moyen, change_sens: false, origine: synthetique_test}, {forme: rafraîchi, risque: faible, change_sens: true, origine: synthetique_test}]
+    sources: [*A]
+  - id: immo:t:cloison
+    terme: cloison
+    concept: immo:c:cloison
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: etendu
+    synonymes: [{forme: cloison de plâtre, origine: source_officielle, sources: [*A]}, {forme: cloison placo, origine: usage_professionnel_non_source}]
+    sources: [*A]
+  - id: immo:t:plancher_bas
+    terme: plancher bas
+    concept: immo:c:plancher_bas
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: noyau
+    hotword: true
+    abreviations: [{forme: PB, origine: usage_professionnel_non_source}]
+    variantes_orthographiques: [{forme: plancher-bas, origine: usage_professionnel_non_source}]
+    synonymes: [{forme: sol, origine: usage_professionnel_non_source, note: "ambigu : peut désigner le revêtement"}, {forme: dalle basse, origine: synthetique_test}]
+    confusions: [{forme: plancher haut, cible: immo:t:plancher_haut, risque: eleve, change_sens: true, origine: synthetique_test, note: "« bas » / « haut » : inversion lourde de conséquences"}, {forme: plancher bois, risque: moyen, change_sens: true, origine: synthetique_test}]
+    exemples: [{texte: "Plancher bas sur vide sanitaire, dalle béton non isolée.", origine: synthetique_test}]
+    sources: [*A, *G]
+  - id: immo:t:plancher_haut
+    terme: plancher haut
+    concept: immo:c:plancher_haut
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: noyau
+    hotword: true
+    abreviations: [{forme: PH, origine: usage_professionnel_non_source}]
+    variantes_orthographiques: [{forme: plancher-haut, origine: usage_professionnel_non_source}]
+    synonymes: [{forme: plafond, origine: source_officielle, sources: [*A], note: "Les libellés ADEME type_plancher_haut emploient « plafond »."}]
+    confusions: [{forme: plancher bas, cible: immo:t:plancher_bas, risque: eleve, change_sens: true, origine: synthetique_test}, {forme: plancher chaud, risque: moyen, change_sens: true, origine: synthetique_test}]
+    exemples: [{texte: "Plancher haut sous combles perdus, laine soufflée trente centimètres.", origine: synthetique_test}]
+    sources: [*A, *G]
+  - id: immo:t:plancher_intermediaire
+    terme: plancher intermédiaire
+    concept: immo:c:plancher_intermediaire
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: etendu
+    synonymes: [{forme: plancher d'étage, origine: usage_professionnel_non_source}]
+    sources: [*A]
+  - id: immo:t:plafond_combles
+    terme: plafond sous combles perdus
+    concept: immo:c:plafond_sous_combles
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: noyau
+    synonymes: [{forme: plafond sous comble, origine: usage_professionnel_non_source}, {forme: plancher des combles, origine: usage_professionnel_non_source}]
+    sources: [*K]
+  - id: immo:t:rampant
+    terme: rampant
+    concept: immo:c:rampant
+    categorie: enveloppe
+    sous_categorie: paroi
+    niveau: noyau
+    hotword: true
+    synonymes: [{forme: combles aménagés sous rampant, origine: source_officielle, sources: [*A]}, {forme: sous rampant, origine: usage_professionnel_non_source}]
+    confusions: [{forme: rempant, risque: faible, change_sens: false, origine: synthetique_test}, {forme: rampe, risque: moyen, change_sens: true, origine: synthetique_test}]
+    sources: [*A]
+  - id: immo:t:toiture_terrasse
+    terme: toiture-terrasse
+    concept: immo:c:toiture_terrasse
+    categorie: enveloppe
+    sous_categorie: toiture
+    niveau: noyau
+    variantes_orthographiques: [{forme: toiture terrasse, origine: usage_professionnel_non_source}]
+    synonymes: [{forme: toit plat, origine: usage_professionnel_non_source}, {forme: terrasse, origine: usage_professionnel_non_source, note: "ambigu : terrasse extérieure au sol"}]
+    sources: [*K]
+  - id: immo:t:comble
+    terme: combles perdus
+    concept: immo:c:comble
+    categorie: enveloppe
+    sous_categorie: local_non_chauffe
+    niveau: noyau
+    hotword: true
+    synonymes: [{forme: comble, origine: source_officielle, sources: [*A]}, {forme: combles non aménagés, origine: source_officielle, sources: [*G]}, {forme: grenier, origine: usage_professionnel_non_source}]
+    variantes_orales: [{forme: les combles, origine: synthetique_test}]
+    confusions: [{forme: comble (le comble de), risque: faible, change_sens: true, origine: synthetique_test}, {forme: combles aménagés, cible: immo:t:combles_amenages, risque: eleve, change_sens: true, origine: synthetique_test, note: "perdus = local non chauffé ; aménagés = volume chauffé"}]
+    sources: [*A, *G]
+  - id: immo:t:combles_amenages
+    terme: combles aménagés
+    concept: immo:c:combles_amenages
+    categorie: enveloppe
+    sous_categorie: niveau
+    niveau: noyau
+    synonymes: [{forme: comble aménagé, origine: usage_professionnel_non_source}, {forme: étage sous toiture, origine: synthetique_test}]
+    confusions: [{forme: combles perdus, cible: immo:t:comble, risque: eleve, change_sens: true, origine: synthetique_test}]
+    sources: [*A]
+
+  # ------------------------------------------------------------------ espaces adjacents
+  - {id: immo:t:vide_sanitaire, terme: vide sanitaire, concept: immo:c:vide_sanitaire, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, hotword: true, abreviations: [{forme: VS, origine: source_officielle, sources: [*G], note: "« planchers sur VS » (guide, annexe 1)"}], confusions: [{forme: vide sanitaires, risque: faible, change_sens: false, origine: synthetique_test}, {forme: vide-ordures, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A, *G]}
+  - {id: immo:t:terre_plein, terme: terre-plein, concept: immo:c:terre_plein, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, hotword: true, variantes_orthographiques: [{forme: terre plein, origine: usage_professionnel_non_source}, {forme: terreplein, origine: synthetique_test}], synonymes: [{forme: dallage sur terre-plein, origine: usage_professionnel_non_source}, {forme: sur sol, origine: synthetique_test}], confusions: [{forme: terre pleine, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*A, *G]}
+  - {id: immo:t:sous_sol, terme: sous-sol non chauffé, concept: immo:c:sous_sol_non_chauffe, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, synonymes: [{forme: sous-sol, origine: usage_professionnel_non_source}], variantes_orthographiques: [{forme: sous sol, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:cave, terme: cave, concept: immo:c:cave, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, confusions: [{forme: cage, risque: moyen, change_sens: true, origine: synthetique_test}], sources: [*G]}
+  - {id: immo:t:garage, terme: garage, concept: immo:c:garage, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, synonymes: [{forme: garage privé collectif, origine: source_officielle, sources: [*A]}, {forme: box, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:cellier, terme: cellier, concept: immo:c:cellier, categorie: enveloppe, sous_categorie: adjacence, niveau: etendu, synonymes: [{forme: débarras non chauffé, origine: usage_professionnel_non_source}], confusions: [{forme: sellier, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:veranda, terme: véranda, concept: immo:c:veranda, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, variantes_orthographiques: [{forme: veranda, origine: synthetique_test}], sources: [*A, *G]}
+  - {id: immo:t:loggia, terme: loggia fermée, concept: immo:c:loggia_fermee, categorie: enveloppe, sous_categorie: adjacence, niveau: etendu, synonymes: [{forme: loggia, origine: usage_professionnel_non_source, note: "une loggia ouverte n'est pas un espace tampon"}], sources: [*A]}
+  - {id: immo:t:ets, terme: espace tampon solarisé, concept: immo:c:espace_tampon_solarise, categorie: enveloppe, sous_categorie: adjacence, niveau: etendu, abreviations: [{forme: ETS, origine: source_officielle, sources: [{id: src:ademe-observatoire-dpe, ref: "valeur_tables coef_transparence_ets"}]}], sources: [*A]}
+  - {id: immo:t:lnc, terme: local non chauffé, concept: immo:c:local_non_chauffe, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, hotword: true, abreviations: [{forme: LNC, origine: source_officielle, sources: [*A]}], variantes_orales: [{forme: elle-enne-cé, origine: synthetique_test}, {forme: local pas chauffé, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:circulation_commune, terme: circulation commune, concept: immo:c:circulation_commune, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, synonymes: [{forme: palier, origine: usage_professionnel_non_source}, {forme: cage d'escalier, origine: usage_professionnel_non_source}, {forme: parties communes, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:local_chauffe_voisin, terme: local chauffé voisin, concept: immo:c:local_chauffe_voisin, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, synonymes: [{forme: local non déperditif, origine: source_officielle, sources: [*A]}, {forme: appartement voisin, origine: usage_professionnel_non_source}, {forme: donne sur le voisin, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:exterieur, terme: extérieur, concept: immo:c:exterieur, categorie: enveloppe, sous_categorie: adjacence, niveau: noyau, synonymes: [{forme: donne sur l'extérieur, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:local_autre_usage, terme: local à usage autre que d'habitation, concept: immo:c:local_autre_usage, categorie: enveloppe, sous_categorie: adjacence, niveau: etendu, synonymes: [{forme: local commercial, origine: usage_professionnel_non_source}, {forme: local tertiaire, origine: source_officielle, sources: [*A]}], sources: [*A]}
+
+  # ------------------------------------------------------------------ matériaux de murs
+  - {id: immo:t:pierre, terme: pierre, concept: immo:c:mur_pierre, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, hotword: true, synonymes: [{forme: pierre de taille, origine: source_officielle, sources: [*A]}, {forme: moellons, origine: source_officielle, sources: [*A]}, {forme: mur en pierre, origine: usage_professionnel_non_source}], variantes_orales: [{forme: en pierres, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:moellon, terme: moellon, concept: immo:c:mur_pierre, categorie: enveloppe, sous_categorie: materiau_mur, niveau: etendu, confusions: [{forme: moelleux, risque: faible, change_sens: true, origine: synthetique_test}, {forme: mouillon, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:meuliere, terme: meulière, concept: immo:c:mur_autre_ancien, categorie: enveloppe, sous_categorie: materiau_mur, niveau: etendu, note: "Le guide DPE cite « meulières » parmi les valeurs possibles ; la nomenclature ADEME n'a pas de libellé dédié : rattachement à confirmer (pierre ou autre matériau ancien).", synonymes: [{forme: pierre meulière, origine: usage_professionnel_non_source}], sources: [*G], validation: a_valider_par_professionnel}
+  - {id: immo:t:pise, terme: pisé, concept: immo:c:mur_pise, categorie: enveloppe, sous_categorie: materiau_mur, niveau: etendu, synonymes: [{forme: terre crue, origine: source_officielle, sources: [*A]}, {forme: béton de terre, origine: source_officielle, sources: [*A]}, {forme: bauge, origine: usage_professionnel_non_source}], variantes_orthographiques: [{forme: pise, origine: synthetique_test}], confusions: [{forme: pisé (verbe piser), risque: faible, change_sens: false, origine: synthetique_test}, {forme: pizza, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:pan_de_bois, terme: pan de bois, concept: immo:c:mur_pan_de_bois, categorie: enveloppe, sous_categorie: materiau_mur, niveau: etendu, synonymes: [{forme: colombage, origine: usage_professionnel_non_source}, {forme: pans de bois, origine: source_officielle, sources: [*G]}], confusions: [{forme: pain de bois, risque: moyen, change_sens: false, origine: synthetique_test}, {forme: ossature bois, cible: immo:t:ossature_bois, risque: moyen, change_sens: true, origine: synthetique_test, note: "construction ancienne vs moderne"}], sources: [*A, *G]}
+  - {id: immo:t:ossature_bois, terme: ossature bois, concept: immo:c:mur_ossature_bois, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, abreviations: [{forme: MOB, origine: usage_professionnel_non_source, note: "maison à ossature bois"}], confusions: [{forme: pan de bois, cible: immo:t:pan_de_bois, risque: moyen, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:rondin, terme: bois en rondins, concept: immo:c:mur_bois_rondin, categorie: enveloppe, sous_categorie: materiau_mur, niveau: documentaire, synonymes: [{forme: madriers, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:brique_pleine, terme: brique pleine, concept: immo:c:mur_brique_pleine, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, hotword: true, synonymes: [{forme: briques pleines simples, origine: source_officielle, sources: [*A]}, {forme: briques pleines doubles avec lame d'air, origine: source_officielle, sources: [*A]}], confusions: [{forme: brique creuse, cible: immo:t:brique_creuse, risque: moyen, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:brique_creuse, terme: brique creuse, concept: immo:c:mur_brique_creuse, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, hotword: true, synonymes: [{forme: briques creuses, origine: source_officielle, sources: [*A]}], confusions: [{forme: brique pleine, cible: immo:t:brique_pleine, risque: moyen, change_sens: true, origine: synthetique_test}, {forme: brique creusée, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:monomur, terme: brique alvéolaire, concept: immo:c:mur_brique_alveolaire, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, synonymes: [{forme: brique terre cuite alvéolaire, origine: source_officielle, sources: [*A]}, {forme: monomur, origine: usage_professionnel_non_source, note: "nom commercial devenu générique"}, {forme: brique isolante, origine: usage_professionnel_non_source}], confusions: [{forme: mono mur, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:parpaing, terme: parpaing, concept: immo:c:mur_bloc_beton_creux, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, hotword: true, synonymes: [{forme: bloc béton creux, origine: source_officielle, sources: [*A]}, {forme: agglo, origine: usage_professionnel_non_source}, {forme: aggloméré, origine: usage_professionnel_non_source}, {forme: blocs de béton creux, origine: source_officielle, sources: [*A]}], variantes_orales: [{forme: parpaing de vingt, origine: synthetique_test, note: "épaisseur sous-entendue en cm"}, {forme: du parpaing, origine: synthetique_test}], confusions: [{forme: par pain, risque: moyen, change_sens: false, origine: synthetique_test}, {forme: parpin, risque: faible, change_sens: false, origine: synthetique_test}], exemples: [{texte: "Murs en parpaing de vingt avec doublage placo.", origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:bloc_beton_plein, terme: bloc béton plein, concept: immo:c:mur_bloc_beton_plein, categorie: enveloppe, sous_categorie: materiau_mur, niveau: etendu, synonymes: [{forme: blocs de béton pleins, origine: source_officielle, sources: [*A]}, {forme: agglo plein, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:beton_banche, terme: béton banché, concept: immo:c:mur_beton_banche, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, synonymes: [{forme: voile béton, origine: usage_professionnel_non_source}, {forme: béton coulé, origine: usage_professionnel_non_source}], confusions: [{forme: béton branché, risque: moyen, change_sens: false, origine: synthetique_test}, {forme: béton penché, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:beton_cellulaire, terme: béton cellulaire, concept: immo:c:mur_beton_cellulaire, categorie: enveloppe, sous_categorie: materiau_mur, niveau: noyau, synonymes: [{forme: Siporex, origine: usage_professionnel_non_source, note: "marque employée comme nom commun"}, {forme: thermopierre, origine: usage_professionnel_non_source, note: "marque"}], confusions: [{forme: béton cellulaire / béton de mâchefer, cible: immo:t:machefer, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:machefer, terme: béton de mâchefer, concept: immo:c:mur_beton_machefer, categorie: enveloppe, sous_categorie: materiau_mur, niveau: etendu, synonymes: [{forme: mâchefer, origine: usage_professionnel_non_source}], variantes_orthographiques: [{forme: machefer, origine: synthetique_test}], confusions: [{forme: mâche fer, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:mur_sandwich, terme: mur sandwich, concept: immo:c:mur_sandwich, categorie: enveloppe, sous_categorie: materiau_mur, niveau: documentaire, synonymes: [{forme: béton isolant béton, origine: source_officielle, sources: [*A]}], sources: [*A]}
+
+  # ------------------------------------------------------------------ planchers / toiture
+  - {id: immo:t:dalle_beton, terme: dalle béton, concept: immo:c:dalle_beton, categorie: enveloppe, sous_categorie: plancher, niveau: noyau, hotword: true, synonymes: [{forme: dalle, origine: usage_professionnel_non_source}, {forme: dalle pleine, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:hourdis, terme: hourdis, concept: immo:c:entrevous_poutrelles, categorie: enveloppe, sous_categorie: plancher, niveau: noyau, synonymes: [{forme: poutrelles hourdis, origine: usage_professionnel_non_source}, {forme: entrevous terre-cuite poutrelles béton, origine: source_officielle, sources: [*A]}, {forme: plancher lourd, origine: source_officielle, sources: [*A]}], confusions: [{forme: ourdis, risque: moyen, change_sens: false, origine: synthetique_test}, {forme: hourdi, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:entrevous_isolant, terme: entrevous isolant, concept: immo:c:entrevous_isolant, categorie: enveloppe, sous_categorie: plancher, niveau: etendu, synonymes: [{forme: hourdis polystyrène, origine: usage_professionnel_non_source}, {forme: plancher à entrevous isolant, origine: source_officielle, sources: [*A]}], sources: [*A]}
+  - {id: immo:t:solives_bois, terme: solives bois, concept: immo:c:solives_bois, categorie: enveloppe, sous_categorie: plancher, niveau: noyau, synonymes: [{forme: plancher bois, origine: usage_professionnel_non_source}, {forme: plancher sur solives, origine: usage_professionnel_non_source}], confusions: [{forme: solive, risque: faible, change_sens: false, origine: synthetique_test}, {forme: salive, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:solives_metalliques, terme: solives métalliques, concept: immo:c:solives_metalliques, categorie: enveloppe, sous_categorie: plancher, niveau: etendu, synonymes: [{forme: poutrelles acier, origine: usage_professionnel_non_source}, {forme: IPN, origine: usage_professionnel_non_source, note: "profilé métallique ; abréviation d'usage"}], sources: [*A]}
+  - {id: immo:t:voutains, terme: voûtains, concept: immo:c:voutains, categorie: enveloppe, sous_categorie: plancher, niveau: etendu, variantes_orthographiques: [{forme: voutains, origine: source_officielle, sources: [*A]}], confusions: [{forme: vous teint, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:charpente, terme: charpente, concept: immo:c:charpente, categorie: enveloppe, sous_categorie: toiture, niveau: documentaire, sources: [*K]}
+  - {id: immo:t:tuiles, terme: tuiles, concept: immo:c:couverture_tuiles, categorie: enveloppe, sous_categorie: toiture, niveau: documentaire, sources: [*K]}
+  - {id: immo:t:ardoises, terme: ardoises, concept: immo:c:couverture_ardoises, categorie: enveloppe, sous_categorie: toiture, niveau: documentaire, sources: [*K]}
+  - {id: immo:t:bac_acier, terme: bac acier, concept: immo:c:couverture_bac_acier, categorie: enveloppe, sous_categorie: toiture, niveau: etendu, synonymes: [{forme: tôle, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:chaume, terme: chaume, concept: immo:c:couverture_chaume, categorie: enveloppe, sous_categorie: toiture, niveau: documentaire, sources: [*A]}
+
+  # ------------------------------------------------------------------ isolation
+  - id: immo:t:iti
+    terme: isolation thermique par l'intérieur
+    concept: immo:c:iti
+    categorie: isolation
+    sous_categorie: mode_isolation
+    niveau: noyau
+    hotword: true
+    abreviations: [{forme: ITI, origine: source_officielle, sources: [*A]}]
+    synonymes: [{forme: isolation intérieure, origine: usage_professionnel_non_source}, {forme: isolé par l'intérieur, origine: usage_professionnel_non_source}, {forme: doublage isolant, origine: usage_professionnel_non_source}]
+    variantes_orales: [{forme: i té i, origine: synthetique_test}, {forme: iti, origine: synthetique_test}, {forme: isolé côté intérieur, origine: synthetique_test}]
+    confusions: [{forme: ITE, cible: immo:t:ite, risque: eleve, change_sens: true, origine: synthetique_test, note: "une seule voyelle finale diffère (« i » / « e ») ; à confirmer par le contexte ou une question"}, {forme: I T I, risque: faible, change_sens: false, origine: synthetique_test}, {forme: et ti, risque: moyen, change_sens: false, origine: synthetique_test}]
+    exemples: [{texte: "Mur sud en ITI, dix centimètres de laine de verre.", origine: synthetique_test}]
+    sources: [*A]
+  - id: immo:t:ite
+    terme: isolation thermique par l'extérieur
+    concept: immo:c:ite
+    categorie: isolation
+    sous_categorie: mode_isolation
+    niveau: noyau
+    hotword: true
+    abreviations: [{forme: ITE, origine: source_officielle, sources: [*A]}]
+    synonymes: [{forme: isolation extérieure, origine: usage_professionnel_non_source}, {forme: isolé par l'extérieur, origine: usage_professionnel_non_source}, {forme: isolation sous enduit, origine: usage_professionnel_non_source}]
+    variantes_orales: [{forme: i té e, origine: synthetique_test}, {forme: ite, origine: synthetique_test}]
+    confusions: [{forme: ITI, cible: immo:t:iti, risque: eleve, change_sens: true, origine: synthetique_test}, {forme: ité, risque: moyen, change_sens: false, origine: synthetique_test}]
+    exemples: [{texte: "Façade ouest isolée par l'extérieur en 2019, facture fournie.", origine: synthetique_test}]
+    sources: [*A]
+  - {id: immo:t:itr, terme: isolation thermique répartie, concept: immo:c:itr, categorie: isolation, sous_categorie: mode_isolation, niveau: etendu, abreviations: [{forme: ITR, origine: source_officielle, sources: [*A]}], confusions: [{forme: ITE, cible: immo:t:ite, risque: moyen, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:non_isole, terme: non isolé, concept: immo:c:absence_isolation, categorie: isolation, sous_categorie: etat, niveau: noyau, hotword: true, synonymes: [{forme: pas d'isolation, origine: usage_professionnel_non_source}, {forme: sans isolant, origine: usage_professionnel_non_source}], variantes_orales: [{forme: pas isolé, origine: synthetique_test}], confusions: [{forme: isolé, risque: eleve, change_sens: true, origine: synthetique_test, note: "négation perdue à la transcription (« non » ou « pas » omis)"}], sources: [*A]}
+  - {id: immo:t:isolation_inconnue, terme: isolation inconnue, concept: immo:c:isolation_inconnue, categorie: isolation, sous_categorie: etat, niveau: noyau, synonymes: [{forme: on ne sait pas si c'est isolé, origine: synthetique_test}, {forme: isolation non visible, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:isolant, terme: isolant, concept: immo:c:isolant, categorie: isolation, sous_categorie: isolant, niveau: noyau, synonymes: [{forme: isolation, origine: usage_professionnel_non_source, note: "usage métonymique courant"}], sources: [*K]}
+  - {id: immo:t:laine_de_verre, terme: laine de verre, concept: immo:c:laine_de_verre, categorie: isolation, sous_categorie: isolant, niveau: noyau, hotword: true, abreviations: [{forme: LDV, origine: usage_professionnel_non_source}], confusions: [{forme: laine de roche, cible: immo:t:laine_de_roche, risque: faible, change_sens: true, origine: synthetique_test, note: "impact limité pour le DPE, matériau différent"}], sources: [*K]}
+  - {id: immo:t:laine_de_roche, terme: laine de roche, concept: immo:c:laine_de_roche, categorie: isolation, sous_categorie: isolant, niveau: noyau, hotword: true, abreviations: [{forme: LDR, origine: usage_professionnel_non_source}], sources: [*K]}
+  - {id: immo:t:laine_minerale, terme: laine minérale, concept: immo:c:laine_minerale, categorie: isolation, sous_categorie: isolant, niveau: etendu, sources: [*K]}
+  - {id: immo:t:polystyrene, terme: polystyrène expansé, concept: immo:c:polystyrene_expanse, categorie: isolation, sous_categorie: isolant, niveau: noyau, abreviations: [{forme: PSE, origine: usage_professionnel_non_source}], synonymes: [{forme: polystyrène, origine: usage_professionnel_non_source}, {forme: frigolite, origine: usage_professionnel_non_source, note: "régionalisme (Belgique)"}], variantes_orales: [{forme: polystyrène blanc, origine: synthetique_test}], sources: [*K]}
+  - {id: immo:t:polystyrene_extrude, terme: polystyrène extrudé, concept: immo:c:polystyrene_extrude, categorie: isolation, sous_categorie: isolant, niveau: etendu, abreviations: [{forme: XPS, origine: usage_professionnel_non_source}], sources: [*K]}
+  - {id: immo:t:polyurethane, terme: polyuréthane, concept: immo:c:polyurethane, categorie: isolation, sous_categorie: isolant, niveau: etendu, abreviations: [{forme: PU, origine: usage_professionnel_non_source}, {forme: PUR, origine: usage_professionnel_non_source}, {forme: PIR, origine: usage_professionnel_non_source}], synonymes: [{forme: mousse polyuréthane, origine: usage_professionnel_non_source}], confusions: [{forme: PVC, risque: moyen, change_sens: true, origine: synthetique_test}], sources: [*K]}
+  - {id: immo:t:ouate, terme: ouate de cellulose, concept: immo:c:ouate_de_cellulose, categorie: isolation, sous_categorie: isolant, niveau: etendu, synonymes: [{forme: ouate, origine: usage_professionnel_non_source}], confusions: [{forme: watt de cellulose, risque: moyen, change_sens: false, origine: synthetique_test}], sources: [*K]}
+  - {id: immo:t:fibre_de_bois, terme: fibre de bois, concept: immo:c:fibre_de_bois, categorie: isolation, sous_categorie: isolant, niveau: etendu, sources: [*K]}
+  - {id: immo:t:liege, terme: liège, concept: immo:c:liege, categorie: isolation, sous_categorie: isolant, niveau: documentaire, sources: [*K]}
+  - {id: immo:t:chanvre, terme: chanvre, concept: immo:c:chanvre, categorie: isolation, sous_categorie: isolant, niveau: documentaire, sources: [*K]}
+  - {id: immo:t:laine_de_mouton, terme: laine de mouton, concept: immo:c:laine_de_mouton, categorie: isolation, sous_categorie: isolant, niveau: documentaire, sources: [*K]}
+  - {id: immo:t:isolant_mince, terme: isolant mince réfléchissant, concept: immo:c:isolant_mince_reflechissant, categorie: isolation, sous_categorie: isolant, niveau: documentaire, synonymes: [{forme: multicouche, origine: usage_professionnel_non_source}, {forme: isolant alu, origine: usage_professionnel_non_source}], sources: [*K]}
+  - {id: immo:t:souffle, terme: isolant soufflé, concept: immo:c:isolation_combles_soufflee, categorie: isolation, sous_categorie: mise_en_oeuvre, niveau: noyau, synonymes: [{forme: laine soufflée, origine: usage_professionnel_non_source}, {forme: en vrac, origine: usage_professionnel_non_source}], confusions: [{forme: soufflet, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*K]}
+  - {id: immo:t:isolation_sous_face, terme: isolation en sous-face, concept: immo:c:isolation_sous_face, categorie: isolation, sous_categorie: mise_en_oeuvre, niveau: etendu, synonymes: [{forme: flocage, origine: usage_professionnel_non_source, note: "projection en sous-face, souvent en sous-sol ou garage"}, {forme: isolé par dessous, origine: synthetique_test}], sources: [*K]}
+  - {id: immo:t:doublage, terme: doublage, concept: immo:c:doublage, categorie: isolation, sous_categorie: doublage, niveau: noyau, hotword: true, synonymes: [{forme: contre-cloison, origine: usage_professionnel_non_source}], sources: [*A]}
+  - {id: immo:t:placo, terme: plaque de plâtre, concept: immo:c:doublage_plaque_platre, categorie: isolation, sous_categorie: doublage, niveau: noyau, hotword: true, synonymes: [{forme: placo, origine: usage_professionnel_non_source, note: "marque (Placoplatre) employée comme nom commun"}, {forme: BA13, origine: usage_professionnel_non_source, note: "plaque de 12,5 mm"}, {forme: plâtre, origine: source_officielle, sources: [*A]}], variantes_orales: [{forme: bé a treize, origine: synthetique_test}], confusions: [{forme: plaquo, risque: faible, change_sens: false, origine: synthetique_test}, {forme: placard, risque: moyen, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:complexe_doublage, terme: complexe de doublage isolant, concept: immo:c:complexe_doublage_isolant, categorie: isolation, sous_categorie: doublage, niveau: etendu, synonymes: [{forme: doublage collé, origine: usage_professionnel_non_source}, {forme: placo polystyrène, origine: usage_professionnel_non_source}, {forme: complexe isolant, origine: usage_professionnel_non_source}], sources: [*K]}
+  - {id: immo:t:brique_platriere, terme: brique plâtrière, concept: immo:c:doublage_brique_platriere, categorie: isolation, sous_categorie: doublage, niveau: etendu, synonymes: [{forme: carreau de plâtre, origine: usage_professionnel_non_source, note: "proche mais distinct ; à confirmer"}], confusions: [{forme: brique plâtrière / brique creuse, cible: immo:t:brique_creuse, risque: moyen, change_sens: true, origine: synthetique_test, note: "doublage vs structure"}], sources: [*A]}
+  - {id: immo:t:lame_air, terme: lame d'air, concept: immo:c:lame_air, categorie: isolation, sous_categorie: doublage, niveau: noyau, confusions: [{forme: lame dure, risque: faible, change_sens: false, origine: synthetique_test}, {forme: lamelles, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A]}
+  - {id: immo:t:enduit, terme: enduit, concept: immo:c:enduit, categorie: enveloppe, sous_categorie: revetement, niveau: etendu, synonymes: [{forme: crépi, origine: usage_professionnel_non_source}], confusions: [{forme: en du, risque: faible, change_sens: false, origine: synthetique_test}], sources: [*G]}
+  - {id: immo:t:bardage, terme: bardage, concept: immo:c:bardage, categorie: enveloppe, sous_categorie: revetement, niveau: etendu, confusions: [{forme: barrage, risque: moyen, change_sens: true, origine: synthetique_test}], sources: [*K]}
+
+  # ------------------------------------------------------------------ ponts thermiques
+  - {id: immo:t:pont_thermique, terme: pont thermique, concept: immo:c:pont_thermique, categorie: enveloppe, sous_categorie: pont_thermique, niveau: noyau, hotword: true, abreviations: [{forme: PT, origine: source_officielle, sources: [*G]}], variantes_orales: [{forme: pé té, origine: synthetique_test}], confusions: [{forme: pont électrique, risque: faible, change_sens: true, origine: synthetique_test}], sources: [*A, *G]}
+  - {id: immo:t:liaison_pb_mur, terme: liaison plancher bas / mur, concept: immo:c:pt_plancher_bas_mur, categorie: enveloppe, sous_categorie: pont_thermique, niveau: etendu, sources: [*A]}
+  - {id: immo:t:liaison_pi_mur, terme: liaison plancher intermédiaire / mur, concept: immo:c:pt_plancher_intermediaire_mur, categorie: enveloppe, sous_categorie: pont_thermique, niveau: etendu, sources: [*A]}
+  - {id: immo:t:liaison_ph_mur, terme: liaison plancher haut / mur, concept: immo:c:pt_plancher_haut_mur, categorie: enveloppe, sous_categorie: pont_thermique, niveau: etendu, sources: [*A]}
+  - {id: immo:t:liaison_refend_mur, terme: liaison refend / mur, concept: immo:c:pt_refend_mur, categorie: enveloppe, sous_categorie: pont_thermique, niveau: etendu, sources: [*A]}
+  - {id: immo:t:liaison_menuiserie_mur, terme: liaison menuiserie / mur, concept: immo:c:pt_menuiserie_mur, categorie: enveloppe, sous_categorie: pont_thermique, niveau: etendu, sources: [*A]}
+  - {id: immo:t:retour_isolant, terme: retour d'isolant, concept: immo:c:retour_isolant, categorie: enveloppe, sous_categorie: pont_thermique, niveau: etendu, synonymes: [{forme: retour d'isolation en tableau, origine: usage_professionnel_non_source}], sources: [*G]}
