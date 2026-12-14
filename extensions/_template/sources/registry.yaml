@@ -1,0 +1,11 @@
+# Sources du niveau C : documents du cabinet (anonymisés), entretiens, observations.
+# Même schéma que le niveau B (core/schemas/source.schema.json).
+sources: []
+#  - id: src:cab-entretien-2027-01-15
+#    organisme: Cabinet (anonymisé)
+#    titre: Entretien avec un diagnostiqueur — vocabulaire de relevé
+#    type_document: entretien
+#    date_consultation: 2027-01-15
+#    niveau_autorite: 5
+#    statut_consultation: consulte
+#    ...

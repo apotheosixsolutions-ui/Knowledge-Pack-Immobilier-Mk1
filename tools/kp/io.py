@@ -53,6 +53,14 @@ def load_markdown(path: Path) -> tuple[dict, str]:
     return yaml.load(m.group(1), Loader=_Loader), m.group(2).strip()  # noqa: S506
 
 
+def rel(f: Path) -> str:
+    """Chemin relatif au dépôt si possible, absolu sinon (extension hors dépôt)."""
+    try:
+        return str(Path(f).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(Path(f).resolve())
+
+
 def items(path: Path, key: str) -> list[dict]:
     """Charge une liste d'éléments : fichier unique ou tous les fichiers d'un dossier."""
     files = sorted(path.glob("*.yaml")) + sorted(path.glob("*.json")) if path.is_dir() else [path]
@@ -61,7 +69,7 @@ def items(path: Path, key: str) -> list[dict]:
         data = load_any(f)
         if isinstance(data, dict) and key in data:
             for it in data[key]:
-                it.setdefault("_fichier", str(f.relative_to(ROOT)))
+                it.setdefault("_fichier", rel(f))
                 out.append(it)
     return out
 

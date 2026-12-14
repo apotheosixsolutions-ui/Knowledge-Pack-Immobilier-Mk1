@@ -1,0 +1,14 @@
+# Lexique du cabinet. Deux formes :
+#  1) nouveau terme : id au préfixe de l'extension (cab:t:...), concept du niveau B (immo:c:...) ;
+#  2) complément d'un terme B : « complete: immo:t:... » + listes à AJOUTER (rien n'est retiré).
+# L'origine « observe_terrain » n'est admise QU'ICI, et uniquement pour des formes effectivement
+# relevées dans des dictées ou documents réels du cabinet (citer la source).
+termes: []
+#  - id: cab:t:complement_parpaing
+#    complete: immo:t:parpaing
+#    terme: parpaing
+#    categorie: enveloppe
+#    concept: immo:c:mur_bloc_beton_creux
+#    niveau: noyau
+#    variantes_orales: [{forme: "<forme réellement entendue>", origine: observe_terrain, sources: [{id: src:cab-...}]}]
+#    sources: [{id: src:cab-...}]

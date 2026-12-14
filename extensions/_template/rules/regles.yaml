@@ -1,0 +1,3 @@
+# Règles propres au cabinet : même format et même langage d'expression que le niveau B
+# (core/schemas/rule.schema.json, docs/regles.md). Jeux d'essai obligatoires.
+regles: []

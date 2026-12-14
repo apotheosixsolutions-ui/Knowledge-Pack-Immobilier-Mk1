@@ -101,7 +101,7 @@ def ngrams(text: str, n: int = 6) -> set[tuple]:
     return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
 
 
-def run(rep: Report) -> None:
+def run(rep: Report, extension: str | None = None) -> None:
     import jsonschema
     reg, schemas = registry()
 
@@ -114,6 +114,19 @@ def run(rep: Report) -> None:
             rep.err(f"{name} : {e.message[:200]}")
 
     p = load_pack(PACK)
+    if extension:
+        from kp.pack import ExtensionError, apply_extension
+        rep.section("extension")
+        em = load_yaml(Path(extension) / "pack.yaml")
+        for e in validator(reg, schemas["manifest.schema.json"]).iter_errors(em):
+            rep.err(f"{extension}/pack.yaml : {e.message[:200]}")
+        try:
+            apply_extension(p, extension)
+            for s_ in getattr(p, "surcharges", []):
+                rep.warn(f"surcharge tracée : {s_['cible']}.{s_['champ']} {s_['avant']!r} → {s_['apres']!r} ({s_['justification']})")
+        except ExtensionError as e:
+            rep.err(str(e))
+        rep.ok()
 
     rep.section("ids")
     for kind, i in p.duplicates:
@@ -187,7 +200,7 @@ def run(rep: Report) -> None:
             for v in t.get(key, []) or []:
                 for s in v.get("sources", []) or []:
                     need_src(s["id"], t["id"])
-                if v.get("origine") == "observe_terrain":
+                if v.get("origine") == "observe_terrain" and not (t.get("_extension") or v.get("_extension")):
                     rep.err(f"{t['id']} : origine « observe_terrain » réservée au niveau C (données réelles du cabinet)")
                 if key == "confusions":
                     if v.get("cible") and v["cible"] not in p.terms:
@@ -348,7 +361,7 @@ def run(rep: Report) -> None:
 
     # ------------------------------------------------------------------ générés
     rep.section("generes")
-    for script in ("build_schemas.py", "build_pack.py"):
+    for script in ("build_schemas.py", "build_pack.py", "build_reports.py"):
         r = subprocess.run([sys.executable, str(ROOT / "tools" / "build" / script), "--check"],
                            capture_output=True, text=True, cwd=ROOT)
         if r.returncode != 0:
@@ -382,9 +395,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", help="écrire le rapport détaillé dans ce fichier")
     ap.add_argument("-q", action="store_true", help="n'afficher que le résumé")
+    ap.add_argument("--extension", help="valider aussi une extension de niveau C (dossier)")
     a = ap.parse_args(argv)
     rep = Report()
-    run(rep)
+    run(rep, a.extension)
     for name, s in rep.sections.items():
         status = "OK " if not s["erreurs"] else "ERR"
         print(f"[{status}] {name:<14} contrôles={s['controles']:<5} erreurs={len(s['erreurs']):<3} avertissements={len(s['avertissements'])}")

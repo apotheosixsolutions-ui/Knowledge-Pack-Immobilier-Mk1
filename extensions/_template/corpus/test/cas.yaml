@@ -1,0 +1,5 @@
+# Dictées RÉELLES anonymisées du cabinet (jeu test uniquement).
+# Ne jamais versionner de données personnelles : adresse, nom, coordonnées, références cadastrales.
+# origine : le schéma des cas du niveau B impose « synthetique_test » ; les cas réels relèvent d'un
+# corpus privé hors dépôt public (voir docs/guide_collecte_beuneche.md, § confidentialité).
+cas: []

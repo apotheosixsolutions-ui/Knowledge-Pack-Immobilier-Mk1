@@ -1,0 +1,25 @@
+# GABARIT D'EXTENSION (niveau C) — à copier dans extensions/<cabinet>/ puis renseigner.
+# Ce gabarit ne contient AUCUNE donnée : il décrit le mécanisme. Ne pas y inventer de contenu.
+# Contrôles appliqués par tools/kp/pack.py:apply_extension et tools/kp/validate.py --extension <dossier>.
+id: extension-modele
+nom: Extension cabinet — modèle vide
+version: 0.0.1
+niveau: C
+domaine: immobilier.diagnostic_technique.cabinet
+prefixe_id: cab            # à remplacer (ex. beun) ; tous les nouveaux identifiants : cab:t:..., cab:r:..., cab:kb:...
+langue: fr-FR
+licence: "Données internes du cabinet — diffusion restreinte, à définir avec le cabinet."
+etend:
+  - {pack: immobilier, version_min: "0.1.0", version_max_exclue: "0.2.0"}
+date_gel_connaissances: "2026-12-14"
+modules:
+  sources: {chemin: sources/registry.yaml, description: "Sources propres au cabinet (formulaires, rapports anonymisés, entretiens)"}
+  lexique: {chemin: lexicon/, description: "Vocabulaire interne ; compléments de termes B via « complete »"}
+  regles: {chemin: rules/, description: "Règles propres au cabinet (portée identique au niveau B)"}
+  base_documentaire: {chemin: kb/, description: "Pratiques de terrain documentées"}
+  corpus: {chemin: corpus/, description: "Dictées réelles anonymisées (jeu test uniquement, jamais publiées)"}
+# Modification tracée d'un élément du niveau B (seul moyen admis) :
+surcharges: []
+#  - {cible: immo:r:puissance_individuelle_elevee, champ: niveau, valeur: anomalie_probable,
+#     justification: "Retour d'expérience du cabinet du JJ/MM/AAAA : ..."}
+mainteneurs: ["À désigner au sein du cabinet"]
