@@ -1,0 +1,25 @@
+model_dpe :
+  version : 10.1.0
+  date : 2026-11-06
+  titre : DPE 2.7 - fix balise prod_enr_thermodynamique_ecs et basse_temperature logement_neuf
+model_audit:
+  version : 6.1.0
+  date : 2026-11-06
+  titre : audit 2.6 - fix balise prod_enr_thermodynamique_ecs
+modele_commun:
+  version : dpe-10.1.0-audit-6.1.0
+  date: 2026-11-06
+  titre : DPE 2.7, audit 2.6 - fix balise prod_enr_thermodynamique_ecs et basse_temperature logement_neuf
+controle_coherence_dpe:
+  version : 1.25.2
+  date: 2026-12-02
+controle_coherence_audit:
+  version : 1.14.2
+  date: 2026-12-02
+svc_controle_coherence:
+  version : 3.2.3
+  date: 2026-10-13
+version_globale:
+  version: 1.14.1
+  date: 2026-12-02
+  titre: DPE 2.7, audit 2.6 - fix controles de cohérence prod EnR et autres

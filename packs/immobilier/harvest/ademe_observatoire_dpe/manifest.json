@@ -1,0 +1,28 @@
+{
+  "source_id": "src:ademe-observatoire-dpe",
+  "repository": "https://gitlab.com/observatoire-dpe/observatoire-dpe",
+  "commit": "1ecc4f27144fb36231e4426fbced389b18a12044",
+  "commit_date": "2026-12-02T11:18:07+01:00",
+  "harvested_at": "2026-12-14",
+  "licence": "Licence Ouverte 2.0 (Etalab) — attribution requise : « ADEME / Observatoire DPE, dépôt observatoire-dpe, commit 1ecc4f2714 »",
+  "original_files_sha256": {
+    "enums.json": "09ffa911df4e736bf870a51d02cd1f48b51bd6ce5b708af6825a1c80f36f65c5",
+    "enum_tables.xlsx": "5b97f3463fb3ee909dce8458d5201f38a1a38f320d49c5d2ec7b10123951995c",
+    "modele_donnee.xlsx": "a5c826f220f6232e7debe0833ec57f0f48c8bc23479dfe13c715a5711cd2a01c",
+    "valeur_tables.xlsx": "816143f0565ceacbf510939dae82fa1c7e50b74098e96723d48ab82bc54b438d",
+    "document_guide_modele_donnee_DPE.docx": "9e4b622ae344ac80983034f2c19647da28d9655f4e906d098399f0926ac2a279",
+    "versions.yml": "9ce0fa01a83f0826295dde06f16f9043cbe266ccf14d6a79f1355978a0b27086",
+    "LICENCE.md": "8cfe0ca1246eb6043211add2a0ce7ac344c3fd95a958e2c894493b5fa69efb68",
+    "controle_coherence.py": "61373b7459a56793eaf96c9abff7ef069fab4c5cf6455bffd7ec7a5e842e61c0"
+  },
+  "derived_files": [
+    "LICENCE.md",
+    "enum_tables.json",
+    "enums.json",
+    "guide_modele_donnee_DPE.txt",
+    "modele_donnee_fields.json",
+    "valeur_tables_extrait.json",
+    "versions.yml"
+  ],
+  "note": "Fichiers dérivés par conversion mécanique (xlsx/docx -> json/txt). Aucune donnée modifiée."
+}
