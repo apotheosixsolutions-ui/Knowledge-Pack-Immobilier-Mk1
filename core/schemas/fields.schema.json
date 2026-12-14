@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:fields",
+  "title": "Dictionnaire de données (niveau A)",
+  "description": "Format générique d'un dictionnaire de données de relevé : collections d'objets métier, champs typés, domaines, unités, plages, obligations contextuelles et correspondances optionnelles vers un référentiel externe.",
+  "type": "object",
+  "required": ["version", "id", "titre", "collections"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"type": "string"},
+    "id": {"type": "string"},
+    "titre": {"type": "string"},
+    "sources_par_defaut": {"$ref": "urn:kp:core:common#/$defs/sources"},
+    "collections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["cardinalite", "label", "champs"],
+        "additionalProperties": false,
+        "properties": {
+          "cardinalite": {"enum": ["un", "plusieurs"]},
+          "label": {"type": "string"},
+          "ademe": {"type": "string"},
+          "champs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/champ"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "plage": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "champ": {
+      "type": "object",
+      "required": ["type", "obligatoire", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["nombre", "entier", "annee", "texte", "booleen", "concept", "code", "ref"]},
+        "label": {"type": "string"},
+        "note": {"type": "string"},
+        "obligatoire": {"type": "string", "description": "toujours | non | expression du langage de règles"},
+        "dimension": {"type": "string"},
+        "unite": {"type": "string"},
+        "plage_physique": {"$ref": "#/$defs/plage"},
+        "plage_plausible": {"$ref": "#/$defs/plage"},
+        "racine": {"$ref": "urn:kp:core:common#/$defs/kpId"},
+        "valeurs": {"type": "array", "items": {"$ref": "urn:kp:core:common#/$defs/kpId"}},
+        "valeurs_supplementaires": {"type": "array", "items": {"$ref": "urn:kp:core:common#/$defs/kpId"}},
+        "nomenclature": {"type": "string"},
+        "cible": {"type": "string"},
+        "motif": {"type": "string"},
+        "ademe": {"type": "string"},
+        "sources": {"$ref": "urn:kp:core:common#/$defs/sources"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "nombre"}}}, "then": {"required": ["dimension", "unite"]}},
+        {"if": {"properties": {"type": {"const": "concept"}}}, "then": {"required": ["racine"]}},
+        {"if": {"properties": {"type": {"const": "code"}}}, "then": {"required": ["nomenclature"]}},
+        {"if": {"properties": {"type": {"const": "ref"}}}, "then": {"required": ["cible"]}}
+      ]
+    }
+  }
+}

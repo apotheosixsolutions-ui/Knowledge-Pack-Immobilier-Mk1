@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kp:core:valeur",
+  "title": "Valeur enveloppée (niveau A)",
+  "description": "Toute donnée de relevé est enveloppée : la valeur n'est jamais séparée de sa provenance, de son statut ni des corrections qui l'ont produite. Une valeur absente n'est jamais remplacée silencieusement.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "valeur": {"type": ["number", "integer", "string", "boolean", "null"]},
+    "unite": {"type": "string", "description": "Code d'unité tel qu'exprimé (nomenclature terrain.unites)."},
+    "nomenclature": {
+      "type": "object", "additionalProperties": false, "required": ["ref", "code"],
+      "properties": {"ref": {"type": "string"}, "code": {"type": ["string", "integer"]}}
+    },
+    "provenance": {"enum": ["mesure", "observe", "documente", "declare", "deduit", "defaut", "inconnu"]},
+    "canal": {"enum": ["dicte", "saisi", "importe", "photo"]},
+    "statut": {"enum": ["renseigne", "inconnu", "non_renseigne", "non_applicable", "contradictoire", "a_confirmer"]},
+    "confiance": {"enum": ["elevee", "moyenne", "faible"]},
+    "extrait": {"type": "string", "description": "Segment de la dictée (ou du document) dont la valeur est tirée."},
+    "justificatif": {"type": "string", "description": "Identifiant d'un objet de la collection justificatifs."},
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["valeur"], "additionalProperties": false,
+        "properties": {
+          "valeur": {"type": ["number", "integer", "string", "boolean", "null"]},
+          "unite": {"type": "string"},
+          "extrait": {"type": "string"},
+          "raison": {"type": "string"}
+        }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["de", "vers", "auteur"], "additionalProperties": false,
+        "properties": {
+          "de": {"type": ["number", "integer", "string", "boolean", "null"]},
+          "vers": {"type": ["number", "integer", "string", "boolean", "null"]},
+          "auteur": {"enum": ["locuteur", "systeme"], "description": "locuteur = autocorrection dictée ; systeme = correction proposée par un traitement (jamais appliquée sans trace)."},
+          "raison": {"type": "string"},
+          "change_sens": {"type": "boolean"}
+        }
+      }
+    },
+    "commentaire": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"statut": {"enum": ["inconnu", "non_renseigne", "non_applicable"]}}, "required": ["statut"]},
+     "then": {"properties": {"valeur": {"type": "null"}}}},
+    {"if": {"properties": {"statut": {"const": "contradictoire"}}, "required": ["statut"]},
+     "then": {"required": ["alternatives"], "properties": {"alternatives": {"minItems": 2}}}},
+    {"if": {"anyOf": [{"not": {"required": ["statut"]}}, {"properties": {"statut": {"enum": ["renseigne", "a_confirmer"]}}}]},
+     "then": {"anyOf": [{"required": ["valeur"], "properties": {"valeur": {"not": {"type": "null"}}}}, {"required": ["nomenclature"]}]}}
+  ]
+}

@@ -1,0 +1,2391 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:kp:immobilier:releve_logement",
+ "title": "Relevé de terrain — DPE logement (existant)",
+ "description": "GÉNÉRÉ par tools/build/build_schemas.py depuis packs/immobilier/schemas/releve_logement.fields.yaml (version 0.1.0). Ne pas modifier.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "meta": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "schema": {
+     "type": "string"
+    },
+    "version_pack": {
+     "type": "string"
+    },
+    "date_visite": {
+     "type": "string",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "langue": {
+     "type": "string"
+    },
+    "origine": {
+     "enum": [
+      "reel_anonymise",
+      "synthetique_test"
+     ]
+    }
+   }
+  },
+  "bien": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_.#\\-]+$"
+    },
+    "type_batiment": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+        }
+       }
+      }
+     ],
+     "description": "Type de bien"
+    },
+    "annee_construction": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Année de construction"
+    },
+    "periode_construction": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          null
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Période de construction"
+    },
+    "surface_habitable": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Surface habitable (logement)"
+    },
+    "surface_reference": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Surface de référence DPE"
+    },
+    "hauteur_sous_plafond": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Hauteur moyenne sous plafond"
+    },
+    "nombre_niveaux_logement": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Nombre de niveaux du logement"
+    },
+    "nombre_niveaux_immeuble": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Nombre de niveaux de l'immeuble"
+    },
+    "position_etage": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "enum": [
+          1,
+          2,
+          3,
+          null
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Position de l'étage du logement"
+    },
+    "typologie": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          null
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Typologie (T1…T7)"
+    },
+    "departement": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "string",
+           "pattern": "^(0[1-9]|[1-8][0-9]|9[0-5]|2A|2B|97[1-6])$"
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Département (code) — Seule information de localisation du schéma : aucune adresse n'y figure."
+    },
+    "zone_climatique": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          null
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Zone climatique"
+    },
+    "altitude": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Altitude"
+    },
+    "materiaux_anciens": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Bâtiment en matériaux anciens"
+    },
+    "inertie": {
+     "allOf": [
+      {
+       "$ref": "urn:kp:core:valeur"
+      },
+      {
+       "properties": {
+        "valeur": {
+         "enum": [
+          1,
+          2,
+          3,
+          4,
+          null
+         ]
+        }
+       }
+      }
+     ],
+     "description": "Classe d'inertie"
+    }
+   },
+   "description": "Bien diagnostiqué"
+  },
+  "pieces": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "nom": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Nom donné par l'opérateur"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de pièce"
+     },
+     "niveau": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Niveau (RDC, R+1…)"
+     },
+     "surface": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface"
+     },
+     "hauteur_sous_plafond": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Hauteur sous plafond"
+     },
+     "chauffee": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Pièce chauffée"
+     }
+    },
+    "description": "Pièces et locaux du logement"
+   },
+   "description": "Pièces et locaux du logement"
+  },
+  "parois": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de paroi"
+     },
+     "description": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Désignation libre"
+     },
+     "adjacence": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Donne sur"
+     },
+     "orientation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Orientation"
+     },
+     "materiau": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Matériau de structure (mur)"
+     },
+     "type_plancher": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de plancher"
+     },
+     "epaisseur_structure": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Épaisseur de la structure — Plage d'usage contrôlée par la règle immo:r:epaisseur_structure_hors_plage (seuils ADEME)."
+     },
+     "surface": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface de la paroi (opaque ou totale à préciser)"
+     },
+     "surface_totale_incluant_baies": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "La surface donnée inclut les baies — Lève l'ambiguïté surface opaque / totale ; ADEME distingue surface_paroi_totale et surface_paroi_opaque."
+     },
+     "isolation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Isolation"
+     },
+     "isolant": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Nature de l'isolant"
+     },
+     "epaisseur_isolation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Épaisseur d'isolant — Plage d'usage contrôlée par la règle immo:r:epaisseur_isolation_hors_plage (seuils ADEME)."
+     },
+     "resistance_isolation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Résistance thermique de l'isolant"
+     },
+     "annee_isolation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Année d'isolation"
+     },
+     "periode_isolation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "enum": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           null
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Période d'isolation"
+     },
+     "doublage": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Doublage"
+     },
+     "u_saisi": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Coefficient U connu (justifié)"
+     },
+     "piece": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Pièce concernée"
+     },
+     "justificatif": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Justificatif"
+     }
+    },
+    "description": "Parois opaques (murs, planchers bas, planchers hauts)"
+   },
+   "description": "Parois opaques (murs, planchers bas, planchers hauts)"
+  },
+  "baies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de baie"
+     },
+     "paroi": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Paroi support"
+     },
+     "menuiserie": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Matériau de menuiserie"
+     },
+     "vitrage": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de vitrage"
+     },
+     "gaz_lame": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "enum": [
+           1,
+           2,
+           3,
+           null
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Gaz de la lame"
+     },
+     "epaisseur_lame": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Épaisseur de la lame"
+     },
+     "vir": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Vitrage à isolation renforcée"
+     },
+     "orientation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Orientation"
+     },
+     "inclinaison": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "enum": [
+           1,
+           2,
+           3,
+           4,
+           null
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Inclinaison"
+     },
+     "largeur": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Largeur (tableau)"
+     },
+     "hauteur": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Hauteur (tableau)"
+     },
+     "surface": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface d'une baie"
+     },
+     "nombre": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Nombre de baies identiques"
+     },
+     "fermeture": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Fermeture"
+     },
+     "sans_fermeture": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Absence de fermeture constatée"
+     },
+     "type_pose": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de pose"
+     },
+     "double_fenetre": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Double fenêtre"
+     },
+     "uw_saisi": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Uw connu (justifié)"
+     },
+     "masque": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Masque"
+     },
+     "annee_installation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Année de pose"
+     },
+     "justificatif": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Justificatif"
+     }
+    },
+    "description": "Baies vitrées (fenêtres, portes-fenêtres, fenêtres de toit…)"
+   },
+   "description": "Baies vitrées (fenêtres, portes-fenêtres, fenêtres de toit…)"
+  },
+  "portes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de porte"
+     },
+     "paroi": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Paroi support"
+     },
+     "adjacence": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Donne sur"
+     },
+     "menuiserie": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Matériau"
+     },
+     "surface": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface — Plage d'usage contrôlée par la règle immo:r:porte_surface_unite."
+     },
+     "nombre": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Nombre"
+     }
+    },
+    "description": "Portes"
+   },
+   "description": "Portes"
+  },
+  "ponts_thermiques": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "liaison": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de liaison"
+     },
+     "paroi_1": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Première paroi"
+     },
+     "paroi_2": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Seconde paroi ou baie"
+     },
+     "longueur": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Longueur (0 si absent)"
+     }
+    },
+    "description": "Ponts thermiques (liaisons)"
+   },
+   "description": "Ponts thermiques (liaisons)"
+  },
+  "generateurs_chauffage": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de générateur"
+     },
+     "energie": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Énergie"
+     },
+     "installation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Installation individuelle ou collective"
+     },
+     "annee_installation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Année d'installation"
+     },
+     "puissance_nominale": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Puissance nominale — Plage contrôlée par la règle immo:r:puissance_individuelle_elevee."
+     },
+     "en_volume_chauffe": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Situé dans le volume chauffé"
+     },
+     "ventouse": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Évacuation par ventouse"
+     },
+     "assure_ecs": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Assure aussi l'ECS (générateur mixte)"
+     },
+     "nombre": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Nombre d'appareils identiques"
+     },
+     "justificatif": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Justificatif"
+     }
+    },
+    "description": "Générateurs de chauffage"
+   },
+   "description": "Générateurs de chauffage"
+  },
+  "emetteurs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type d'émetteur"
+     },
+     "generateur": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Générateur alimentant"
+     },
+     "regulation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Régulation"
+     },
+     "temperature_distribution": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "enum": [
+           1,
+           2,
+           3,
+           4,
+           null
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Température de distribution"
+     },
+     "surface_chauffee": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface chauffée"
+     }
+    },
+    "description": "Émetteurs de chauffage (réseau hydraulique ou aéraulique)"
+   },
+   "description": "Émetteurs de chauffage (réseau hydraulique ou aéraulique)"
+  },
+  "generateurs_ecs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de production ECS"
+     },
+     "energie": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Énergie"
+     },
+     "installation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Installation individuelle ou collective"
+     },
+     "volume_stockage": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Volume de stockage"
+     },
+     "generateur_chauffage": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Générateur de chauffage assurant l'ECS"
+     },
+     "annee_installation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Année d'installation"
+     },
+     "en_volume_chauffe": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Situé dans le volume chauffé"
+     },
+     "justificatif": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Justificatif"
+     }
+    },
+    "description": "Production d'eau chaude sanitaire"
+   },
+   "description": "Production d'eau chaude sanitaire"
+  },
+  "ventilations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de ventilation"
+     },
+     "annee_installation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Année d'installation"
+     },
+     "surface_ventilee": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface ventilée"
+     }
+    },
+    "description": "Ventilation"
+   },
+   "description": "Ventilation"
+  },
+  "climatisations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Système de refroidissement"
+     },
+     "energie": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Énergie"
+     },
+     "surface_climatisee": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface climatisée"
+     }
+    },
+    "description": "Refroidissement"
+   },
+   "description": "Refroidissement"
+  },
+  "productions_enr": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Type de production"
+     },
+     "surface_capteurs": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Surface de capteurs"
+     },
+     "nombre_modules": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Nombre de modules"
+     },
+     "orientation": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*:c:[a-z0-9_.\\-]+$"
+         }
+        }
+       }
+      ],
+      "description": "Orientation"
+     },
+     "inclinaison": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Inclinaison"
+     },
+     "justificatif": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Justificatif de l'installation — Absence de toute preuve contrôlée par la règle immo:r:pv_sans_preuve."
+     }
+    },
+    "description": "Production d'énergie renouvelable"
+   },
+   "description": "Production d'énergie renouvelable"
+  },
+  "justificatifs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "type": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "enum": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           15,
+           16,
+           17,
+           18,
+           19,
+           20,
+           null
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Type de justificatif"
+     },
+     "description": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Description"
+     },
+     "date": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "anyOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Date du document"
+     }
+    },
+    "description": "Justificatifs consultés"
+   },
+   "description": "Justificatifs consultés"
+  },
+  "observations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.#\\-]+$"
+     },
+     "texte": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Texte"
+     },
+     "objet": {
+      "allOf": [
+       {
+        "$ref": "urn:kp:core:valeur"
+       },
+       {
+        "properties": {
+         "valeur": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ],
+      "description": "Objet concerné (toute collection)"
+     }
+    },
+    "description": "Observations libres (non structurées)"
+   },
+   "description": "Observations libres (non structurées)"
+  }
+ }
+}

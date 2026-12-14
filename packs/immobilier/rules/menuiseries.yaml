@@ -1,0 +1,265 @@
+# RÈGLES — Baies, portes, vitrages
+_s:
+  K: &K {id: src:redaction-kp}
+  ACE: &ACE {id: src:ademe-observatoire-dpe, ref: "svc_controle_coherence, controle_coherence_enveloppe (commit 1ecc4f27)"}
+  VIT: &VIT {id: src:ademe-observatoire-dpe, ref: "enum type_vitrage : variables_requises / variables_interdites"}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+regles:
+  - id: immo:r:simple_vitrage_lame_renseignee
+    titre: Simple vitrage avec lame de gaz ou épaisseur de lame
+    famille: contradiction
+    niveau: anomalie_probable
+    portee: baies
+    filtre: "is_a(v('vitrage'), 'immo:c:simple_vitrage')"
+    condition: "has('epaisseur_lame') or has('gaz_lame')"
+    champs: [vitrage, epaisseur_lame, gaz_lame]
+    message: "Baie {id} : un simple vitrage n'a pas de lame (épaisseur ou gaz renseignés)."
+    suggestion_question: "Baie {id} : simple ou double vitrage ?"
+    justification: "Variables interdites pour le simple vitrage dans la nomenclature officielle. Confusion « simple / double » à fort impact (lexique)."
+    sources: [*VIT]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {vitrage: immo:c:simple_vitrage, epaisseur_lame: [16, mm]}}
+      ne_declenche_pas:
+        - {objet: {vitrage: immo:c:simple_vitrage}}
+        - {objet: {vitrage: immo:c:double_vitrage, epaisseur_lame: [16, mm]}}
+
+  - id: immo:r:vir_simple_vitrage
+    titre: Traitement VIR déclaré sur un simple vitrage
+    famille: association_douteuse
+    niveau: inhabituel
+    portee: baies
+    filtre: "is_a(v('vitrage'), 'immo:c:simple_vitrage')"
+    condition: "v('vir') == True"
+    champs: [vitrage, vir]
+    message: "Baie {id} : vitrage à isolation renforcée déclaré sur un simple vitrage."
+    suggestion_question: "Baie {id} : le vitrage est-il simple, ou double à isolation renforcée ?"
+    justification: "La nomenclature officielle ne requiert l'information VIR que pour les vitrages double et triple."
+    sources: [*VIT]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {vitrage: immo:c:simple_vitrage, vir: true}}
+      ne_declenche_pas:
+        - {objet: {vitrage: immo:c:double_vitrage, vir: true}}
+
+  - id: immo:r:epaisseur_lame_unite
+    titre: Épaisseur de lame de vitrage anormale
+    famille: unite
+    niveau: anomalie_probable
+    portee: baies
+    filtre: "si('epaisseur_lame') is not None"
+    condition: "not between(si('epaisseur_lame'), 0.004, 0.024)"
+    champs: [epaisseur_lame]
+    message: "Baie {id} : épaisseur de lame {epaisseur_lame} inhabituelle (usuel : 6 à 20 mm)."
+    suggestion_question: "Baie {id} : épaisseur de la lame en millimètres ?"
+    justification: >-
+      Les compositions courantes (4/6/4 à 4/20/4) donnent des lames de 6 à 20 mm ; une lame dictée « seize »
+      sans unité, ou en centimètres, est une erreur fréquente. Plage de rédaction élargie [4 ; 24] mm.
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {vitrage: immo:c:double_vitrage, epaisseur_lame: [16, cm]}}
+      ne_declenche_pas:
+        - {objet: {vitrage: immo:c:double_vitrage, epaisseur_lame: [16, mm]}}
+
+  - id: immo:r:baie_orientation_differente_paroi
+    titre: Orientation de la baie différente de celle de sa paroi
+    famille: association_douteuse
+    niveau: anomalie_probable
+    portee: baies
+    filtre: "has('orientation') and has('paroi') and not is_a(v('type'), 'immo:c:fenetre_de_toit') and not is_a(v('orientation'), 'immo:c:horizontal')"
+    condition: "rhas(ref('paroi'), 'orientation') and rv(ref('paroi'), 'orientation') != v('orientation')"
+    champs: [orientation, paroi]
+    message: "Baie {id} : orientée {orientation}, mais rattachée à une paroi d'une autre orientation."
+    suggestion_question: "Baie {id} : sur quel mur se trouve-t-elle ?"
+    justification: "Une baie verticale a l'orientation de la paroi qui la porte. Signale une erreur d'association ou d'orientation."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {parois: [{id: m1, type: immo:c:mur, orientation: immo:c:nord}], baies: [{id: b1, paroi: m1, orientation: immo:c:sud}]}}
+      ne_declenche_pas:
+        - {releve: {parois: [{id: m1, type: immo:c:mur, orientation: immo:c:sud}], baies: [{id: b1, paroi: m1, orientation: immo:c:sud}]}}
+        - {releve: {parois: [{id: m1, type: immo:c:rampant, orientation: immo:c:nord}], baies: [{id: b1, type: immo:c:fenetre_de_toit, paroi: m1, orientation: immo:c:sud}]}}
+
+  - id: immo:r:baie_sans_mur_exterieur_meme_orientation
+    titre: Baie sans mur extérieur de même orientation
+    famille: coherence_technique
+    niveau: inhabituel
+    portee: baies
+    filtre: "has('orientation') and not is_a(v('orientation'), 'immo:c:horizontal') and not is_a(v('type'), 'immo:c:fenetre_de_toit') and len(objs('parois')) > 0"
+    condition: "not any(rv(p, 'orientation') == v('orientation') and is_a(rv(p, 'type'), 'immo:c:mur') and any_a(rv(p, 'adjacence'), ['immo:c:exterieur', 'immo:c:veranda', 'immo:c:espace_tampon_solarise']) for p in objs('parois'))"
+    champs: [orientation]
+    message: "Baie {id} orientée {orientation} : aucun mur donnant sur l'extérieur n'a cette orientation."
+    suggestion_question: "Baie {id} : orientation à confirmer, ou mur extérieur {orientation} manquant ?"
+    justification: >-
+      Contrôle officiel (mineur) : possible seulement dans des cas atypiques (paroi entièrement vitrée,
+      baie sur local non chauffé, débord de façade…).
+    sources: [*ACE]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {parois: [{id: m1, type: immo:c:mur, orientation: immo:c:nord, adjacence: immo:c:exterieur}], baies: [{id: b1, orientation: immo:c:est}]}}
+      ne_declenche_pas:
+        - {releve: {parois: [{id: m1, type: immo:c:mur, orientation: immo:c:est, adjacence: immo:c:exterieur}], baies: [{id: b1, orientation: immo:c:est}]}}
+
+  - id: immo:r:baie_sur_plancher
+    titre: Baie verticale rattachée à un plancher
+    famille: association_douteuse
+    niveau: anomalie_probable
+    portee: baies
+    filtre: "has('paroi') and not is_a(v('type'), 'immo:c:fenetre_de_toit')"
+    condition: "any_a(rv(ref('paroi'), 'type'), ['immo:c:plancher_bas', 'immo:c:plancher_haut'])"
+    champs: [type, paroi]
+    message: "Baie {id} ({type}) rattachée à un plancher."
+    suggestion_question: "Baie {id} : s'agit-il d'une fenêtre de toit, ou est-elle sur un mur ?"
+    justification: "Seules les fenêtres de toit (ou baies horizontales) sont portées par un plancher haut / rampant."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {parois: [{id: p1, type: immo:c:plancher_bas}], baies: [{id: b1, type: immo:c:fenetre, paroi: p1}]}}
+      ne_declenche_pas:
+        - {releve: {parois: [{id: p1, type: immo:c:rampant}], baies: [{id: b1, type: immo:c:fenetre_de_toit, paroi: p1}]}}
+        - {releve: {parois: [{id: p1, type: immo:c:mur}], baies: [{id: b1, type: immo:c:fenetre, paroi: p1}]}}
+
+  - id: immo:r:baie_dimensions_surface_incoherentes
+    titre: Dimensions et surface de baie incohérentes
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: baies
+    filtre: "si('largeur') is not None and si('hauteur') is not None and nz(si('surface')) > 0"
+    condition: "abs(si('largeur') * si('hauteur') - si('surface')) > 0.2 * si('surface')"
+    champs: [largeur, hauteur, surface]
+    message: "Baie {id} : {largeur} × {hauteur} ne correspond pas à la surface {surface} (écart > 20 %)."
+    suggestion_question: "Baie {id} : dimensions ou surface à corriger ?"
+    justification: "Deux mesures redondantes divergentes : l'une est erronée (unité, inversion, transcription)."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {largeur: [1.2, m], hauteur: [1.4, m], surface: [3.5, m2]}}
+        - {objet: {largeur: [120, cm], hauteur: [140, cm], surface: [16.8, m2]}}
+      ne_declenche_pas:
+        - {objet: {largeur: [120, cm], hauteur: [140, cm], surface: [1.68, m2]}}
+
+  - id: immo:r:porte_fenetre_trop_basse
+    titre: Porte-fenêtre de faible hauteur
+    famille: association_douteuse
+    niveau: anomalie_probable
+    portee: baies
+    filtre: "is_a(v('type'), 'immo:c:porte_fenetre') and si('hauteur') is not None"
+    condition: "si('hauteur') < 1.6"
+    champs: [type, hauteur]
+    message: "Baie {id} : porte-fenêtre de {hauteur} de haut — trop basse pour permettre le passage."
+    suggestion_question: "Baie {id} : fenêtre ou porte-fenêtre ? Hauteur ?"
+    justification: "Une porte-fenêtre permet le passage d'une personne ; une hauteur < 1,60 m signale une confusion fenêtre / porte-fenêtre ou une erreur de mesure. Seuil de rédaction."
+    sources: [*K]
+    validation: hypothese
+    tests:
+      declenche:
+        - {objet: {type: immo:c:porte_fenetre, hauteur: [1.25, m]}}
+      ne_declenche_pas:
+        - {objet: {type: immo:c:porte_fenetre, hauteur: [2.15, m]}}
+        - {objet: {type: immo:c:fenetre, hauteur: [1.25, m]}}
+
+  - id: immo:r:double_fenetre_a_confirmer
+    titre: Double fenêtre déclarée
+    famille: ambiguite
+    niveau: ambiguite
+    portee: baies
+    filtre: "v('double_fenetre') == True"
+    condition: "canal('double_fenetre') == 'dicte' or contient(extrait('double_fenetre'), 'vitrage')"
+    champs: [double_fenetre]
+    message: "Baie {id} : « double fenêtre » (deux menuiseries successives) déclaré à l'oral ; confusion fréquente avec « double vitrage »."
+    suggestion_question: "Baie {id} : y a-t-il deux fenêtres successives, ou une fenêtre en double vitrage ?"
+    justification: "Confusion à fort impact documentée dans le lexique ; le modèle officiel exige alors la description des deux menuiseries."
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "controle_coherence_double_fenetre"}]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {double_fenetre: {valeur: true, statut: renseigne, canal: dicte}}}
+      ne_declenche_pas:
+        - {objet: {double_fenetre: {valeur: true, statut: renseigne, canal: saisi}}}
+        - {objet: {double_fenetre: {valeur: false, statut: renseigne, canal: dicte}}}
+
+  - id: immo:r:menuiserie_metal_rupture_non_precisee
+    titre: Menuiserie métallique sans précision sur la rupture de pont thermique
+    famille: ambiguite
+    niveau: ambiguite
+    portee: baies
+    filtre: "is_a(v('menuiserie'), 'immo:c:menuiserie_metal_rupture') and canal('menuiserie') == 'dicte'"
+    condition: "not (contient(extrait('menuiserie'), 'rupture') or contient(extrait('menuiserie'), 'rpt'))"
+    champs: [menuiserie]
+    message: "Baie {id} : menuiserie « alu » sans mention de rupture de pont thermique."
+    suggestion_question: "Baie {id} : menuiserie métallique avec ou sans rupture de pont thermique ?"
+    justification: "La nomenclature officielle distingue métal avec / sans rupture de pont thermique ; « alu » seul ne tranche pas."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "enum type_materiaux_menuiserie"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {menuiserie: {valeur: immo:c:menuiserie_metal_rupture, statut: renseigne, canal: dicte, extrait: "fenêtre alu double vitrage"}}}
+      ne_declenche_pas:
+        - {objet: {menuiserie: {valeur: immo:c:menuiserie_metal_rupture, statut: renseigne, canal: dicte, extrait: "alu à rupture de pont thermique"}}}
+
+  - id: immo:r:triple_vitrage_metal_sans_rupture
+    titre: Triple vitrage sur menuiserie métallique sans rupture
+    famille: association_douteuse
+    niveau: inhabituel
+    portee: baies
+    filtre: "is_a(v('vitrage'), 'immo:c:triple_vitrage')"
+    condition: "is_a(v('menuiserie'), 'immo:c:menuiserie_metal_sans_rupture')"
+    champs: [vitrage, menuiserie]
+    message: "Baie {id} : triple vitrage sur une menuiserie métallique sans rupture de pont thermique."
+    suggestion_question: "Baie {id} : confirmez le vitrage et la menuiserie."
+    justification: "Association techniquement possible mais très improbable (produits performants associés à des profilés à rupture)."
+    sources: [*K]
+    validation: hypothese
+    tests:
+      declenche:
+        - {objet: {vitrage: immo:c:triple_vitrage, menuiserie: immo:c:menuiserie_metal_sans_rupture}}
+      ne_declenche_pas:
+        - {objet: {vitrage: immo:c:triple_vitrage, menuiserie: immo:c:menuiserie_pvc}}
+
+  - id: immo:r:fermeture_et_absence
+    titre: Fermeture décrite et absence de fermeture déclarée
+    famille: contradiction
+    niveau: anomalie_probable
+    portee: baies
+    filtre: "v('sans_fermeture') == True"
+    condition: "has('fermeture')"
+    champs: [fermeture, sans_fermeture]
+    message: "Baie {id} : une fermeture ({fermeture}) est décrite alors que l'absence de fermeture est déclarée."
+    suggestion_question: "Baie {id} : y a-t-il un volet ou une autre fermeture ?"
+    justification: "Contradiction logique ; souvent une négation (« pas de volet ») mal transcrite."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {sans_fermeture: true, fermeture: immo:c:volet_roulant}}
+      ne_declenche_pas:
+        - {objet: {sans_fermeture: true}}
+
+  - id: immo:r:porte_surface_unite
+    titre: Surface de porte anormale
+    famille: unite
+    niveau: anomalie_probable
+    portee: portes
+    filtre: "si('surface') is not None"
+    condition: "not between(si('surface'), 1.0, 6.0)"
+    champs: [surface]
+    message: "Porte {id} : surface {surface} inhabituelle pour une porte (usuel ≈ 1,6 à 2,5 m²)."
+    suggestion_question: "Porte {id} : surface (ou dimensions) ?"
+    justification: "Une porte standard mesure environ 0,8–0,9 m × 2,0–2,2 m. Une surface hors [1 ; 6] m² traduit souvent une dimension saisie à la place d'une surface. Seuils de rédaction."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {surface: [0.9, m2]}}
+        - {objet: {surface: [190, m2]}}
+      ne_declenche_pas:
+        - {objet: {surface: [1.9, m2]}}

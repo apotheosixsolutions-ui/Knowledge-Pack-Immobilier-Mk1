@@ -1,0 +1,346 @@
+# RÈGLES — Chauffage, ECS, ventilation, refroidissement, production d'énergie
+_s:
+  K: &K {id: src:redaction-kp}
+  ACS: &ACS {id: src:ademe-observatoire-dpe, ref: "svc_controle_coherence, controle_coherence_energie_vs_generateur (commit 1ecc4f27)"}
+  ACSURF: &ACSURF {id: src:ademe-observatoire-dpe, ref: "svc_controle_coherence, controle_coherence_surfaces (tolérance 1 m²)"}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+regles:
+  - id: immo:r:energie_incompatible_generateur_chauffage
+    titre: Énergie incompatible avec le générateur de chauffage
+    famille: association_douteuse
+    niveau: impossibilite
+    portee: generateurs_chauffage
+    filtre: "has('type') and has('energie')"
+    condition: "energie_admissible(v('type'), v('energie'), 'ademe.type_generateur_ch') == False"
+    champs: [type, energie]
+    message: "Générateur {id} : « {type} » ne peut pas fonctionner à « {energie} »."
+    suggestion_question: "Générateur {id} : quel est le type exact de générateur et son énergie ?"
+    justification: "Énergies admissibles par type de générateur : colonne enum_type_energie_id de la table officielle ; contrôle bloquant."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "enum type_generateur_ch.enum_type_energie_id"}, *ACS]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {type: immo:c:pac_air_eau, energie: immo:c:fioul}}
+        - {objet: {type: immo:c:chaudiere_gaz_condensation, energie: immo:c:electricite}}
+        - {objet: {type: immo:c:poele_granules, energie: immo:c:gaz_naturel}}
+      ne_declenche_pas:
+        - {objet: {type: immo:c:pac_air_eau, energie: immo:c:electricite}}
+        - {objet: {type: immo:c:chaudiere_gaz_condensation, energie: immo:c:gaz_naturel}}
+        - {objet: {type: immo:c:poele_granules, energie: immo:c:bois_granules}}
+
+  - id: immo:r:energie_incompatible_generateur_ecs
+    titre: Énergie incompatible avec le générateur d'ECS
+    famille: association_douteuse
+    niveau: impossibilite
+    portee: generateurs_ecs
+    filtre: "has('type') and has('energie')"
+    condition: "energie_admissible(v('type'), v('energie'), 'ademe.type_generateur_ecs') == False"
+    champs: [type, energie]
+    message: "Production d'ECS {id} : « {type} » ne peut pas fonctionner à « {energie} »."
+    suggestion_question: "ECS {id} : type de production et énergie ?"
+    justification: "Énergies admissibles par type de générateur ECS : table officielle ; contrôle signalé comme futur bloquant."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "enum type_generateur_ecs.enum_type_energie_id"}, *ACS]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {type: immo:c:chauffe_eau_thermodynamique, energie: immo:c:gaz_naturel}}
+      ne_declenche_pas:
+        - {objet: {type: immo:c:chauffe_eau_thermodynamique, energie: immo:c:electricite}}
+
+  - id: immo:r:pac_air_air_sans_refroidissement
+    titre: PAC air/air sans système de refroidissement déclaré
+    famille: manquant
+    niveau: manquant
+    portee: releve
+    condition: >-
+      any(is_a(rv(g, 'type'), 'immo:c:pac_air_air') for g in objs('generateurs_chauffage'))
+      and not any(is_a(rv(c, 'type'), 'immo:c:pac_air_air') for c in objs('climatisations'))
+    champs: []
+    message: "Une PAC air/air est déclarée en chauffage mais n'apparaît pas en refroidissement."
+    suggestion_question: "La PAC air/air assure-t-elle aussi le refroidissement (surface climatisée) ?"
+    justification: "Selon le contrôle de cohérence officiel (bloquant), conformément au guide diagnostiqueur, toute PAC air/air est aussi prise en compte comme générateur de climatisation."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "svc_controle_coherence, controle_pac_air_air_clim"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:pac_air_air}]}}
+      ne_declenche_pas:
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:pac_air_air}], climatisations: [{id: c1, type: immo:c:pac_air_air}]}}
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:pac_air_eau}]}}
+
+  - id: immo:r:equipement_anterieur_construction_ch
+    titre: Générateur de chauffage installé avant la construction
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: generateurs_chauffage
+    filtre: "has('annee_installation') and bien('annee_construction') is not None"
+    condition: "v('annee_installation') < bien('annee_construction')"
+    champs: [annee_installation]
+    message: "Générateur {id} : installé en {annee_installation}, avant la construction du bâtiment."
+    suggestion_question: "Générateur {id} : année d'installation ?"
+    justification: "Incohérence de dates (souvent une confusion d'années ou de chiffres dictés)."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {contexte: {bien: {annee_construction: 1995}}, objet: {annee_installation: 1985}}
+      ne_declenche_pas:
+        - {contexte: {bien: {annee_construction: 1975}}, objet: {annee_installation: 2015}}
+
+  - id: immo:r:equipement_anterieur_construction_ecs
+    titre: Production d'ECS installée avant la construction
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: generateurs_ecs
+    filtre: "has('annee_installation') and bien('annee_construction') is not None"
+    condition: "v('annee_installation') < bien('annee_construction')"
+    champs: [annee_installation]
+    message: "ECS {id} : installée en {annee_installation}, avant la construction du bâtiment."
+    suggestion_question: "ECS {id} : année d'installation ?"
+    justification: "Incohérence de dates."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {contexte: {bien: {annee_construction: 2005}}, objet: {annee_installation: 1998}}
+      ne_declenche_pas:
+        - {contexte: {bien: {annee_construction: 1990}}, objet: {annee_installation: 2012}}
+
+  - id: immo:r:ventilation_anterieure_construction
+    titre: Ventilation installée avant la construction
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: ventilations
+    filtre: "has('annee_installation') and bien('annee_construction') is not None"
+    condition: "v('annee_installation') < bien('annee_construction')"
+    champs: [annee_installation]
+    message: "Ventilation {id} : installée en {annee_installation}, avant la construction du bâtiment."
+    suggestion_question: "Ventilation {id} : année d'installation ?"
+    justification: "Le contrôle de cohérence officiel signale un système de ventilation plus ancien que la période de construction."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "svc_controle_coherence, controle_coherence_systeme (période de ventilation)"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {contexte: {bien: {annee_construction: 2015}}, objet: {annee_installation: 1998}}
+      ne_declenche_pas:
+        - {contexte: {bien: {annee_construction: 1970}}, objet: {annee_installation: 2005}}
+
+  - id: immo:r:ecs_chaudiere_reference_non_mixte
+    titre: ECS « par la chaudière » rattachée à un générateur incompatible
+    famille: association_douteuse
+    niveau: anomalie_probable
+    portee: generateurs_ecs
+    filtre: "is_a(v('type'), 'immo:c:chaudiere_production_ecs') and ref('generateur_chauffage') is not None"
+    condition: >-
+      not any_a(rv(ref('generateur_chauffage'), 'type'), ['immo:c:chaudiere', 'immo:c:pac', 'immo:c:poele_bouilleur', 'immo:c:reseau_chaleur'])
+      or rv(ref('generateur_chauffage'), 'assure_ecs') == False
+    champs: [type, generateur_chauffage]
+    message: "ECS {id} : produite « par la chaudière », mais le générateur référencé ne peut pas (ou est déclaré ne pas) produire d'ECS."
+    suggestion_question: "ECS {id} : quel appareil produit l'eau chaude ?"
+    justification: "Un générateur mixte doit pouvoir produire de l'ECS ; un convecteur ou un poêle ne le peut pas."
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "modèle de données : reference_generateur_mixte"}]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:convecteur_electrique}], generateurs_ecs: [{id: e1, type: immo:c:chaudiere_production_ecs, generateur_chauffage: g1}]}}
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:chaudiere_gaz_condensation, assure_ecs: false}], generateurs_ecs: [{id: e1, type: immo:c:chaudiere_production_ecs, generateur_chauffage: g1}]}}
+      ne_declenche_pas:
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:chaudiere_gaz_condensation, assure_ecs: true}], generateurs_ecs: [{id: e1, type: immo:c:chaudiere_production_ecs, generateur_chauffage: g1}]}}
+
+  - id: immo:r:instantane_avec_stockage
+    titre: Chauffe-eau instantané avec volume de stockage important
+    famille: contradiction
+    niveau: anomalie_probable
+    portee: generateurs_ecs
+    filtre: "any_a(v('type'), ['immo:c:chauffe_eau_electrique_instantane', 'immo:c:chauffe_bain_gaz'])"
+    condition: "nz(si('volume_stockage')) > 0.03"
+    champs: [type, volume_stockage]
+    message: "ECS {id} : appareil instantané avec un stockage de {volume_stockage}."
+    suggestion_question: "ECS {id} : s'agit-il d'un appareil instantané ou d'un ballon à accumulation ?"
+    justification: "Un appareil instantané ne stocke pas (ou très peu) d'eau ; un volume > 30 L signale une confusion avec un ballon. Seuil de rédaction."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {type: immo:c:chauffe_eau_electrique_instantane, volume_stockage: [200, L]}}
+      ne_declenche_pas:
+        - {objet: {type: immo:c:chauffe_eau_electrique, volume_stockage: [200, L]}}
+
+  - id: immo:r:volume_ballon_unite
+    titre: Volume de ballon d'ECS anormal pour un logement
+    famille: unite
+    niveau: anomalie_probable
+    portee: generateurs_ecs
+    filtre: "si('volume_stockage') is not None and is_a(v('installation'), 'immo:c:installation_individuelle')"
+    condition: "not between(si('volume_stockage'), 0.01, 0.8)"
+    champs: [volume_stockage]
+    message: "ECS {id} : volume {volume_stockage} anormal pour une installation individuelle (usuel : 50 à 500 L)."
+    suggestion_question: "ECS {id} : volume du ballon en litres ?"
+    justification: "Confusion litres / m³ ou chiffre mal transcrit. Seuils de rédaction élargis [10 ; 800] L."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {installation: immo:c:installation_individuelle, volume_stockage: [200, m3]}}
+        - {objet: {installation: immo:c:installation_individuelle, volume_stockage: [2, L]}}
+      ne_declenche_pas:
+        - {objet: {installation: immo:c:installation_individuelle, volume_stockage: [200, L]}}
+        - {objet: {installation: immo:c:installation_collective, volume_stockage: [2, m3]}}
+
+  - id: immo:r:puissance_individuelle_elevee
+    titre: Puissance de générateur individuel anormale
+    famille: unite
+    niveau: anomalie_probable
+    portee: generateurs_chauffage
+    filtre: "si('puissance_nominale') is not None and is_a(v('installation'), 'immo:c:installation_individuelle')"
+    condition: "not between(si('puissance_nominale'), 0.3, 100)"
+    champs: [puissance_nominale]
+    message: "Générateur {id} : puissance {puissance_nominale} anormale pour un équipement individuel."
+    suggestion_question: "Générateur {id} : puissance en kW (et non en W) ?"
+    justification: "Confusion W / kW typique (« deux mille » pour 2 kW). Seuils de rédaction élargis [0,3 ; 100] kW."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {installation: immo:c:installation_individuelle, puissance_nominale: [2000, kW]}}
+        - {objet: {installation: immo:c:installation_individuelle, puissance_nominale: [24, W]}}
+      ne_declenche_pas:
+        - {objet: {installation: immo:c:installation_individuelle, puissance_nominale: [24, kW]}}
+        - {objet: {installation: immo:c:installation_individuelle, puissance_nominale: [2000, W]}}
+
+  - id: immo:r:emetteur_hydraulique_sur_effet_joule
+    titre: Émetteur à eau alimenté par un appareil électrique direct
+    famille: association_douteuse
+    niveau: impossibilite
+    portee: emetteurs
+    filtre: "any_a(v('type'), ['immo:c:radiateur_eau', 'immo:c:plancher_chauffant_eau', 'immo:c:plafond_chauffant_eau', 'immo:c:ventilo_convecteur']) and ref('generateur') is not None"
+    condition: "any_a(rv(ref('generateur'), 'type'), ['immo:c:appareil_effet_joule', 'immo:c:poele_bois_buches', 'immo:c:poele_granules', 'immo:c:insert', 'immo:c:pac_air_air'])"
+    champs: [type, generateur]
+    message: "Émetteur {id} ({type}) rattaché à un générateur qui ne produit pas d'eau chaude."
+    suggestion_question: "Émetteur {id} : quel générateur alimente ces radiateurs à eau ?"
+    justification: "Un émetteur hydraulique est alimenté par un générateur à eau chaude (chaudière, PAC air/eau…)."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:convecteur_electrique}], emetteurs: [{id: e1, type: immo:c:radiateur_eau, generateur: g1}]}}
+      ne_declenche_pas:
+        - {releve: {generateurs_chauffage: [{id: g1, type: immo:c:chaudiere_gaz_condensation}], emetteurs: [{id: e1, type: immo:c:radiateur_eau, generateur: g1}]}}
+
+  - id: immo:r:emetteur_hydraulique_sans_generateur
+    titre: Émetteurs à eau sans générateur hydraulique déclaré
+    famille: manquant
+    niveau: manquant
+    portee: releve
+    condition: >-
+      any(any_a(rv(e, 'type'), ['immo:c:radiateur_eau', 'immo:c:plancher_chauffant_eau', 'immo:c:plafond_chauffant_eau']) for e in objs('emetteurs'))
+      and not any(any_a(rv(g, 'type'), ['immo:c:chaudiere', 'immo:c:pac_air_eau', 'immo:c:pac_eau_eau', 'immo:c:pac_geothermique', 'immo:c:pac_hybride', 'immo:c:poele_bouilleur', 'immo:c:reseau_chaleur']) for g in objs('generateurs_chauffage'))
+    message: "Des émetteurs à eau sont décrits, mais aucun générateur à eau chaude (chaudière, PAC air/eau, réseau de chaleur…)."
+    suggestion_question: "Quel générateur alimente les radiateurs à eau ?"
+    justification: "Un réseau hydraulique suppose un générateur à eau chaude."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {emetteurs: [{id: e1, type: immo:c:radiateur_eau}], generateurs_chauffage: [{id: g1, type: immo:c:convecteur_electrique}]}}
+      ne_declenche_pas:
+        - {releve: {emetteurs: [{id: e1, type: immo:c:radiateur_eau}], generateurs_chauffage: [{id: g1, type: immo:c:chaudiere_fioul}]}}
+
+  - id: immo:r:surface_chauffee_superieure_reference
+    titre: Surfaces chauffées supérieures à la surface de référence
+    famille: coherence_technique
+    niveau: impossibilite
+    portee: releve
+    condition: >-
+      (bien_si('surface_reference') or bien_si('surface_habitable')) is not None
+      and sum(nz(rsi(e, 'surface_chauffee')) for e in objs('emetteurs')) > (bien_si('surface_reference') or bien_si('surface_habitable')) + 1
+    message: "La somme des surfaces chauffées dépasse la surface de référence du logement (tolérance 1 m²)."
+    suggestion_question: "Surfaces chauffées par émetteur et surface du logement à vérifier."
+    justification: "Contrôle de cohérence officiel bloquant (somme des surfaces chauffées ≤ surface de référence + 1 m²)."
+    sources: [*ACSURF]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [80, m2]}, emetteurs: [{id: e1, surface_chauffee: [60, m2]}, {id: e2, surface_chauffee: [40, m2]}]}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [80, m2]}, emetteurs: [{id: e1, surface_chauffee: [50, m2]}, {id: e2, surface_chauffee: [30.5, m2]}]}}
+
+  - id: immo:r:surface_ventilee_superieure_reference
+    titre: Surfaces ventilées supérieures à la surface de référence
+    famille: coherence_technique
+    niveau: impossibilite
+    portee: releve
+    condition: >-
+      (bien_si('surface_reference') or bien_si('surface_habitable')) is not None
+      and sum(nz(rsi(x, 'surface_ventilee')) for x in objs('ventilations')) > (bien_si('surface_reference') or bien_si('surface_habitable')) + 1
+    message: "La somme des surfaces ventilées dépasse la surface de référence du logement (tolérance 1 m²)."
+    suggestion_question: "Surfaces ventilées et surface du logement à vérifier."
+    justification: "Contrôle de cohérence officiel bloquant."
+    sources: [*ACSURF]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [70, m2]}, ventilations: [{id: v1, surface_ventilee: [700, m2]}]}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [70, m2]}, ventilations: [{id: v1, surface_ventilee: [70, m2]}]}}
+
+  - id: immo:r:surface_climatisee_superieure_reference
+    titre: Surfaces climatisées supérieures à la surface de référence
+    famille: coherence_technique
+    niveau: impossibilite
+    portee: releve
+    condition: >-
+      (bien_si('surface_reference') or bien_si('surface_habitable')) is not None
+      and sum(nz(rsi(x, 'surface_climatisee')) for x in objs('climatisations')) > (bien_si('surface_reference') or bien_si('surface_habitable')) + 1
+    message: "La somme des surfaces climatisées dépasse la surface de référence du logement (tolérance 1 m²)."
+    suggestion_question: "Surfaces climatisées et surface du logement à vérifier."
+    justification: "Contrôle de cohérence officiel bloquant."
+    sources: [*ACSURF]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [70, m2]}, climatisations: [{id: c1, surface_climatisee: [90, m2]}]}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [70, m2]}, climatisations: [{id: c1, surface_climatisee: [25, m2]}]}}
+
+  - id: immo:r:pv_sans_preuve
+    titre: Installation photovoltaïque sans preuve
+    famille: provenance
+    niveau: anomalie_probable
+    portee: productions_enr
+    filtre: "is_a(v('type'), 'immo:c:panneau_photovoltaique')"
+    condition: >-
+      not has('justificatif')
+      and prov('surface_capteurs') not in ('mesure', 'observe', 'documente')
+      and prov('nombre_modules') not in ('mesure', 'observe', 'documente')
+    champs: [type, justificatif, surface_capteurs, nombre_modules]
+    message: "Production {id} : panneaux photovoltaïques sans justificatif ni constat."
+    suggestion_question: "Production {id} : justificatif (facture, bon de livraison) ou constat des panneaux (comptage des modules) ?"
+    justification: "Guide DPE : « Ne pas saisir d'installation solaire s'il n'y a aucune preuve » ; information orale, photo non certifiée et DPE antérieur non acceptés."
+    sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "annexe 1, p.95"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {type: immo:c:panneau_photovoltaique, nombre_modules: {valeur: 12, statut: renseigne, provenance: declare}}}
+      ne_declenche_pas:
+        - {objet: {type: immo:c:panneau_photovoltaique, nombre_modules: {valeur: 12, statut: renseigne, provenance: observe}}}
+
+  - id: immo:r:pv_surface_par_module
+    titre: Surface de capteurs incohérente avec le nombre de modules
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: productions_enr
+    filtre: "si('surface_capteurs') is not None and nz(v('nombre_modules')) > 0"
+    condition: "not between(si('surface_capteurs') / v('nombre_modules'), 0.8, 2.6)"
+    champs: [surface_capteurs, nombre_modules]
+    message: "Production {id} : {surface_capteurs} pour {nombre_modules} modules — surface par module inhabituelle (≈ 1,6 m² par défaut)."
+    suggestion_question: "Production {id} : surface totale et nombre de modules à confirmer."
+    justification: "Le guide retient 1,6 m² par module à défaut de mieux ; un ratio hors [0,8 ; 2,6] m² signale une erreur. Bornes de rédaction."
+    sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.78 et p.95"}, *K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {surface_capteurs: [160, m2], nombre_modules: 10}}
+      ne_declenche_pas:
+        - {objet: {surface_capteurs: [17, m2], nombre_modules: 10}}

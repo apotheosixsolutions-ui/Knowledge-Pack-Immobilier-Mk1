@@ -1,0 +1,44 @@
+{
+ "meta": {"id": "exemple-synthetique-001", "schema": "urn:kp:immobilier:releve_logement", "version_pack": "0.1.0", "date_visite": "2026-11-20", "langue": "fr-FR", "origine": "synthetique_test"},
+ "bien": {
+  "id": "bien",
+  "type_batiment": {"valeur": "immo:c:maison_individuelle", "statut": "renseigne", "provenance": "observe", "canal": "dicte", "confiance": "elevee", "extrait": "maison individuelle"},
+  "annee_construction": {"valeur": 1972, "statut": "renseigne", "provenance": "documente", "canal": "dicte", "justificatif": "j1", "extrait": "construite en soixante-douze d'après le relevé de propriété"},
+  "surface_habitable": {"valeur": 92, "unite": "m2", "statut": "renseigne", "provenance": "mesure", "canal": "dicte", "extrait": "quatre-vingt-douze mètres carrés"},
+  "hauteur_sous_plafond": {"valeur": 2.5, "unite": "m", "statut": "renseigne", "provenance": "mesure", "canal": "dicte", "extrait": "deux mètres cinquante sous plafond"},
+  "departement": {"valeur": "59", "statut": "renseigne", "provenance": "documente", "canal": "saisi"}
+ },
+ "justificatifs": [
+  {"id": "j1", "type": {"valeur": 5, "statut": "renseigne", "canal": "saisi"}, "description": {"valeur": "relevé de propriété", "statut": "renseigne"}}
+ ],
+ "parois": [
+  {"id": "mur_nord", "type": {"valeur": "immo:c:mur", "statut": "renseigne", "canal": "dicte"},
+   "adjacence": {"valeur": "immo:c:exterieur", "statut": "renseigne", "canal": "dicte"},
+   "orientation": {"valeur": "immo:c:nord", "statut": "renseigne", "canal": "dicte", "extrait": "mur nord"},
+   "materiau": {"valeur": "immo:c:mur_bloc_beton_creux", "statut": "renseigne", "provenance": "observe", "canal": "dicte", "extrait": "parpaing"},
+   "epaisseur_structure": {"valeur": 20, "statut": "renseigne", "provenance": "mesure", "canal": "dicte", "extrait": "parpaing de vingt"},
+   "surface": {"valeur": 24.5, "unite": "m2", "statut": "renseigne", "provenance": "mesure", "canal": "dicte"},
+   "isolation": {"valeur": "immo:c:iti", "statut": "renseigne", "provenance": "observe", "canal": "dicte", "confiance": "moyenne", "extrait": "isolé par l'intérieur, enfin je crois ITI"},
+   "epaisseur_isolation": {"valeur": 10, "unite": "cm", "statut": "a_confirmer", "provenance": "observe", "canal": "dicte", "extrait": "dix centimètres il me semble"}},
+  {"id": "plancher_bas", "type": {"valeur": "immo:c:plancher_bas", "statut": "renseigne", "canal": "dicte",
+     "corrections": [{"de": "immo:c:plancher_haut", "vers": "immo:c:plancher_bas", "auteur": "locuteur", "raison": "autocorrection « plancher haut… non, bas »", "change_sens": true}]},
+   "adjacence": {"valeur": "immo:c:vide_sanitaire", "statut": "renseigne", "canal": "dicte"},
+   "type_plancher": {"valeur": "immo:c:entrevous_poutrelles", "statut": "renseigne", "canal": "dicte", "extrait": "hourdis"},
+   "surface": {"valeur": 92, "unite": "m2", "statut": "renseigne", "canal": "dicte"},
+   "isolation": {"valeur": null, "statut": "inconnu", "canal": "dicte", "extrait": "pas pu voir, vide sanitaire non accessible"}}
+ ],
+ "baies": [
+  {"id": "b1", "type": {"valeur": "immo:c:fenetre_battante", "statut": "renseigne", "canal": "dicte"},
+   "paroi": {"valeur": "mur_nord", "statut": "renseigne", "canal": "dicte", "extrait": "fenêtre sur ce mur"}}
+ ],
+ "generateurs_chauffage": [
+  {"id": "g1", "type": {"valeur": "immo:c:pac_air_eau", "statut": "renseigne", "canal": "dicte", "extrait": "pac air eau"},
+   "energie": {"valeur": "immo:c:fioul", "statut": "renseigne", "canal": "dicte", "provenance": "declare", "extrait": "au fioul selon le propriétaire"},
+   "installation": {"valeur": "immo:c:installation_individuelle", "statut": "renseigne", "canal": "dicte"},
+   "puissance_nominale": {"valeur": 8000, "unite": "kW", "statut": "renseigne", "canal": "dicte", "extrait": "huit mille"}}
+ ],
+ "ventilations": [
+  {"id": "v1", "type": {"valeur": null, "statut": "contradictoire", "canal": "dicte",
+    "alternatives": [{"valeur": "immo:c:vmc_hygro_a", "extrait": "VMC hygro A"}, {"valeur": "immo:c:vmc_hygro_b", "extrait": "ah non hygro B, ou A, à vérifier"}]}}
+ ]
+}

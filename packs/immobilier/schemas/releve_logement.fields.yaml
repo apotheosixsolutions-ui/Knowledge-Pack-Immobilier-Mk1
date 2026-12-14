@@ -1,0 +1,218 @@
+# DICTIONNAIRE DE DONNÉES — Relevé de terrain « DPE logement » (niveau B)
+#
+# Source de vérité unique : le schéma JSON (releve_logement.schema.json) et le dictionnaire
+# lisible (docs/generated/dictionnaire_donnees.md) sont GÉNÉRÉS à partir de ce fichier par
+# tools/build/build_schemas.py. Ne pas modifier les fichiers générés.
+#
+# Principes
+# - Structure orientée objets métier (bien, pièces, parois, baies…), indépendante de tout logiciel
+#   métier. La correspondance « ademe » (modèle de données DPE 10.1.0) est indicative et optionnelle.
+# - Chaque champ (sauf id et références techniques) est une VALEUR ENVELOPPÉE (urn:kp:core:valeur) :
+#   valeur, unité, provenance (mesure/observe/documente/declare/deduit/defaut/inconnu),
+#   canal (dicte/saisi/importe/photo), statut (renseigne/inconnu/non_renseigne/non_applicable/
+#   contradictoire/a_confirmer), confiance, extrait, alternatives, corrections.
+# - Types : nombre (dimension + unité de référence), entier, annee, texte, booleen,
+#   concept (descendant de « racine »), code (nomenclature), ref (identifiant d'un objet d'une collection).
+# - plage_physique : hors plage = impossibilite. plage_plausible : hors plage = inhabituel.
+#   Une année postérieure à l'année de la visite (meta.date_visite, à défaut année de gel) = impossibilite.
+#   Les plages sont exprimées dans l'unité de référence. Elles relèvent de la rédaction du pack
+#   (src:redaction-kp) sauf mention contraire et sont à valider par un professionnel.
+# - obligatoire : toujours | non | expression (même langage que les règles, évaluée sur l'objet).
+#   Un champ obligatoire absent produit un signalement « manquant » (à évaluer en fin de relevé).
+version: 0.1.0
+id: immo:schema:releve_logement
+titre: Relevé de terrain — DPE logement (existant)
+sources_par_defaut: [{id: src:redaction-kp}]
+
+collections:
+  bien:
+    cardinalite: un
+    label: Bien diagnostiqué
+    champs:
+      type_batiment: {type: concept, racine: immo:c:entite, valeurs: [immo:c:maison_individuelle, immo:c:appartement, immo:c:immeuble_collectif], obligatoire: toujours, label: Type de bien, ademe: caracteristique_generale.enum_methode_application_dpe_log_id (partiel)}
+      annee_construction: {type: annee, plage_physique: [1000, 2100], plage_plausible: [1700, 2100], obligatoire: "not has('periode_construction')", label: Année de construction, ademe: caracteristique_generale.annee_construction}
+      periode_construction: {type: code, nomenclature: ademe.periode_construction, obligatoire: "not has('annee_construction')", label: Période de construction, ademe: caracteristique_generale.enum_periode_construction_id}
+      surface_habitable: {type: nombre, dimension: surface, unite: m2, plage_physique: [1, 100000], plage_plausible: [9, 600], obligatoire: toujours, label: Surface habitable (logement), ademe: caracteristique_generale.surface_habitable_logement, sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.49, p.83"}]}
+      surface_reference: {type: nombre, dimension: surface, unite: m2, plage_physique: [1, 100000], plage_plausible: [9, 600], obligatoire: non, label: Surface de référence DPE, sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.83"}]}
+      hauteur_sous_plafond: {type: nombre, dimension: longueur, unite: m, plage_physique: [1.0, 20], plage_plausible: [2.0, 4.5], obligatoire: toujours, label: Hauteur moyenne sous plafond, ademe: caracteristique_generale.hsp}
+      nombre_niveaux_logement: {type: entier, plage_physique: [1, 50], plage_plausible: [1, 4], obligatoire: non, label: Nombre de niveaux du logement, ademe: caracteristique_generale.nombre_niveau_logement}
+      nombre_niveaux_immeuble: {type: entier, plage_physique: [1, 200], plage_plausible: [1, 30], obligatoire: "is_a(v('type_batiment'), 'immo:c:appartement')", label: Nombre de niveaux de l'immeuble, ademe: caracteristique_generale.nombre_niveau_immeuble}
+      position_etage: {type: code, nomenclature: ademe.position_etage_logement, obligatoire: non, label: Position de l'étage du logement}
+      typologie: {type: code, nomenclature: ademe.typologie_logement, obligatoire: non, label: Typologie (T1…T7)}
+      departement: {type: texte, motif: "^(0[1-9]|[1-8][0-9]|9[0-5]|2A|2B|97[1-6])$", obligatoire: non, label: Département (code), note: "Seule information de localisation du schéma : aucune adresse n'y figure."}
+      zone_climatique: {type: code, nomenclature: ademe.zone_climatique, obligatoire: non, label: Zone climatique, ademe: meteo.enum_zone_climatique_id}
+      altitude: {type: nombre, dimension: longueur, unite: m, plage_physique: [-10, 4810], plage_plausible: [0, 2000], obligatoire: non, label: Altitude, ademe: meteo.altitude}
+      materiaux_anciens: {type: booleen, obligatoire: non, label: Bâtiment en matériaux anciens, ademe: meteo.batiment_materiaux_anciens}
+      inertie: {type: code, nomenclature: ademe.classe_inertie, obligatoire: non, label: Classe d'inertie}
+
+  pieces:
+    cardinalite: plusieurs
+    label: Pièces et locaux du logement
+    champs:
+      nom: {type: texte, obligatoire: non, label: Nom donné par l'opérateur}
+      type: {type: concept, racine: immo:c:local, obligatoire: toujours, label: Type de pièce}
+      niveau: {type: texte, obligatoire: non, label: "Niveau (RDC, R+1…)"}
+      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 5000], plage_plausible: [0.8, 120], obligatoire: non, label: Surface}
+      hauteur_sous_plafond: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.5, 20], plage_plausible: [1.8, 4.5], obligatoire: non, label: Hauteur sous plafond}
+      chauffee: {type: booleen, obligatoire: non, label: Pièce chauffée}
+
+  parois:
+    cardinalite: plusieurs
+    label: Parois opaques (murs, planchers bas, planchers hauts)
+    ademe: enveloppe.mur_collection / plancher_bas_collection / plancher_haut_collection
+    champs:
+      type: {type: concept, racine: immo:c:paroi_opaque, obligatoire: toujours, label: Type de paroi}
+      description: {type: texte, obligatoire: non, label: Désignation libre, ademe: description}
+      adjacence: {type: concept, racine: immo:c:espace_adjacent, obligatoire: toujours, label: Donne sur, ademe: enum_type_adjacence_id}
+      orientation: {type: concept, racine: immo:c:orientation, obligatoire: "is_a(v('type'), 'immo:c:mur') and is_a(v('adjacence'), 'immo:c:exterieur')", label: Orientation, ademe: mur.enum_orientation_id}
+      materiau: {type: concept, racine: immo:c:materiau_structure_mur, obligatoire: "is_a(v('type'), 'immo:c:mur')", label: Matériau de structure (mur), ademe: mur.enum_materiaux_structure_mur_id}
+      type_plancher: {type: concept, racine: immo:c:systeme_constructif, obligatoire: "is_a(v('type'), 'immo:c:plancher_bas') or is_a(v('type'), 'immo:c:plancher_haut')", label: Type de plancher, ademe: plancher_bas.enum_type_plancher_bas_id / plancher_haut.enum_type_plancher_haut_id}
+      epaisseur_structure: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.01, 3.0], obligatoire: "is_a(v('type'), 'immo:c:mur') and has('materiau')", label: Épaisseur de la structure, ademe: mur.epaisseur_structure (cm), note: "Plage d'usage contrôlée par la règle immo:r:epaisseur_structure_hors_plage (seuils ADEME).", sources: [{id: src:ademe-observatoire-dpe, ref: "contrôle de cohérence : matériau connu => épaisseur saisie"}]}
+      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.01, 100000], plage_plausible: [0.3, 400], obligatoire: toujours, label: Surface de la paroi (opaque ou totale à préciser), ademe: surface_paroi_opaque / surface_paroi_totale}
+      surface_totale_incluant_baies: {type: booleen, obligatoire: non, label: La surface donnée inclut les baies, note: "Lève l'ambiguïté surface opaque / totale ; ADEME distingue surface_paroi_totale et surface_paroi_opaque."}
+      isolation: {type: concept, racine: immo:c:isolation_thermique, valeurs_supplementaires: [immo:c:absence_isolation, immo:c:isolation_inconnue], obligatoire: toujours, label: Isolation, ademe: enum_type_isolation_id}
+      isolant: {type: concept, racine: immo:c:isolant, obligatoire: non, label: Nature de l'isolant}
+      epaisseur_isolation: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.001, 1.5], obligatoire: non, label: Épaisseur d'isolant, ademe: epaisseur_isolation (cm), note: "Plage d'usage contrôlée par la règle immo:r:epaisseur_isolation_hors_plage (seuils ADEME)."}
+      resistance_isolation: {type: nombre, dimension: resistance_thermique, unite: m2K/W, plage_physique: [0.01, 20], plage_plausible: [0.5, 12], obligatoire: non, label: Résistance thermique de l'isolant, ademe: resistance_isolation}
+      annee_isolation: {type: annee, plage_physique: [1900, 2100], plage_plausible: [1960, 2100], obligatoire: non, label: Année d'isolation}
+      periode_isolation: {type: code, nomenclature: ademe.periode_isolation, obligatoire: non, label: Période d'isolation, ademe: enum_periode_isolation_id}
+      doublage: {type: concept, racine: immo:c:doublage, obligatoire: non, label: Doublage, ademe: mur.enum_type_doublage_id}
+      u_saisi: {type: nombre, dimension: transmission_surfacique, unite: W/m2K, plage_physique: [0.05, 6], plage_plausible: [0.1, 4], obligatoire: non, label: Coefficient U connu (justifié)}
+      piece: {type: ref, cible: pieces, obligatoire: non, label: Pièce concernée}
+      justificatif: {type: ref, cible: justificatifs, obligatoire: non, label: Justificatif}
+
+  baies:
+    cardinalite: plusieurs
+    label: Baies vitrées (fenêtres, portes-fenêtres, fenêtres de toit…)
+    ademe: enveloppe.baie_vitree_collection
+    champs:
+      type: {type: concept, racine: immo:c:baie, obligatoire: toujours, label: Type de baie, ademe: enum_type_baie_id}
+      paroi: {type: ref, cible: parois, obligatoire: toujours, label: Paroi support, ademe: reference_paroi}
+      menuiserie: {type: concept, racine: immo:c:menuiserie, obligatoire: "not (is_a(v('type'), 'immo:c:brique_de_verre') or is_a(v('type'), 'immo:c:paroi_polycarbonate'))", label: Matériau de menuiserie, ademe: enum_type_materiaux_menuiserie_id}
+      vitrage: {type: concept, racine: immo:c:vitrage, obligatoire: "not (is_a(v('type'), 'immo:c:brique_de_verre') or is_a(v('type'), 'immo:c:paroi_polycarbonate'))", label: Type de vitrage, ademe: enum_type_vitrage_id}
+      gaz_lame: {type: code, nomenclature: ademe.type_gaz_lame, obligatoire: "is_a(v('vitrage'), 'immo:c:double_vitrage') or is_a(v('vitrage'), 'immo:c:triple_vitrage')", label: Gaz de la lame, ademe: enum_type_gaz_lame_id, sources: [{id: src:ademe-observatoire-dpe, ref: "enum type_vitrage : variables_requises"}]}
+      epaisseur_lame: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.001, 0.1], obligatoire: "is_a(v('vitrage'), 'immo:c:double_vitrage') or is_a(v('vitrage'), 'immo:c:triple_vitrage')", label: Épaisseur de la lame, ademe: epaisseur_lame (mm), sources: [{id: src:ademe-observatoire-dpe, ref: "enum type_vitrage : variables_requises"}]}
+      vir: {type: booleen, obligatoire: "is_a(v('vitrage'), 'immo:c:double_vitrage') or is_a(v('vitrage'), 'immo:c:triple_vitrage')", label: Vitrage à isolation renforcée, ademe: vitrage_vir, sources: [{id: src:ademe-observatoire-dpe, ref: "enum type_vitrage : variables_requises"}]}
+      orientation: {type: concept, racine: immo:c:orientation, obligatoire: toujours, label: Orientation, ademe: enum_orientation_id}
+      inclinaison: {type: code, nomenclature: ademe.inclinaison_vitrage, obligatoire: non, label: Inclinaison, ademe: enum_inclinaison_vitrage_id}
+      largeur: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.05, 30], plage_plausible: [0.2, 6], obligatoire: non, label: Largeur (tableau)}
+      hauteur: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.05, 15], plage_plausible: [0.2, 3.5], obligatoire: non, label: Hauteur (tableau)}
+      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.01, 500], plage_plausible: [0.1, 15], obligatoire: "not (has('largeur') and has('hauteur'))", label: Surface d'une baie, ademe: surface_totale_baie (toutes baies identiques)}
+      nombre: {type: entier, plage_physique: [1, 500], plage_plausible: [1, 20], obligatoire: non, label: Nombre de baies identiques, ademe: nb_baie}
+      fermeture: {type: concept, racine: immo:c:fermeture, obligatoire: non, label: Fermeture, ademe: enum_type_fermeture_id}
+      sans_fermeture: {type: booleen, obligatoire: non, label: Absence de fermeture constatée}
+      type_pose: {type: concept, racine: immo:c:type_pose, obligatoire: non, label: Type de pose, ademe: enum_type_pose_id}
+      double_fenetre: {type: booleen, obligatoire: non, label: Double fenêtre, ademe: double_fenetre}
+      uw_saisi: {type: nombre, dimension: transmission_surfacique, unite: W/m2K, plage_physique: [0.3, 7], plage_plausible: [0.6, 6], obligatoire: non, label: Uw connu (justifié), ademe: uw_saisi}
+      masque: {type: concept, racine: immo:c:masque, obligatoire: non, label: Masque}
+      annee_installation: {type: annee, plage_physique: [1800, 2100], plage_plausible: [1950, 2100], obligatoire: non, label: Année de pose}
+      justificatif: {type: ref, cible: justificatifs, obligatoire: non, label: Justificatif}
+
+  portes:
+    cardinalite: plusieurs
+    label: Portes
+    ademe: enveloppe.porte_collection
+    champs:
+      type: {type: concept, racine: immo:c:porte, obligatoire: toujours, label: Type de porte, ademe: enum_type_porte_id}
+      paroi: {type: ref, cible: parois, obligatoire: non, label: Paroi support}
+      adjacence: {type: concept, racine: immo:c:espace_adjacent, obligatoire: toujours, label: Donne sur, ademe: enum_type_adjacence_id}
+      menuiserie: {type: concept, racine: immo:c:menuiserie, obligatoire: non, label: Matériau}
+      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 50], obligatoire: toujours, label: Surface, ademe: surface_porte, note: "Plage d'usage contrôlée par la règle immo:r:porte_surface_unite."}
+      nombre: {type: entier, plage_physique: [1, 100], plage_plausible: [1, 5], obligatoire: non, label: Nombre, ademe: nb_porte}
+
+  ponts_thermiques:
+    cardinalite: plusieurs
+    label: Ponts thermiques (liaisons)
+    ademe: enveloppe.pont_thermique_collection
+    champs:
+      liaison: {type: concept, racine: immo:c:pont_thermique, obligatoire: toujours, label: Type de liaison, ademe: enum_type_liaison_id}
+      paroi_1: {type: ref, cible: parois, obligatoire: non, label: Première paroi, ademe: reference_1}
+      paroi_2: {type: ref, cible: parois, obligatoire: non, label: Seconde paroi ou baie, ademe: reference_2}
+      longueur: {type: nombre, dimension: longueur, unite: m, plage_physique: [0, 10000], plage_plausible: [0, 200], obligatoire: toujours, label: Longueur (0 si absent), ademe: l, sources: [{id: src:cerema-dhup-guide-dpe-v3-2024}]}
+
+  generateurs_chauffage:
+    cardinalite: plusieurs
+    label: Générateurs de chauffage
+    ademe: installation_chauffage_collection.installation_chauffage.generateur_chauffage_collection
+    champs:
+      type: {type: concept, racine: immo:c:generateur_chauffage, obligatoire: toujours, label: Type de générateur, ademe: enum_type_generateur_ch_id}
+      energie: {type: concept, racine: immo:c:energie, obligatoire: toujours, label: Énergie, ademe: enum_type_energie_id}
+      installation: {type: concept, racine: immo:c:installation, valeurs: [immo:c:installation_individuelle, immo:c:installation_collective], obligatoire: toujours, label: Installation individuelle ou collective, ademe: installation_chauffage.enum_type_installation_id}
+      annee_installation: {type: annee, plage_physique: [1900, 2100], plage_plausible: [1960, 2100], obligatoire: non, label: Année d'installation}
+      puissance_nominale: {type: nombre, dimension: puissance, unite: kW, plage_physique: [0.1, 20000], obligatoire: non, label: Puissance nominale, note: "Plage contrôlée par la règle immo:r:puissance_individuelle_elevee."}
+      en_volume_chauffe: {type: booleen, obligatoire: non, label: Situé dans le volume chauffé, ademe: position_volume_chauffe}
+      ventouse: {type: booleen, obligatoire: non, label: Évacuation par ventouse, ademe: presence_ventouse}
+      assure_ecs: {type: booleen, obligatoire: non, label: Assure aussi l'ECS (générateur mixte), ademe: enum_usage_generateur_id}
+      nombre: {type: entier, plage_physique: [1, 500], plage_plausible: [1, 15], obligatoire: non, label: Nombre d'appareils identiques}
+      justificatif: {type: ref, cible: justificatifs, obligatoire: non, label: Justificatif}
+
+  emetteurs:
+    cardinalite: plusieurs
+    label: Émetteurs de chauffage (réseau hydraulique ou aéraulique)
+    ademe: installation_chauffage.emetteur_chauffage_collection
+    champs:
+      type: {type: concept, racine: immo:c:emetteur, obligatoire: toujours, label: Type d'émetteur, ademe: enum_type_emission_distribution_id (via type_emission_distribution)}
+      generateur: {type: ref, cible: generateurs_chauffage, obligatoire: non, label: Générateur alimentant}
+      regulation: {type: concept, racine: immo:c:organe_regulation, obligatoire: non, label: Régulation}
+      temperature_distribution: {type: code, nomenclature: ademe.temp_distribution_ch, obligatoire: non, label: Température de distribution}
+      surface_chauffee: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 100000], plage_plausible: [5, 600], obligatoire: non, label: Surface chauffée}
+
+  generateurs_ecs:
+    cardinalite: plusieurs
+    label: Production d'eau chaude sanitaire
+    ademe: installation_ecs_collection.installation_ecs.generateur_ecs_collection
+    champs:
+      type: {type: concept, racine: immo:c:generateur_ecs, obligatoire: toujours, label: Type de production ECS, ademe: enum_type_generateur_ecs_id}
+      energie: {type: concept, racine: immo:c:energie, obligatoire: toujours, label: Énergie, ademe: enum_type_energie_id}
+      installation: {type: concept, racine: immo:c:installation, valeurs: [immo:c:installation_individuelle, immo:c:installation_collective], obligatoire: toujours, label: Installation individuelle ou collective}
+      volume_stockage: {type: nombre, dimension: volume, unite: m3, plage_physique: [0.001, 100], plage_plausible: [0.01, 0.5], obligatoire: "is_a(v('type'), 'immo:c:chauffe_eau_electrique') or is_a(v('type'), 'immo:c:chauffe_eau_thermodynamique')", label: Volume de stockage, ademe: volume_stockage (L)}
+      generateur_chauffage: {type: ref, cible: generateurs_chauffage, obligatoire: "is_a(v('type'), 'immo:c:chaudiere_production_ecs')", label: Générateur de chauffage assurant l'ECS, ademe: reference_generateur_mixte}
+      annee_installation: {type: annee, plage_physique: [1900, 2100], plage_plausible: [1960, 2100], obligatoire: non, label: Année d'installation}
+      en_volume_chauffe: {type: booleen, obligatoire: non, label: Situé dans le volume chauffé, ademe: position_volume_chauffe}
+      justificatif: {type: ref, cible: justificatifs, obligatoire: non, label: Justificatif}
+
+  ventilations:
+    cardinalite: plusieurs
+    label: Ventilation
+    ademe: ventilation_collection
+    champs:
+      type: {type: concept, racine: immo:c:systeme_ventilation, obligatoire: toujours, label: Type de ventilation, ademe: enum_type_ventilation_id}
+      annee_installation: {type: annee, plage_physique: [1950, 2100], plage_plausible: [1970, 2100], obligatoire: non, label: Année d'installation, ademe: ventilation_post_2012}
+      surface_ventilee: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 100000], plage_plausible: [5, 600], obligatoire: non, label: Surface ventilée, ademe: surface_ventile}
+
+  climatisations:
+    cardinalite: plusieurs
+    label: Refroidissement
+    ademe: climatisation_collection
+    champs:
+      type: {type: concept, racine: immo:c:equipement, valeurs: [immo:c:systeme_refroidissement, immo:c:climatiseur_split, immo:c:climatiseur_mobile, immo:c:reseau_froid, immo:c:pac_air_air, immo:c:pac_air_eau, immo:c:pac_eau_eau, immo:c:pac_geothermique], obligatoire: toujours, label: Système de refroidissement, ademe: enum_type_generateur_fr_id}
+      energie: {type: concept, racine: immo:c:energie, obligatoire: non, label: Énergie, ademe: enum_type_energie_id}
+      surface_climatisee: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 100000], plage_plausible: [5, 600], obligatoire: non, label: Surface climatisée, ademe: surface_clim}
+
+  productions_enr:
+    cardinalite: plusieurs
+    label: Production d'énergie renouvelable
+    ademe: production_elec_enr
+    champs:
+      type: {type: concept, racine: immo:c:equipement, valeurs: [immo:c:panneau_photovoltaique, immo:c:capteur_solaire_thermique, immo:c:eolienne, immo:c:cogeneration], obligatoire: toujours, label: Type de production}
+      surface_capteurs: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 100000], plage_plausible: [1, 100], obligatoire: "not has('nombre_modules')", label: Surface de capteurs, ademe: panneaux_pv.surface_totale_capteurs}
+      nombre_modules: {type: entier, plage_physique: [1, 100000], plage_plausible: [1, 60], obligatoire: "not has('surface_capteurs')", label: Nombre de modules, ademe: panneaux_pv.nombre_module, sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.95 (≈1,6 m² par module)"}]}
+      orientation: {type: concept, racine: immo:c:orientation, obligatoire: non, label: Orientation, ademe: enum_orientation_pv_id}
+      inclinaison: {type: nombre, dimension: angle, unite: deg, plage_physique: [0, 90], plage_plausible: [0, 60], obligatoire: non, label: Inclinaison, ademe: enum_inclinaison_pv_id}
+      justificatif: {type: ref, cible: justificatifs, obligatoire: non, label: Justificatif de l'installation, note: "Absence de toute preuve contrôlée par la règle immo:r:pv_sans_preuve.", sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.95"}]}
+
+  justificatifs:
+    cardinalite: plusieurs
+    label: Justificatifs consultés
+    ademe: justificatif_collection
+    champs:
+      type: {type: code, nomenclature: ademe.type_justificatif, obligatoire: toujours, label: Type de justificatif, ademe: enum_type_justificatif_id}
+      description: {type: texte, obligatoire: non, label: Description}
+      date: {type: texte, motif: "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$", obligatoire: non, label: Date du document}
+
+  observations:
+    cardinalite: plusieurs
+    label: Observations libres (non structurées)
+    champs:
+      texte: {type: texte, obligatoire: toujours, label: Texte}
+      objet: {type: ref, cible: "*", obligatoire: non, label: Objet concerné (toute collection)}

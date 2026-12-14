@@ -1,0 +1,191 @@
+# RÈGLES — Bien, complétude du relevé, provenance
+_s:
+  K: &K {id: src:redaction-kp}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+regles:
+  - id: immo:r:annee_periode_incoherentes
+    titre: Année et période de construction incohérentes
+    famille: contradiction
+    niveau: impossibilite
+    portee: bien
+    filtre: "has('annee_construction') and has('periode_construction')"
+    condition: "periode_de(v('annee_construction')) != v('periode_construction')"
+    champs: [annee_construction, periode_construction]
+    message: "Année de construction {annee_construction} incompatible avec la période déclarée (code {periode_construction})."
+    suggestion_question: "Année de construction exacte ?"
+    justification: "Les périodes de la nomenclature officielle sont disjointes : une année n'appartient qu'à une période (bornes supposées incluses, voir immo:n:terrain.annee_vers_periode)."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "enum periode_construction"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {annee_construction: 1968, periode_construction: 5}}
+      ne_declenche_pas:
+        - {objet: {annee_construction: 1968, periode_construction: 2}}
+
+  - id: immo:r:surface_reference_inferieure_shab
+    titre: Surface de référence inférieure à la surface habitable
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: bien
+    filtre: "si('surface_reference') is not None and si('surface_habitable') is not None"
+    condition: "si('surface_reference') < 0.95 * si('surface_habitable')"
+    champs: [surface_reference, surface_habitable]
+    message: "Surface de référence ({surface_reference}) nettement inférieure à la surface habitable ({surface_habitable})."
+    suggestion_question: "Surface de référence et surface habitable à vérifier."
+    justification: >-
+      La surface de référence correspond à la surface habitable augmentée, le cas échéant, des vérandas chauffées
+      et des locaux chauffés d'au moins 1,80 m de hauteur ; une erreur de 5 % est acceptée.
+    sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "p.50, p.83"}]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {surface_habitable: [100, m2], surface_reference: [80, m2]}}
+      ne_declenche_pas:
+        - {objet: {surface_habitable: [100, m2], surface_reference: [104, m2]}}
+        - {objet: {surface_habitable: [100, m2], surface_reference: [97, m2]}}
+
+  - id: immo:r:somme_pieces_superieure_shab
+    titre: Somme des surfaces des pièces supérieure à la surface habitable
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: releve
+    condition: >-
+      bien_si('surface_habitable') is not None
+      and sum(nz(rsi(x, 'surface')) for x in objs('pieces') if rv(x, 'chauffee') != False) > 1.10 * bien_si('surface_habitable')
+    message: "La somme des surfaces des pièces dépasse de plus de 10 % la surface habitable."
+    suggestion_question: "Surfaces des pièces ou surface habitable à vérifier."
+    justification: "Les pièces (hors locaux non chauffés) sont incluses dans la surface habitable ; un excès > 10 % signale une erreur de mesure, d'unité ou un doublon. Seuil de rédaction."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [50, m2]}, pieces: [{id: p1, surface: [30, m2]}, {id: p2, surface: [35, m2]}]}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [70, m2]}, pieces: [{id: p1, surface: [30, m2]}, {id: p2, surface: [35, m2]}]}}
+
+  - id: immo:r:materiaux_anciens_bati_recent
+    titre: Matériaux anciens déclarés pour un bâtiment récent
+    famille: coherence_technique
+    niveau: inhabituel
+    portee: bien
+    filtre: "v('materiaux_anciens') == True"
+    condition: "nz(v('annee_construction')) >= 1948 or nz(v('periode_construction')) >= 2"
+    champs: [materiaux_anciens, annee_construction, periode_construction]
+    message: "Bâtiment déclaré en matériaux anciens alors qu'il est postérieur à 1948."
+    suggestion_question: "Les murs sont-ils en matériaux anciens (terre, pierre, brique ancienne, colombage) ?"
+    justification: >-
+      La méthode définit les murs en matériaux anciens comme « terre, pierre, brique ancienne, colombage… ».
+      Le seuil 1948 est une hypothèse de rédaction (première période de la nomenclature), pas un critère officiel.
+    sources: [{id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl, ref: "§ 18.3, p.136"}, *K]
+    validation: hypothese
+    tests:
+      declenche:
+        - {objet: {materiaux_anciens: true, annee_construction: 1985}}
+      ne_declenche_pas:
+        - {objet: {materiaux_anciens: true, annee_construction: 1900}}
+
+  - id: immo:r:releve_sans_chauffage
+    titre: Aucun générateur de chauffage décrit
+    famille: manquant
+    niveau: manquant
+    portee: releve
+    condition: "len(objs('generateurs_chauffage')) == 0 and objs('bien') != []"
+    message: "Aucun générateur de chauffage n'a été décrit (à évaluer en fin de relevé)."
+    suggestion_question: "Quel est le mode de chauffage du logement ?"
+    justification: "Les données d'entrée du chauffage sont requises par la méthode (voir modèle de données : installation_chauffage)."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "modèle de données : installation_chauffage_collection"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [60, m2]}}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [60, m2]}, generateurs_chauffage: [{id: g1, type: immo:c:convecteur_electrique}]}}
+
+  - id: immo:r:releve_sans_ecs
+    titre: Aucune production d'ECS décrite
+    famille: manquant
+    niveau: manquant
+    portee: releve
+    condition: "len(objs('generateurs_ecs')) == 0 and objs('bien') != []"
+    message: "Aucune production d'eau chaude sanitaire n'a été décrite (à évaluer en fin de relevé)."
+    suggestion_question: "Comment l'eau chaude est-elle produite ?"
+    justification: "Les données d'entrée de l'ECS sont requises par la méthode."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "modèle de données : installation_ecs_collection"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [60, m2]}}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [60, m2]}, generateurs_ecs: [{id: e1, type: immo:c:chauffe_eau_electrique}]}}
+
+  - id: immo:r:releve_sans_ventilation
+    titre: Aucun système de ventilation décrit
+    famille: manquant
+    niveau: manquant
+    portee: releve
+    condition: "len(objs('ventilations')) == 0 and objs('bien') != []"
+    message: "Aucun système de ventilation n'a été décrit (l'absence de système se décrit explicitement : ventilation par ouverture des fenêtres)."
+    suggestion_question: "Quel est le système de ventilation ?"
+    justification: "La ventilation est une donnée d'entrée de la méthode ; son absence doit être explicite, jamais supposée."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "modèle de données : ventilation_collection"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [60, m2]}}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [60, m2]}, ventilations: [{id: v1, type: immo:c:aeration_fenetres}]}}
+
+  - id: immo:r:releve_sans_paroi
+    titre: Aucune paroi décrite
+    famille: manquant
+    niveau: manquant
+    portee: releve
+    condition: "len(objs('parois')) == 0 and objs('bien') != []"
+    message: "Aucune paroi opaque n'a été décrite (à évaluer en fin de relevé)."
+    suggestion_question: "Description des murs, planchers bas et planchers hauts ?"
+    justification: "L'enveloppe est une donnée d'entrée de la méthode."
+    sources: [{id: src:ademe-observatoire-dpe, ref: "modèle de données : enveloppe"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {bien: {surface_habitable: [60, m2]}}}
+      ne_declenche_pas:
+        - {releve: {bien: {surface_habitable: [60, m2]}, parois: [{id: m1, type: immo:c:mur}]}}
+
+  - id: immo:r:justificatif_dpe_anterieur
+    titre: DPE antérieur utilisé comme justificatif
+    famille: provenance
+    niveau: anomalie_probable
+    portee: justificatifs
+    condition: "contient(v('description'), 'dpe')"
+    champs: [description]
+    message: "Justificatif {id} : un DPE antérieur n'est pas un relevé accepté."
+    suggestion_question: "Justificatif {id} : existe-t-il un autre document (facture, plan, notice) ou un constat ?"
+    justification: "Les tableaux de référencement des données listent le « DPE antérieur » parmi les relevés non acceptés."
+    sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: "annexe 1, p.82 et suivantes"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {type: 15, description: "ancien DPE de 2019 fourni par le vendeur"}}
+      ne_declenche_pas:
+        - {objet: {type: 15, description: "facture de pose de l'isolant, 2019"}}
+
+  - id: immo:r:valeur_par_defaut_avec_justificatif
+    titre: Valeur par défaut alors qu'un justificatif est référencé
+    famille: provenance
+    niveau: inhabituel
+    portee: parois
+    filtre: "has('justificatif')"
+    condition: "prov('epaisseur_isolation') == 'defaut' or prov('resistance_isolation') == 'defaut'"
+    champs: [justificatif, epaisseur_isolation, resistance_isolation]
+    message: "Paroi {id} : un justificatif est référencé mais l'isolation est en valeur par défaut."
+    suggestion_question: "Paroi {id} : le justificatif précise-t-il l'épaisseur ou la résistance de l'isolant ?"
+    justification: "Un justificatif accepté permet en général de sortir des valeurs forfaitaires (voir ademe.methode_saisie_u)."
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "enum methode_saisie_u"}]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {justificatifs: [{id: j1, type: 15}], parois: [{id: m1, justificatif: j1, epaisseur_isolation: {valeur: 10, unite: cm, statut: renseigne, provenance: defaut}}]}}
+      ne_declenche_pas:
+        - {releve: {justificatifs: [{id: j1, type: 15}], parois: [{id: m1, justificatif: j1, epaisseur_isolation: {valeur: 10, unite: cm, statut: renseigne, provenance: documente}}]}}

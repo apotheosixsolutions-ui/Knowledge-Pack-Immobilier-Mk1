@@ -1,0 +1,269 @@
+# RÈGLES — Enveloppe (parois opaques, ponts thermiques)
+# Langage : voir tools/kp/expr.py et docs/regles.md. Une règle ne corrige jamais : elle signale et
+# propose au plus une question. Les jeux d'essai (tests) sont exécutés par le validateur du pack.
+_s:
+  K: &K {id: src:redaction-kp}
+  ACE: &ACE {id: src:ademe-observatoire-dpe, ref: "svc_controle_coherence, controle_coherence_enveloppe (dépôt observatoire-dpe, commit 1ecc4f27)"}
+  G: &G {id: src:cerema-dhup-guide-dpe-v3-2024}
+
+regles:
+  - id: immo:r:adjacence_incompatible_paroi
+    titre: Type d'adjacence non autorisé pour ce type de paroi
+    famille: association_douteuse
+    niveau: impossibilite
+    portee: parois
+    filtre: "has('type') and has('adjacence')"
+    condition: "adjacence_autorisee(v('adjacence'), kind_paroi(v('type'))) == False"
+    champs: [type, adjacence]
+    message: "Une paroi « {type} » ne peut pas donner sur « {adjacence} » selon la table officielle des adjacences."
+    suggestion_question: "Paroi {id} : s'agit-il bien d'un(e) {type} donnant sur {adjacence} ?"
+    justification: >-
+      La nomenclature ADEME type_adjacence indique pour chaque adjacence les types de paroi autorisés
+      (colonne type_paroi_autorise) ; le contrôle de cohérence officiel le signale comme critique.
+      Typique d'une confusion plancher bas / plancher haut (« plancher bas sur combles »).
+    sources: [{id: src:ademe-observatoire-dpe, ref: "enum type_adjacence.type_paroi_autorise"}, *ACE]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {type: immo:c:plancher_bas, adjacence: immo:c:comble}}
+        - {objet: {type: immo:c:mur, adjacence: immo:c:vide_sanitaire}}
+      ne_declenche_pas:
+        - {objet: {type: immo:c:plancher_haut, adjacence: immo:c:comble_fortement_ventile}}
+        - {objet: {type: immo:c:plancher_bas, adjacence: immo:c:vide_sanitaire}}
+        - {objet: {type: immo:c:mur, adjacence: immo:c:exterieur}}
+
+  - id: immo:r:isolation_anterieure_construction
+    titre: Isolation antérieure à la construction
+    famille: coherence_technique
+    niveau: anomalie_probable
+    portee: parois
+    condition: >-
+      (has('annee_isolation') and bien('annee_construction') is not None and v('annee_isolation') < bien('annee_construction'))
+      or (has('periode_isolation') and bien('periode_construction') is not None and v('periode_isolation') < bien('periode_construction'))
+    champs: [annee_isolation, periode_isolation]
+    message: "Paroi {id} : date d'isolation ({annee_isolation}{periode_isolation}) antérieure à la construction du bâtiment."
+    suggestion_question: "Paroi {id} : en quelle année l'isolation a-t-elle été posée ?"
+    justification: "Le contrôle de cohérence officiel signale une période d'isolation inférieure à la période de construction."
+    sources: [*ACE]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {contexte: {bien: {annee_construction: 1985}}, objet: {annee_isolation: 1979}}
+        - {contexte: {bien: {periode_construction: 6}}, objet: {periode_isolation: 3}}
+      ne_declenche_pas:
+        - {contexte: {bien: {annee_construction: 1965}}, objet: {annee_isolation: 2010}}
+        - {objet: {annee_isolation: 2010}}
+
+  - id: immo:r:epaisseur_isolation_hors_plage
+    titre: Épaisseur d'isolant anormale (unité probablement erronée)
+    famille: unite
+    niveau: anomalie_probable
+    portee: parois
+    filtre: "si('epaisseur_isolation') is not None"
+    condition: "si('epaisseur_isolation') < 0.02 or si('epaisseur_isolation') > 0.50"
+    champs: [epaisseur_isolation]
+    message: "Paroi {id} : épaisseur d'isolant {epaisseur_isolation} anormale (usuel : 2 à 50 cm) — erreur d'unité ou de transcription probable."
+    suggestion_question: "Paroi {id} : l'épaisseur d'isolant est-elle bien de {epaisseur_isolation} ?"
+    justification: "Seuils du contrôle de cohérence officiel : < 2 cm ou > 50 cm (« vérifiez que l'épaisseur a bien été fournie en cm »)."
+    sources: [*ACE]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {epaisseur_isolation: [100, cm]}}
+        - {objet: {epaisseur_isolation: [10, mm]}}
+        - {objet: {epaisseur_isolation: [600, mm], isolation: immo:c:iti}}
+        - {objet: {epaisseur_isolation: [1, m]}}
+      ne_declenche_pas:
+        - {objet: {epaisseur_isolation: [10, cm]}}
+        - {objet: {epaisseur_isolation: [200, mm]}}
+
+  - id: immo:r:epaisseur_structure_hors_plage
+    titre: Épaisseur de structure anormale (unité probablement erronée)
+    famille: unite
+    niveau: anomalie_probable
+    portee: parois
+    filtre: "si('epaisseur_structure') is not None"
+    condition: "si('epaisseur_structure') < 0.08 or si('epaisseur_structure') > 1.00"
+    champs: [epaisseur_structure]
+    message: "Paroi {id} : épaisseur de structure {epaisseur_structure} anormale (usuel : 8 à 100 cm)."
+    suggestion_question: "Paroi {id} : l'épaisseur du mur est-elle bien de {epaisseur_structure} ?"
+    justification: "Seuils du contrôle de cohérence officiel : < 8 cm (majeur) ou > 100 cm (mineur)."
+    sources: [*ACE]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {objet: {epaisseur_structure: [20, mm]}}
+        - {objet: {epaisseur_structure: [2, m]}}
+        - {objet: {epaisseur_structure: [5, cm]}}
+      ne_declenche_pas:
+        - {objet: {epaisseur_structure: [20, cm]}}
+        - {objet: {epaisseur_structure: [0.6, m]}}
+
+  - id: immo:r:non_isole_avec_isolant
+    titre: Paroi déclarée non isolée mais isolant décrit
+    famille: contradiction
+    niveau: anomalie_probable
+    portee: parois
+    filtre: "is_a(v('isolation'), 'immo:c:absence_isolation')"
+    condition: "nz(si('epaisseur_isolation')) > 0 or nz(v('resistance_isolation')) > 0 or has('isolant')"
+    champs: [isolation, epaisseur_isolation, resistance_isolation, isolant]
+    message: "Paroi {id} : déclarée non isolée, mais une épaisseur, une résistance ou un isolant est indiqué."
+    suggestion_question: "Paroi {id} : est-elle isolée ou non ?"
+    justification: "Incompatibilité logique. Cas typique : négation perdue à la transcription (« non isolé » / « isolé »)."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {isolation: immo:c:absence_isolation, epaisseur_isolation: [10, cm]}}
+        - {objet: {isolation: immo:c:absence_isolation, isolant: immo:c:laine_de_verre}}
+      ne_declenche_pas:
+        - {objet: {isolation: immo:c:absence_isolation}}
+        - {objet: {isolation: immo:c:iti, epaisseur_isolation: [10, cm]}}
+
+  - id: immo:r:isolation_inconnue_avec_detail
+    titre: Isolation « inconnue » mais caractéristiques renseignées
+    famille: contradiction
+    niveau: inhabituel
+    portee: parois
+    filtre: "is_a(v('isolation'), 'immo:c:isolation_inconnue')"
+    condition: "has('epaisseur_isolation') or has('resistance_isolation')"
+    champs: [isolation, epaisseur_isolation, resistance_isolation]
+    message: "Paroi {id} : isolation déclarée inconnue alors qu'une épaisseur ou une résistance est donnée."
+    suggestion_question: "Paroi {id} : l'isolation est-elle connue (type, épaisseur) ou inconnue ?"
+    justification: "Une épaisseur connue implique un constat ou un justificatif ; le statut « inconnue » renvoie aux valeurs forfaitaires."
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "enum methode_saisie_u"}]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {isolation: immo:c:isolation_inconnue, epaisseur_isolation: [8, cm]}}
+      ne_declenche_pas:
+        - {objet: {isolation: immo:c:isolation_inconnue}}
+
+  - id: immo:r:resistance_epaisseur_incoherentes
+    titre: Résistance et épaisseur d'isolant incohérentes
+    famille: unite
+    niveau: anomalie_probable
+    portee: parois
+    filtre: "si('epaisseur_isolation') is not None and nz(si('resistance_isolation')) > 0"
+    condition: "not between(si('epaisseur_isolation') / si('resistance_isolation'), 0.018, 0.12)"
+    champs: [epaisseur_isolation, resistance_isolation]
+    message: "Paroi {id} : épaisseur {epaisseur_isolation} et résistance {resistance_isolation} impliquent une conductivité hors de la plage des isolants courants."
+    suggestion_question: "Paroi {id} : confirmez l'épaisseur ({epaisseur_isolation}) et la résistance ({resistance_isolation})."
+    justification: >-
+      λ = e / R. Les isolants courants ont une conductivité d'environ 0,02 à 0,06 W/(m.K) ; une plage
+      élargie [0,018 ; 0,12] est retenue pour ne signaler que les écarts nets (erreur d'unité, R et U inversés).
+      Ordres de grandeur de rédaction, non issus d'une source consultée.
+    sources: [*K]
+    validation: hypothese
+    tests:
+      declenche:
+        - {objet: {epaisseur_isolation: [10, cm], resistance_isolation: [0.3, m2K/W]}}
+        - {objet: {epaisseur_isolation: [2, cm], resistance_isolation: [5, m2K/W]}}
+      ne_declenche_pas:
+        - {objet: {epaisseur_isolation: [10, cm], resistance_isolation: [2.5, m2K/W]}}
+        - {objet: {epaisseur_isolation: [30, cm], resistance_isolation: [7, m2K/W]}}
+
+  - id: immo:r:iti_ite_dicte_incertain
+    titre: ITI / ITE dicté avec une confiance non élevée
+    famille: ambiguite
+    niveau: ambiguite
+    portee: parois
+    filtre: "canal('isolation') == 'dicte'"
+    condition: "any_a(v('isolation'), ['immo:c:iti', 'immo:c:ite']) and conf('isolation') != 'elevee'"
+    champs: [isolation]
+    message: "Paroi {id} : « {isolation} » reconnu avec une confiance limitée ; ITI et ITE ne diffèrent que d'un son."
+    suggestion_question: "Paroi {id} : isolation par l'intérieur ou par l'extérieur ?"
+    justification: "Confusion phonétique à fort impact documentée dans le lexique (immo:t:iti / immo:t:ite)."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {isolation: {valeur: immo:c:ite, statut: renseigne, canal: dicte, confiance: moyenne}}}
+      ne_declenche_pas:
+        - {objet: {isolation: {valeur: immo:c:ite, statut: renseigne, canal: dicte, confiance: elevee}}}
+        - {objet: {isolation: {valeur: immo:c:ite, statut: renseigne, canal: saisi}}}
+
+  - id: immo:r:mur_mitoyen_sur_exterieur
+    titre: Mur mitoyen déclaré donnant sur l'extérieur
+    famille: contradiction
+    niveau: anomalie_probable
+    portee: parois
+    filtre: "is_a(v('type'), 'immo:c:mur_mitoyen')"
+    condition: "is_a(v('adjacence'), 'immo:c:exterieur')"
+    champs: [type, adjacence]
+    message: "Paroi {id} : un mur mitoyen ne donne pas sur l'extérieur."
+    suggestion_question: "Paroi {id} : le mur est-il mitoyen (sur quel local) ou donne-t-il sur l'extérieur ?"
+    justification: "Un mur mitoyen sépare deux propriétés : il donne sur un local (chauffé ou non), pas sur l'extérieur."
+    sources: [*K]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {objet: {type: immo:c:mur_mitoyen, adjacence: immo:c:exterieur}}
+      ne_declenche_pas:
+        - {objet: {type: immo:c:mur_mitoyen, adjacence: immo:c:local_chauffe_voisin}}
+
+  - id: immo:r:mur_exterieur_non_isole_recent
+    titre: Mur extérieur non isolé dans un bâtiment récent
+    famille: coherence_technique
+    niveau: inhabituel
+    portee: parois
+    filtre: "is_a(v('type'), 'immo:c:mur') and is_a(v('adjacence'), 'immo:c:exterieur')"
+    condition: "is_a(v('isolation'), 'immo:c:absence_isolation') and (nz(bien('annee_construction')) >= 2001 or nz(bien('periode_construction')) >= 7) and not any_a(v('materiau'), ['immo:c:mur_brique_alveolaire', 'immo:c:mur_beton_cellulaire', 'immo:c:mur_ossature_bois'])"
+    champs: [isolation]
+    message: "Paroi {id} : mur extérieur déclaré non isolé dans un bâtiment construit après 2000."
+    suggestion_question: "Paroi {id} : le mur est-il réellement sans isolant (ou en matériau isolant : brique alvéolaire, béton cellulaire) ?"
+    justification: >-
+      Possible mais rare depuis les réglementations thermiques successives ; peut aussi traduire une négation
+      mal transcrite. Les matériaux à isolation répartie sont exclus. Seuil de rédaction (2001).
+    sources: [*K]
+    validation: hypothese
+    tests:
+      declenche:
+        - {contexte: {bien: {annee_construction: 2008}}, objet: {type: immo:c:mur, adjacence: immo:c:exterieur, isolation: immo:c:absence_isolation, materiau: immo:c:mur_bloc_beton_creux}}
+      ne_declenche_pas:
+        - {contexte: {bien: {annee_construction: 1960}}, objet: {type: immo:c:mur, adjacence: immo:c:exterieur, isolation: immo:c:absence_isolation}}
+        - {contexte: {bien: {annee_construction: 2008}}, objet: {type: immo:c:mur, adjacence: immo:c:exterieur, isolation: immo:c:absence_isolation, materiau: immo:c:mur_brique_alveolaire}}
+
+  - id: immo:r:surface_baies_superieure_paroi
+    titre: Surface des baies supérieure à celle de la paroi support
+    famille: coherence_technique
+    niveau: impossibilite
+    portee: parois
+    filtre: "v('surface_totale_incluant_baies') == True and si('surface') is not None"
+    condition: >-
+      sum(nz(rsi(b, 'surface')) * (rv(b, 'nombre') or 1) for b in objs('baies') if rv(b, 'paroi') == rid(o))
+      + sum(nz(rsi(b, 'largeur')) * nz(rsi(b, 'hauteur')) * (rv(b, 'nombre') or 1) for b in objs('baies') if rv(b, 'paroi') == rid(o) and not rhas(b, 'surface'))
+      > si('surface')
+    champs: [surface]
+    message: "Paroi {id} : la surface des baies qu'elle porte dépasse sa surface totale ({surface})."
+    suggestion_question: "Paroi {id} : surface totale de la paroi ? Les baies sont-elles rattachées à la bonne paroi ?"
+    justification: "La surface totale d'une paroi inclut ses baies : elle ne peut pas être inférieure à leur somme (cf. contrôle officiel surface totale ≥ surface opaque)."
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "controle_coherence_surfaces"}]
+    validation: verifie_source
+    tests:
+      declenche:
+        - {releve: {parois: [{id: m1, surface: [5, m2], surface_totale_incluant_baies: true}], baies: [{id: b1, paroi: m1, surface: [2, m2], nombre: 3}]}}
+      ne_declenche_pas:
+        - {releve: {parois: [{id: m1, surface: [15, m2], surface_totale_incluant_baies: true}], baies: [{id: b1, paroi: m1, surface: [2, m2], nombre: 3}]}}
+        - {releve: {parois: [{id: m1, surface: [5, m2]}], baies: [{id: b1, paroi: m1, surface: [2, m2], nombre: 3}]}}
+
+  - id: immo:r:pont_thermique_paroi_incompatible
+    titre: Liaison de pont thermique incompatible avec les parois référencées
+    famille: association_douteuse
+    niveau: anomalie_probable
+    portee: ponts_thermiques
+    filtre: "has('liaison') and has('paroi_1')"
+    condition: >-
+      (is_a(v('liaison'), 'immo:c:pt_plancher_bas_mur') and not any_a(rv(ref('paroi_1'), 'type'), ['immo:c:mur', 'immo:c:plancher_bas']))
+      or (is_a(v('liaison'), 'immo:c:pt_plancher_haut_mur') and not any_a(rv(ref('paroi_1'), 'type'), ['immo:c:mur', 'immo:c:plancher_haut']))
+    champs: [liaison, paroi_1]
+    message: "Pont thermique {id} : la liaison « {liaison} » ne correspond pas à la paroi référencée."
+    suggestion_question: "Pont thermique {id} : quelles parois relie-t-il ?"
+    justification: "Une liaison plancher/mur relie un plancher et un mur ; toute autre paroi traduit une erreur d'association."
+    sources: [*K, {id: src:ademe-observatoire-dpe, ref: "enum type_liaison"}]
+    validation: a_valider_par_professionnel
+    tests:
+      declenche:
+        - {releve: {parois: [{id: p1, type: immo:c:plancher_haut}], ponts_thermiques: [{id: t1, liaison: immo:c:pt_plancher_bas_mur, paroi_1: p1, longueur: [10, m]}]}}
+      ne_declenche_pas:
+        - {releve: {parois: [{id: p1, type: immo:c:plancher_bas}], ponts_thermiques: [{id: t1, liaison: immo:c:pt_plancher_bas_mur, paroi_1: p1, longueur: [10, m]}]}}
