@@ -712,7 +712,7 @@
         }
        }
       ],
-      "description": "Épaisseur d'isolant — Plage d'usage contrôlée par la règle immo:r:epaisseur_isolation_hors_plage (seuils ADEME)."
+      "description": "Épaisseur d'isolant — Isolants multiples : le modèle ADEME somme les épaisseurs. Plage d'usage contrôlée par la règle immo:r:epaisseur_isolation_hors_plage (seuils ADEME)."
      },
      "resistance_isolation": {
       "allOf": [
@@ -1091,7 +1091,7 @@
         }
        }
       ],
-      "description": "Surface d'une baie"
+      "description": "Surface d'une baie (unitaire) — Surface UNITAIRE ; le modèle ADEME attend la surface totale = surface × nombre."
      },
      "nombre": {
       "allOf": [
@@ -1367,7 +1367,7 @@
         }
        }
       ],
-      "description": "Surface — Plage d'usage contrôlée par la règle immo:r:porte_surface_unite."
+      "description": "Surface d'une porte (unitaire) — Surface UNITAIRE ; le modèle ADEME attend la surface totale = surface × nombre. Plage d'usage contrôlée par la règle immo:r:porte_surface_unite."
      },
      "nombre": {
       "allOf": [
@@ -1476,7 +1476,7 @@
         }
        }
       ],
-      "description": "Longueur (0 si absent)"
+      "description": "Longueur — Métrés de la liaison ; une longueur manquante empêche le calcul : ne jamais la remplacer par 0 sans constat."
      }
     },
     "description": "Ponts thermiques (liaisons)"

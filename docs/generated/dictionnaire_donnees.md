@@ -79,7 +79,7 @@ Correspondance ADEME indicative : `enveloppe.baie_vitree_collection`
 | `inclinaison` | Inclinaison | code `ademe.inclinaison_vitrage` |  |  | non | `enum_inclinaison_vitrage_id` |
 | `largeur` | Largeur (tableau) | nombre | m | [0.05, 30] / [0.2, 6] | non |  |
 | `hauteur` | Hauteur (tableau) | nombre | m | [0.05, 15] / [0.2, 3.5] | non |  |
-| `surface` | Surface d'une baie | nombre | m2 | [0.01, 500] / [0.1, 15] | si `not (has('largeur') and has('hauteur'))` | `surface_totale_baie (toutes baies identiques)` |
+| `surface` | Surface d'une baie (unitaire) | nombre | m2 | [0.01, 500] / [0.1, 15] | si `not (has('largeur') and has('hauteur'))` | `surface_totale_baie` |
 | `nombre` | Nombre de baies identiques | entier |  | [1, 500] / [1, 20] | non | `nb_baie` |
 | `fermeture` | Fermeture | concept ⊂ `immo:c:fermeture` |  |  | non | `enum_type_fermeture_id` |
 | `sans_fermeture` | Absence de fermeture constatée | booleen |  |  | non |  |
@@ -100,7 +100,7 @@ Correspondance ADEME indicative : `enveloppe.porte_collection`
 | `paroi` | Paroi support | réf. → `parois` |  |  | non |  |
 | `adjacence` | Donne sur | concept ⊂ `immo:c:espace_adjacent` |  |  | toujours | `enum_type_adjacence_id` |
 | `menuiserie` | Matériau | concept ⊂ `immo:c:menuiserie` |  |  | non |  |
-| `surface` | Surface | nombre | m2 | [0.1, 50] | toujours | `surface_porte` |
+| `surface` | Surface d'une porte (unitaire) | nombre | m2 | [0.1, 50] | toujours | `surface_porte` |
 | `nombre` | Nombre | entier |  | [1, 100] / [1, 5] | non | `nb_porte` |
 
 ## `ponts_thermiques` — Ponts thermiques (liaisons) (collection)
@@ -112,7 +112,7 @@ Correspondance ADEME indicative : `enveloppe.pont_thermique_collection`
 | `liaison` | Type de liaison | concept ⊂ `immo:c:pont_thermique` |  |  | toujours | `enum_type_liaison_id` |
 | `paroi_1` | Première paroi | réf. → `parois` |  |  | non | `reference_1` |
 | `paroi_2` | Seconde paroi ou baie | réf. → `parois` |  |  | non | `reference_2` |
-| `longueur` | Longueur (0 si absent) | nombre | m | [0, 10000] / [0, 200] | toujours | `l` |
+| `longueur` | Longueur | nombre | m | [0, 10000] / [0, 200] | toujours | `l (m)` |
 
 ## `generateurs_chauffage` — Générateurs de chauffage (collection)
 

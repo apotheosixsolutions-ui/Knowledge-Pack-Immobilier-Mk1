@@ -72,7 +72,7 @@ collections:
       surface_totale_incluant_baies: {type: booleen, obligatoire: non, label: La surface donnée inclut les baies, note: "Lève l'ambiguïté surface opaque / totale ; ADEME distingue surface_paroi_totale et surface_paroi_opaque."}
       isolation: {type: concept, racine: immo:c:isolation_thermique, valeurs_supplementaires: [immo:c:absence_isolation, immo:c:isolation_inconnue], obligatoire: toujours, label: Isolation, ademe: enum_type_isolation_id}
       isolant: {type: concept, racine: immo:c:isolant, obligatoire: non, label: Nature de l'isolant}
-      epaisseur_isolation: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.001, 1.5], obligatoire: non, label: Épaisseur d'isolant, ademe: epaisseur_isolation (cm), note: "Plage d'usage contrôlée par la règle immo:r:epaisseur_isolation_hors_plage (seuils ADEME)."}
+      epaisseur_isolation: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.001, 1.5], obligatoire: non, label: Épaisseur d'isolant, ademe: epaisseur_isolation (cm), note: "Isolants multiples : le modèle ADEME somme les épaisseurs. Plage d'usage contrôlée par la règle immo:r:epaisseur_isolation_hors_plage (seuils ADEME)."}
       resistance_isolation: {type: nombre, dimension: resistance_thermique, unite: m2K/W, plage_physique: [0.01, 20], plage_plausible: [0.5, 12], obligatoire: non, label: Résistance thermique de l'isolant, ademe: resistance_isolation}
       annee_isolation: {type: annee, plage_physique: [1900, 2100], plage_plausible: [1960, 2100], obligatoire: non, label: Année d'isolation}
       periode_isolation: {type: code, nomenclature: ademe.periode_isolation, obligatoire: non, label: Période d'isolation, ademe: enum_periode_isolation_id}
@@ -97,7 +97,7 @@ collections:
       inclinaison: {type: code, nomenclature: ademe.inclinaison_vitrage, obligatoire: non, label: Inclinaison, ademe: enum_inclinaison_vitrage_id}
       largeur: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.05, 30], plage_plausible: [0.2, 6], obligatoire: non, label: Largeur (tableau)}
       hauteur: {type: nombre, dimension: longueur, unite: m, plage_physique: [0.05, 15], plage_plausible: [0.2, 3.5], obligatoire: non, label: Hauteur (tableau)}
-      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.01, 500], plage_plausible: [0.1, 15], obligatoire: "not (has('largeur') and has('hauteur'))", label: Surface d'une baie, ademe: surface_totale_baie (toutes baies identiques)}
+      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.01, 500], plage_plausible: [0.1, 15], obligatoire: "not (has('largeur') and has('hauteur'))", label: Surface d'une baie (unitaire), ademe: surface_totale_baie, note: "Surface UNITAIRE ; le modèle ADEME attend la surface totale = surface × nombre."}
       nombre: {type: entier, plage_physique: [1, 500], plage_plausible: [1, 20], obligatoire: non, label: Nombre de baies identiques, ademe: nb_baie}
       fermeture: {type: concept, racine: immo:c:fermeture, obligatoire: non, label: Fermeture, ademe: enum_type_fermeture_id}
       sans_fermeture: {type: booleen, obligatoire: non, label: Absence de fermeture constatée}
@@ -117,7 +117,7 @@ collections:
       paroi: {type: ref, cible: parois, obligatoire: non, label: Paroi support}
       adjacence: {type: concept, racine: immo:c:espace_adjacent, obligatoire: toujours, label: Donne sur, ademe: enum_type_adjacence_id}
       menuiserie: {type: concept, racine: immo:c:menuiserie, obligatoire: non, label: Matériau}
-      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 50], obligatoire: toujours, label: Surface, ademe: surface_porte, note: "Plage d'usage contrôlée par la règle immo:r:porte_surface_unite."}
+      surface: {type: nombre, dimension: surface, unite: m2, plage_physique: [0.1, 50], obligatoire: toujours, label: Surface d'une porte (unitaire), ademe: surface_porte, note: "Surface UNITAIRE ; le modèle ADEME attend la surface totale = surface × nombre. Plage d'usage contrôlée par la règle immo:r:porte_surface_unite."}
       nombre: {type: entier, plage_physique: [1, 100], plage_plausible: [1, 5], obligatoire: non, label: Nombre, ademe: nb_porte}
 
   ponts_thermiques:
@@ -128,7 +128,7 @@ collections:
       liaison: {type: concept, racine: immo:c:pont_thermique, obligatoire: toujours, label: Type de liaison, ademe: enum_type_liaison_id}
       paroi_1: {type: ref, cible: parois, obligatoire: non, label: Première paroi, ademe: reference_1}
       paroi_2: {type: ref, cible: parois, obligatoire: non, label: Seconde paroi ou baie, ademe: reference_2}
-      longueur: {type: nombre, dimension: longueur, unite: m, plage_physique: [0, 10000], plage_plausible: [0, 200], obligatoire: toujours, label: Longueur (0 si absent), ademe: l, sources: [{id: src:cerema-dhup-guide-dpe-v3-2024}]}
+      longueur: {type: nombre, dimension: longueur, unite: m, plage_physique: [0, 10000], plage_plausible: [0, 200], obligatoire: toujours, label: Longueur, ademe: l (m), sources: [{id: src:cerema-dhup-guide-dpe-v3-2024, ref: p.61}], note: "Métrés de la liaison ; une longueur manquante empêche le calcul : ne jamais la remplacer par 0 sans constat."}
 
   generateurs_chauffage:
     cardinalite: plusieurs
