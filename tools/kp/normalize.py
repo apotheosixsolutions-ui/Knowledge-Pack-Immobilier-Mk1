@@ -305,6 +305,8 @@ def normalize(text: str) -> dict:
 # ---------------------------------------------------------------------------- lexique
 
 def _fold_char(c: str) -> str:
+    if c in "-/":
+        return " "                      # « air/eau », « air-eau », « air eau » : même forme
     d = "".join(x for x in unicodedata.normalize("NFD", c) if unicodedata.category(x) != "Mn").lower()
     return d if len(d) == 1 else c.lower()
 
@@ -373,17 +375,34 @@ class LexiconMatcher:
         lm.entries.sort(key=lambda e: (-len(e[0]), e[2]["type"] == "confusion"))
         return lm
 
+    # Mots outils trop fréquents pour être signalés comme confusions à chaque occurrence
+    # (ex. « sur » pour « sud ») : la confusion reste documentée dans le lexique.
+    CONFUSIONS_IGNOREES = {"sur", "est", "a", "à", "de", "le", "la", "les", "et", "ou", "en", "un", "une", "air"}
+
     @staticmethod
     def _case_sensitive(form: str) -> bool:
-        core = re.sub(r"[^A-Za-z]", "", form)
-        return len(form) <= 3 or (core.isupper() and len(core) >= 1)
+        """Sigles et abréviations contenant une majuscule (DV, VR, N, ITE) : casse respectée."""
+        return any(c.isupper() for c in form)
+
+    @staticmethod
+    def _pattern(form: str, cs: bool) -> str:
+        """Forme → motif ; pluriel simple (s/x) toléré sur chaque mot alphabétique de 3 lettres et plus."""
+        if cs:
+            return r"(?<![\w])" + re.escape(form) + r"(?![\w])"
+        words = form.split(" ")
+        parts = [re.escape(w) + ("(?:s|x)?" if len(w) >= 3 and w[-1].isalpha() and w[-1] not in "sx" else "")
+                 for w in words]
+        return r"(?<![\w])" + r"\s+".join(parts) + r"(?![\w])"
 
     def _add(self, form: str, info: dict) -> None:
         form = re.sub(r"\s*\(.*?\)\s*", " ", form).strip()     # « VR (volet roulant) » → « VR »
         if not form or "«" in form:
             return
+        if info["type"] == "confusion" and fold(form) in self.CONFUSIONS_IGNOREES:
+            return
         cs = self._case_sensitive(form)
-        self.entries.append((form if cs else fold_same_length(form), cs, {**info, "forme": form}))
+        key = form if cs else re.sub(r"\s+", " ", fold_same_length(form)).strip()
+        self.entries.append((key, cs, {**info, "forme": form, "_re": re.compile(self._pattern(key, cs))}))
 
     def match(self, text: str) -> list[Match]:
         folded = fold_same_length(text)
@@ -392,7 +411,7 @@ class LexiconMatcher:
         out: list[Match] = []
         for form, cs, info in self.entries:
             hay = text if cs else folded
-            for m in re.finditer(r"(?<![\w])" + re.escape(form) + r"(?![\w])", hay):
+            for m in info["_re"].finditer(hay):
                 a, b = m.start(), m.end()
                 same = spans.get((a, b))
                 if same is not None:
@@ -405,7 +424,7 @@ class LexiconMatcher:
                     continue
                 if any(k in owner for k in range(a, b)):
                     continue
-                mt = Match(a, b, text[a:b], **{k: v for k, v in info.items() if k != "forme"})
+                mt = Match(a, b, text[a:b], **{k: v for k, v in info.items() if k not in ("forme", "_re")})
                 if folded[a:b] in self.homographes:
                     mt.ambigu = True
                     mt.note = (mt.note + " ; " if mt.note else "") + self.homographes[folded[a:b]]

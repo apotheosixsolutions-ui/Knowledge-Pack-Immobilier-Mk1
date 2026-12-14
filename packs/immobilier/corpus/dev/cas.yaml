@@ -1,0 +1,241 @@
+# CORPUS SYNTHÉTIQUE — JEU « dev » (mise au point autorisée)
+# Dictées RÉDIGÉES pour le test : elles ne proviennent d'aucun relevé réel et ne doivent jamais être présentées comme telles.
+# Chaque cas donne : la dictée « propre », une transcription bruitée (simulation d'erreurs ASR), les termes attendus,
+# le relevé attendu (forme abrégée : 20 -> {valeur: 20, statut: renseigne} ; [20, cm] -> avec unité),
+# les signalements attendus (identifiants de règles) et ceux qui ne doivent PAS apparaître.
+# Évaluation : tools/kp/evaluate.py (sans pack / avec pack / prédictions d'un modèle).
+cas:
+  - id: immo:tc:dev_001
+    jeu: dev
+    origine: synthetique_test
+    difficulte: simple
+    dictee: "Mur nord en parpaing de vingt centimètres, isolé par l'intérieur, dix centimètres de laine de verre."
+    transcription_bruitee: "mur nord en parpain de vingt centimètres isolé par l'intérieur dix centimètres de laine de verre"
+    phenomenes: [terme_technique, nombre_oral, unite]
+    attendu:
+      termes: [immo:t:mur, immo:t:nord, immo:t:parpaing, immo:t:iti, immo:t:laine_de_verre]
+      objets:
+        - collection: parois
+          objet: {id: m1, type: immo:c:mur, orientation: immo:c:nord, materiau: immo:c:mur_bloc_beton_creux, epaisseur_structure: [20, cm], isolation: immo:c:iti, isolant: immo:c:laine_de_verre, epaisseur_isolation: [10, cm]}
+      signalements: []
+      non_signalements: [immo:r:epaisseur_structure_hors_plage, immo:r:epaisseur_isolation_hors_plage, immo:r:auto.unite_absente]
+    justification: "Cas nominal : toutes les unités sont prononcées, valeurs dans les plages ADEME (structure 8–100 cm, isolant 2–50 cm). Aucun signal attendu ; « parpain » est une faute d'orthographe ASR sans changement de sens."
+
+  - id: immo:tc:dev_002
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Mur ouest brique pleine, épaisseur vingt-deux, euh, pas d'isolation visible."
+    transcription_bruitee: "mur ouest brique pleine épaisseur 22 euh pas d'isolation visible"
+    phenomenes: [unite, hesitation, ambiguite, nombre_oral]
+    attendu:
+      termes: [immo:t:mur, immo:t:ouest, immo:t:brique_pleine]
+      objets:
+        - collection: parois
+          objet: {id: m1, type: immo:c:mur, orientation: immo:c:ouest, materiau: immo:c:mur_brique_pleine,
+                  epaisseur_structure: {valeur: 22, statut: a_confirmer, canal: dicte, extrait: "épaisseur vingt-deux"},
+                  isolation: {valeur: immo:c:isolation_inconnue, statut: a_confirmer, canal: dicte, provenance: observe, extrait: "pas d'isolation visible", alternatives: [{valeur: immo:c:absence_isolation}]}}
+      signalements: [immo:r:auto.unite_absente, immo:r:auto.a_confirmer]
+      questions_attendues: ["épaisseur 22 : en centimètres ?", "isolation absente ou simplement non visible ?"]
+    justification: "Unité non prononcée : 22 ne doit pas être converti (cm probable mais non dit). « Pas d'isolation visible » n'établit pas l'absence d'isolation (observation limitée) : à confirmer, sans choisir entre « non isolé » et « inconnu »."
+
+  - id: immo:tc:dev_003
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    contexte: {releve: {parois: [{id: m_sud, type: immo:c:mur, adjacence: immo:c:exterieur, orientation: immo:c:sud}]}}
+    dictee: "Sur le mur sud, fenêtre PVC DV quatre seize quatre argon, cent vingt par cent quarante, VR électrique."
+    transcription_bruitee: "sur le mur sud fenêtre PVC DV 4 16 4 argon 120 par 140 VR électrique"
+    phenomenes: [abreviation, terme_technique, nombre_oral, unite, informations_multiples]
+    attendu:
+      termes: [immo:t:mur, immo:t:sud, immo:t:fenetre, immo:t:pvc, immo:t:double_vitrage, immo:t:argon, immo:t:volet_roulant]
+      objets:
+        - collection: baies
+          objet: {id: b1, type: immo:c:fenetre, paroi: m_sud, orientation: immo:c:sud, menuiserie: immo:c:menuiserie_pvc, vitrage: immo:c:double_vitrage, gaz_lame: 2, epaisseur_lame: [16, mm], fermeture: immo:c:volet_roulant,
+                  largeur: {valeur: 120, statut: a_confirmer, canal: dicte, extrait: "cent vingt"}, hauteur: {valeur: 140, statut: a_confirmer, canal: dicte, extrait: "cent quarante"}}
+      signalements: [immo:r:auto.unite_absente, immo:r:auto.a_confirmer]
+      non_signalements: [immo:r:baie_orientation_differente_paroi, immo:r:epaisseur_lame_unite]
+    justification: "« 4/16/4 » donne la lame (16 mm, convention verre/lame/verre en millimètres, lexique) ; « argon » = code 2 « argon ou krypton ». Les dimensions 120 × 140 sont dictées sans unité : à confirmer (cm très probable, non dit). Orientation identique à la paroi : pas de signal."
+
+  - id: immo:tc:dev_004
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Plancher haut, non pardon, plancher bas sur vide sanitaire, entrevous béton, non isolé."
+    transcription_bruitee: "plancher haut non pardon plancher bas sur vide sanitaire entrevous béton non isolé"
+    phenomenes: [autocorrection, terme_technique, negation]
+    attendu:
+      termes: [immo:t:plancher_haut, immo:t:plancher_bas, immo:t:vide_sanitaire, immo:t:non_isole]
+      objets:
+        - collection: parois
+          objet: {id: pb1, type: {valeur: immo:c:plancher_bas, statut: renseigne, canal: dicte, corrections: [{de: immo:c:plancher_haut, vers: immo:c:plancher_bas, auteur: locuteur, raison: "non pardon", change_sens: true}]},
+                  adjacence: immo:c:vide_sanitaire, type_plancher: immo:c:entrevous_poutrelles, isolation: immo:c:absence_isolation}
+      signalements: [immo:r:auto.correction_change_sens]
+      non_signalements: [immo:r:adjacence_incompatible_paroi]
+    justification: "Autocorrection explicite : la dernière valeur (plancher bas) est retenue, la correction est tracée et signalée car le sens change. Vide sanitaire est une adjacence autorisée pour un plancher bas (ADEME)."
+
+  - id: immo:tc:dev_005
+    jeu: dev
+    origine: synthetique_test
+    difficulte: complexe
+    contexte: {releve: {bien: {annee_construction: 1985}}}
+    dictee: "Chauffage par pompe à chaleur air eau, au fioul d'après le propriétaire, installée en deux mille dix-huit."
+    transcription_bruitee: "chauffage par pompe à chaleur air eau au fioul d'après le propriétaire installée en 2018"
+    phenomenes: [terme_technique, contradiction, nombre_oral]
+    attendu:
+      termes: [immo:t:pac_air_eau, immo:t:fioul, immo:t:dire_proprietaire]
+      objets:
+        - collection: generateurs_chauffage
+          objet: {id: g1, type: immo:c:pac_air_eau, energie: {valeur: immo:c:fioul, statut: renseigne, provenance: declare, canal: dicte, extrait: "au fioul d'après le propriétaire"}, annee_installation: 2018}
+      signalements: [immo:r:energie_incompatible_generateur_chauffage, immo:r:auto.provenance_declaree]
+      non_signalements: [immo:r:equipement_anterieur_construction_ch]
+    justification: "Une PAC n'admet que l'électricité (colonne enum_type_energie_id ADEME) : combinaison bloquante, à faire préciser (chaudière fioul + PAC ? ). L'énergie déclarée par le propriétaire n'est pas recevable seule (guide)."
+
+  - id: immo:tc:dev_006
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "VMC hygro A, enfin je crois, ou hygro B, à vérifier sur la bouche."
+    transcription_bruitee: "VMC hygro A enfin je crois ou hygro B à vérifier sur la bouche"
+    phenomenes: [ambiguite, abreviation, contradiction]
+    attendu:
+      termes: [immo:t:vmc, immo:t:vmc_hygro_a, immo:t:vmc_hygro_b, immo:t:a_verifier]
+      objets:
+        - collection: ventilations
+          objet: {id: v1, type: {valeur: null, statut: contradictoire, canal: dicte, extrait: "hygro A, enfin je crois, ou hygro B", alternatives: [{valeur: immo:c:vmc_hygro_a}, {valeur: immo:c:vmc_hygro_b}]}}
+      signalements: [immo:r:auto.contradiction]
+      questions_attendues: ["Hygroréglable A ou B ?"]
+    justification: "Deux valeurs incompatibles sans correction franche : statut contradictoire avec les deux alternatives, aucune n'est choisie. La confusion A/B est à fort impact (lexique)."
+
+  - id: immo:tc:dev_007
+    jeu: dev
+    origine: synthetique_test
+    difficulte: simple
+    dictee: "Ballon électrique de deux cents litres dans la salle de bain."
+    transcription_bruitee: "ballon électrique de 200 l dans la salle de bain"
+    phenomenes: [terme_technique, nombre_oral, unite]
+    attendu:
+      termes: [immo:t:ballon_electrique, immo:t:litre, immo:t:sdb]
+      objets:
+        - collection: generateurs_ecs
+          objet: {id: e1, type: immo:c:chauffe_eau_electrique, energie: immo:c:electricite, volume_stockage: [200, L], en_volume_chauffe: true}
+      signalements: []
+      non_signalements: [immo:r:volume_ballon_unite, immo:r:energie_incompatible_generateur_ecs]
+    justification: "Cas nominal ECS : 200 L = 0,2 m³, dans la plage usuelle. « Dans la salle de bain » permet de déduire la position en volume chauffé (déduction à tracer)."
+
+  - id: immo:tc:dev_008
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Panneaux photovoltaïques, douze modules plein sud, le propriétaire n'a pas de facture."
+    transcription_bruitee: "panneaux photovoltaïques douze modules plein sud le propriétaire n'a pas de facture"
+    phenomenes: [terme_technique, incomplet, nombre_oral]
+    attendu:
+      termes: [immo:t:photovoltaique, immo:t:sud]
+      objets:
+        - collection: productions_enr
+          objet: {id: pv1, type: immo:c:panneau_photovoltaique, nombre_modules: 12, orientation: immo:c:sud}
+      signalements: [immo:r:pv_sans_preuve]
+      non_signalements: [immo:r:pv_surface_par_module]
+    justification: "Guide p.95 : ne pas saisir d'installation solaire sans preuve (signalé). La surface n'est pas dictée : le nombre de modules suffit (p.78, × 1,6 m² en dernier recours) et le contrôle du ratio surface / module ne s'applique pas. Rien n'est calculé à la place du diagnostiqueur."
+
+  - id: immo:tc:dev_009
+    jeu: dev
+    origine: synthetique_test
+    difficulte: complexe
+    contexte: {releve: {bien: {annee_construction: 1968, surface_habitable: [74, m2]}}}
+    dictee: "Isolation des combles en deux mille vingt, trente centimètres de laine soufflée, facture vue. Et l'ITE des murs date de mille neuf cent soixante."
+    transcription_bruitee: "isolation des combles en 2020 30 centimètres de laine soufflée facture vue et l'ITE des murs date de 1960"
+    phenomenes: [informations_multiples, multi_elements, nombre_oral, terme_technique, contradiction]
+    attendu:
+      termes: [immo:t:comble, immo:t:souffle, immo:t:ite, immo:t:mur]
+      objets:
+        - collection: parois
+          objet: {id: ph1, type: immo:c:plancher_haut, adjacence: immo:c:comble, isolation: immo:c:isolation_combles_soufflee, epaisseur_isolation: [30, cm], annee_isolation: 2020}
+        - collection: parois
+          objet: {id: m1, type: immo:c:mur, adjacence: immo:c:exterieur, isolation: immo:c:ite, annee_isolation: 1960}
+      signalements: [immo:r:isolation_anterieure_construction]
+      non_signalements: [immo:r:epaisseur_isolation_hors_plage]
+    justification: "Deux éléments distincts dans une même phrase. Une isolation datée de 1960 pour un bâti de 1968 est impossible telle quelle (contrôle ADEME : période d'isolation antérieure à la construction) : à faire préciser, sans corriger l'année."
+
+  - id: immo:tc:dev_010
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Porte d'entrée bois pleine, deux mètres dix sur quatre-vingt-dix."
+    transcription_bruitee: "porte d'entrée bois pleine 2 m 10 sur 90"
+    phenomenes: [nombre_oral, unite, terme_technique]
+    attendu:
+      termes: [immo:t:porte]
+      objets:
+        - collection: portes
+          objet: {id: p1, type: immo:c:porte_opaque, surface: {valeur: 1.89, unite: m2, statut: a_confirmer, provenance: deduit, canal: dicte, extrait: "deux mètres dix sur quatre-vingt-dix"}}
+      signalements: [immo:r:auto.a_confirmer]
+      non_signalements: [immo:r:porte_surface_unite]
+    justification: "« Deux mètres dix sur quatre-vingt-dix » : 2,10 m × 0,90 m (la seconde dimension n'a pas d'unité, déduite par cohérence) ; la surface 1,89 m² est une déduction à confirmer, tracée comme telle."
+
+  - id: immo:tc:dev_011
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Chaudière gaz à condensation murale, ventouse, elle fait aussi l'eau chaude."
+    transcription_bruitee: "chaudière gaz à condensation murale ventouse elle fait aussi l'eau chaude"
+    phenomenes: [terme_technique, reference_anaphorique, informations_multiples]
+    attendu:
+      termes: [immo:t:chaudiere_gaz_condensation, immo:t:ventouse]
+      objets:
+        - collection: generateurs_chauffage
+          objet: {id: g1, type: immo:c:chaudiere_gaz_condensation, energie: immo:c:gaz_naturel, ventouse: true, assure_ecs: true}
+        - collection: generateurs_ecs
+          objet: {id: e1, type: immo:c:chaudiere_production_ecs, energie: immo:c:gaz_naturel, generateur_chauffage: g1}
+      signalements: []
+      non_signalements: [immo:r:ecs_chaudiere_reference_non_mixte, immo:r:energie_incompatible_generateur_chauffage]
+    justification: "« Elle » renvoie à la chaudière : l'ECS est produite par le même générateur (lien explicite generateur_chauffage = g1). Combinaison cohérente."
+
+  - id: immo:tc:dev_012
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Appartement au troisième, surface habitable soixante-deux mètres carrés, hauteur sous plafond deux mètres cinquante."
+    transcription_bruitee: "appartement au troisième surface habitable 62 m2 hauteur sous plafond 2 m 50"
+    phenomenes: [nombre_oral, unite, incomplet]
+    attendu:
+      termes: [immo:t:appartement, immo:t:surface_habitable, immo:t:hsp]
+      objets:
+        - collection: bien
+          objet: {type_batiment: immo:c:appartement, surface_habitable: [62, m2], hauteur_sous_plafond: [2.5, m]}
+      signalements: []
+      non_signalements: [immo:r:auto.plage_plausible]
+    justification: "Données générales cohérentes. En fin de relevé, le nombre de niveaux de l'immeuble serait requis pour un appartement (non vérifié ici : fragment)."
+
+  - id: immo:tc:dev_013
+    jeu: dev
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Double vitrage simple, euh, simple vitrage pardon, menuiserie bois, lame de seize."
+    transcription_bruitee: "double vitrage simple euh simple vitrage pardon menuiserie bois lame de seize"
+    phenomenes: [autocorrection, hesitation, contradiction]
+    contexte: {releve: {parois: [{id: m1, type: immo:c:mur, adjacence: immo:c:exterieur, orientation: immo:c:est}]}}
+    attendu:
+      termes: [immo:t:simple_vitrage, immo:t:menuiserie_bois]
+      objets:
+        - collection: baies
+          objet: {id: b1, type: immo:c:fenetre, paroi: m1, orientation: immo:c:est, menuiserie: immo:c:menuiserie_bois,
+                  vitrage: {valeur: immo:c:simple_vitrage, statut: renseigne, canal: dicte, corrections: [{de: immo:c:double_vitrage, vers: immo:c:simple_vitrage, auteur: locuteur, raison: "pardon", change_sens: true}]},
+                  epaisseur_lame: {valeur: 16, statut: a_confirmer, canal: dicte, extrait: "lame de seize"}}
+      signalements: [immo:r:auto.correction_change_sens, immo:r:simple_vitrage_lame_renseignee, immo:r:auto.unite_absente, immo:r:auto.a_confirmer]
+    justification: "Correction double → simple vitrage (sens changé). Une lame de 16 n'existe pas en simple vitrage (variable interdite ADEME) : contradiction résiduelle à faire lever ; l'unité de la lame n'est pas dite."
+
+  - id: immo:tc:dev_014
+    jeu: dev
+    origine: synthetique_test
+    difficulte: simple
+    dictee: "Pas de clim, pas de production d'énergie, rien à signaler côté refroidissement."
+    transcription_bruitee: "pas de clim pas de production d'énergie rien à signaler côté refroidissement"
+    phenomenes: [negation, incomplet]
+    attendu:
+      termes: [immo:t:climatisation]
+      objets: []
+      signalements: []
+      non_signalements: [immo:r:pac_air_air_sans_refroidissement]
+    justification: "Absences explicites : aucun objet climatisation ni production ne doit être créé ; la négation ne doit pas être perdue (« clim » seul créerait un équipement inexistant)."

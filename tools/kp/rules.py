@@ -442,7 +442,9 @@ def validate_releve(releve: dict, pack: Pack, fd: FieldDict | None = None, fin_r
     if shorthand:
         releve = expand(releve, fd)
     ctx = Context(releve, fd)
-    sigs = auto_checks(ctx, fin_releve) + run_rules(ctx, list(pack.rules.values()))
+    rules = [r for r in pack.rules.values()
+             if fin_releve or not (r["portee"] == "releve" and r.get("famille") == "manquant")]
+    sigs = auto_checks(ctx, fin_releve) + run_rules(ctx, rules)
     sigs.sort(key=lambda s: (NIVEAUX.index(s["niveau"]), s["collection"] or "", s["objet"] or ""))
     return sigs
 

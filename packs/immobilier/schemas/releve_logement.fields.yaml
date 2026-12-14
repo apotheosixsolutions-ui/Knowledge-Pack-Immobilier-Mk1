@@ -151,7 +151,7 @@ collections:
     label: Émetteurs de chauffage (réseau hydraulique ou aéraulique)
     ademe: installation_chauffage.emetteur_chauffage_collection
     champs:
-      type: {type: concept, racine: immo:c:emetteur, obligatoire: toujours, label: Type d'émetteur, ademe: enum_type_emission_distribution_id (via type_emission_distribution)}
+      type: {type: concept, racine: immo:c:emetteur, valeurs_supplementaires: [immo:c:appareil_effet_joule], obligatoire: toujours, label: Type d'émetteur, ademe: enum_type_emission_distribution_id (via type_emission_distribution), note: "En effet Joule (convecteur, panneau rayonnant…) l'appareil est à la fois générateur et émetteur : il est accepté ici pour porter la surface chauffée, comme l'émetteur électrique du modèle ADEME."}
       generateur: {type: ref, cible: generateurs_chauffage, obligatoire: non, label: Générateur alimentant}
       regulation: {type: concept, racine: immo:c:organe_regulation, obligatoire: non, label: Régulation}
       temperature_distribution: {type: code, nomenclature: ademe.temp_distribution_ch, obligatoire: non, label: Température de distribution}

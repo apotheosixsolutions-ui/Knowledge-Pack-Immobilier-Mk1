@@ -1,0 +1,35 @@
+{
+ "jeu": "dev",
+ "nombre_cas": 14,
+ "resultats": {
+  "termes_propre": {
+   "vp": 44,
+   "fn": 0,
+   "rappel": 1.0
+  },
+  "termes_bruite": {
+   "vp": 44,
+   "fn": 0,
+   "rappel": 1.0
+  },
+  "termes_canon_propre": {
+   "vp": 29,
+   "fn": 15,
+   "rappel": 0.659
+  },
+  "termes_canon_bruite": {
+   "vp": 27,
+   "fn": 17,
+   "rappel": 0.614
+  },
+  "signalements": {
+   "vp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "rappel": 1.0
+  }
+ },
+ "signalements_interdits_presents": 0,
+ "releves_attendus_invalides": 0
+}

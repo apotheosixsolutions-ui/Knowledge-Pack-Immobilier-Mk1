@@ -1714,7 +1714,7 @@
         }
        }
       ],
-      "description": "Type d'émetteur"
+      "description": "Type d'émetteur — En effet Joule (convecteur, panneau rayonnant…) l'appareil est à la fois générateur et émetteur : il est accepté ici pour porter la surface chauffée, comme l'émetteur électrique du modèle ADEME."
      },
      "generateur": {
       "allOf": [

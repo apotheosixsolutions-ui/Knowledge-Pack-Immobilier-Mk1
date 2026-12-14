@@ -1,0 +1,239 @@
+# CORPUS SYNTHÉTIQUE — JEU « test » (évaluation : NE PAS utiliser pour la mise au point du lexique ou des règles)
+# Dictées RÉDIGÉES pour le test, sans lien avec un relevé réel ; rédigées indépendamment des exemples du lexique,
+# des jeux d'essai des règles et du jeu « dev » (contrôle de recouvrement n-grammes : tools/kp/validate.py).
+cas:
+  - id: immo:tc:test_001
+    jeu: test
+    origine: synthetique_test
+    difficulte: simple
+    dictee: "Façade sud, béton banché de seize, isolation extérieure polystyrène quatorze centimètres."
+    transcription_bruitee: "façade sud béton banché de seize isolation extérieure polystyrène quatorze centimètres"
+    phenomenes: [terme_technique, unite, nombre_oral]
+    attendu:
+      termes: [immo:t:sud, immo:t:beton_banche, immo:t:polystyrene]
+      objets:
+        - collection: parois
+          objet: {id: m1, type: immo:c:mur, adjacence: immo:c:exterieur, orientation: immo:c:sud, materiau: immo:c:mur_beton_banche,
+                  epaisseur_structure: {valeur: 16, statut: a_confirmer, canal: dicte, extrait: "de seize"},
+                  isolation: immo:c:ite, isolant: immo:c:polystyrene_expanse, epaisseur_isolation: [14, cm]}
+      signalements: [immo:r:auto.unite_absente, immo:r:auto.a_confirmer]
+      non_signalements: [immo:r:epaisseur_isolation_hors_plage]
+    justification: "L'épaisseur de structure n'a pas d'unité (« de seize ») : elle n'est pas convertie, même si l'isolant, lui, est en centimètres dans la même phrase. « Polystyrène » sans précision : expansé par défaut du lexique, à garder en tête."
+
+  - id: immo:tc:test_002
+    jeu: test
+    origine: synthetique_test
+    difficulte: complexe
+    dictee: "Le mur du garage, côté nord, en pierre de cinquante, donne sur le garage non chauffé, euh, isolation inconnue."
+    transcription_bruitee: "le mur du garage côté nord en pierre de 50 donne sur le garage non chauffé euh isolation inconnue"
+    phenomenes: [terme_technique, hesitation, unite, incomplet]
+    attendu:
+      termes: [immo:t:mur, immo:t:garage, immo:t:nord, immo:t:pierre, immo:t:isolation_inconnue]
+      objets:
+        - collection: parois
+          objet: {id: m_gar, type: immo:c:mur, adjacence: immo:c:garage, orientation: immo:c:nord, materiau: immo:c:mur_pierre,
+                  epaisseur_structure: {valeur: 50, statut: a_confirmer, canal: dicte, extrait: "de cinquante"},
+                  isolation: {valeur: immo:c:isolation_inconnue, statut: renseigne, canal: dicte}}
+      signalements: [immo:r:auto.unite_absente, immo:r:auto.a_confirmer]
+      non_signalements: [immo:r:adjacence_incompatible_paroi, immo:r:non_isole_avec_isolant]
+    justification: "Mur sur local non chauffé (garage) : adjacence autorisée. « Isolation inconnue » est une valeur explicite (et non une absence de réponse) ; l'unité de 50 n'est pas dite."
+
+  - id: immo:tc:test_003
+    jeu: test
+    origine: synthetique_test
+    difficulte: moyenne
+    contexte: {releve: {parois: [{id: m_o, type: immo:c:mur, adjacence: immo:c:exterieur, orientation: immo:c:ouest}]}}
+    dictee: "Porte-fenêtre alu côté jardin à l'ouest, triple vitrage, pas de volet."
+    transcription_bruitee: "porte fenêtre à lu côté jardin à l'ouest triple vitrage pas de volet"
+    phenomenes: [terme_technique, erreur_transcription, negation]
+    attendu:
+      termes: [immo:t:porte_fenetre, immo:t:menuiserie_alu, immo:t:ouest, immo:t:triple_vitrage, immo:t:sans_fermeture]
+      objets:
+        - collection: baies
+          objet: {id: b1, type: immo:c:porte_fenetre, paroi: m_o, orientation: immo:c:ouest, menuiserie: {valeur: immo:c:menuiserie_metal_rupture, statut: renseigne, canal: dicte, extrait: "alu"}, vitrage: immo:c:triple_vitrage, sans_fermeture: true}
+      signalements: [immo:r:menuiserie_metal_rupture_non_precisee]
+      non_signalements: [immo:r:fermeture_et_absence, immo:r:triple_vitrage_metal_sans_rupture]
+    justification: "« Alu » ne dit pas s'il y a une rupture de pont thermique : rattaché par défaut à la rupture et signalé. « Pas de volet » est une absence explicite, pas une fermeture."
+
+  - id: immo:tc:test_004
+    jeu: test
+    origine: synthetique_test
+    difficulte: complexe
+    contexte: {releve: {bien: {annee_construction: 1932}}}
+    dictee: "Chaudière fioul au sous-sol, posée en mille neuf cent vingt-cinq d'après la plaque, enfin c'est ce qui est écrit."
+    transcription_bruitee: "chaudière fioul au sous-sol posée en 1925 d'après la plaque enfin c'est ce qui est écrit"
+    phenomenes: [terme_technique, nombre_oral, ambiguite]
+    attendu:
+      termes: [immo:t:chaudiere_fioul, immo:t:sous_sol]
+      objets:
+        - collection: generateurs_chauffage
+          objet: {id: g1, type: immo:c:chaudiere_fioul, energie: immo:c:fioul, en_volume_chauffe: false, annee_installation: {valeur: 1925, statut: a_confirmer, provenance: observe, canal: dicte, extrait: "mille neuf cent vingt-cinq d'après la plaque"}}
+      signalements: [immo:r:equipement_anterieur_construction_ch, immo:r:auto.a_confirmer, immo:r:auto.plage_plausible]
+      non_signalements: [immo:r:energie_incompatible_generateur_chauffage]
+    justification: "Une chaudière installée avant la construction du bâtiment (1932) est incohérente : année de fabrication, réemploi, ou erreur de lecture ; le locuteur exprime un doute. Rien n'est corrigé."
+
+  - id: immo:tc:test_005
+    jeu: test
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Clim réversible split dans le séjour, c'est elle qui chauffe la pièce."
+    transcription_bruitee: "clim réversible split dans le séjour c'est elle qui chauffe la pièce"
+    phenomenes: [terme_technique, reference_anaphorique]
+    contexte: {fin_releve: true}
+    attendu:
+      termes: [immo:t:pac_air_air, immo:t:sejour]
+      objets:
+        - collection: generateurs_chauffage
+          objet: {id: g1, type: immo:c:pac_air_air, energie: immo:c:electricite, installation: {valeur: immo:c:installation_individuelle, statut: renseigne, provenance: deduit, canal: dicte, extrait: "split dans le séjour"}}
+      signalements: [immo:r:pac_air_air_sans_refroidissement]
+    justification: "Une PAC air/air de chauffage doit aussi être déclarée en climatisation (contrôle bloquant ADEME). Le cas est évalué comme relevé TERMINÉ (contrôle de complétude) : le manque est signalé, il n'est pas comblé automatiquement (les contrôles « aucun générateur ECS / aucune paroi… » ne s'appliquent qu'en présence de l'objet bien, absent de ce fragment). Correction de l'attendu après la première exécution (voir reports/evaluation_corpus.md)."
+
+  - id: immo:tc:test_006
+    jeu: test
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Épaisseur d'isolant en rampant : deux cents millimètres de laine de roche, R de cinq."
+    transcription_bruitee: "épaisseur d'isolant en rampant 200 mm de laine de roche R de 5"
+    phenomenes: [unite, terme_technique, nombre_oral]
+    attendu:
+      termes: [immo:t:rampant, immo:t:laine_de_roche]
+      objets:
+        - collection: parois
+          objet: {id: ph1, type: immo:c:rampant, adjacence: immo:c:exterieur, isolation: immo:c:isolation_thermique, isolant: immo:c:laine_de_roche, epaisseur_isolation: [200, mm],
+                  resistance_isolation: {valeur: 5, statut: renseigne, canal: dicte, extrait: "R de cinq"}}
+      signalements: [immo:r:auto.unite_absente]
+      non_signalements: [immo:r:resistance_epaisseur_incoherentes, immo:r:epaisseur_isolation_hors_plage]
+    justification: "200 mm = 20 cm, dans la plage. « R de cinq » n'a pas d'unité prononcée (m²·K/W implicite pour un R) : la règle générale reste de ne pas supposer. Lambda implicite 0,04 W/(m·K), plausible pour une laine de roche."
+
+  - id: immo:tc:test_007
+    jeu: test
+    origine: synthetique_test
+    difficulte: complexe
+    contexte: {releve: {bien: {surface_habitable: [80, m2], surface_reference: [80, m2]}}}
+    dictee: "Radiateurs électriques partout, quatre-vingt-dix mètres carrés chauffés, plus le sèche-serviettes."
+    transcription_bruitee: "radiateurs électriques partout 90 m2 chauffés plus le sèche serviettes"
+    phenomenes: [nombre_oral, unite, contradiction]
+    attendu:
+      termes: [immo:t:radiateur_electrique]
+      objets:
+        - collection: emetteurs
+          objet: {id: em1, type: immo:c:radiateur_electrique, surface_chauffee: [90, m2]}
+      signalements: [immo:r:surface_chauffee_superieure_reference]
+    justification: "Surface chauffée (90 m²) supérieure à la surface de référence (80 m²) au-delà de la tolérance de 1 m² (contrôle ADEME) : une des deux surfaces est à revoir."
+
+  - id: immo:tc:test_008
+    jeu: test
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Velux dans la chambre du haut, bois, double vitrage récent, orienté nord-est."
+    transcription_bruitee: "vélo dans la chambre du haut bois double vitrage récent orienté nord est"
+    phenomenes: [erreur_transcription, terme_technique]
+    attendu:
+      termes: [immo:t:fenetre_de_toit, immo:t:chambre, immo:t:double_vitrage, immo:t:nord_est]
+      objets:
+        - collection: baies
+          objet: {id: b1, type: immo:c:fenetre_de_toit, menuiserie: immo:c:menuiserie_bois, vitrage: immo:c:double_vitrage,
+                  orientation: {valeur: immo:c:nord, statut: renseigne, provenance: deduit, canal: dicte, extrait: "nord-est", commentaire: "secteurs officiels : nord-est relève du secteur nord"}}
+      signalements: []
+      non_signalements: [immo:r:baie_orientation_differente_paroi]
+    justification: "« Vélo » est une erreur ASR connue de « Velux » (lexique, confusion) : le contexte (chambre, vitrage) rend la lecture « fenêtre de toit » très probable mais elle doit rester signalée. Nord-est → secteur nord selon la règle des secteurs (bornes incluses)."
+
+  - id: immo:tc:test_009
+    jeu: test
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Année de construction mille neuf cent soixante-quinze, dite par la propriétaire, pas de document."
+    transcription_bruitee: "année de construction 1975 dite par la propriétaire pas de document"
+    phenomenes: [nombre_oral, incomplet]
+    attendu:
+      termes: [immo:t:annee_construction]
+      objets:
+        - collection: bien
+          objet: {annee_construction: {valeur: 1975, statut: renseigne, provenance: declare, canal: dicte, extrait: "dite par la propriétaire"}}
+      signalements: [immo:r:auto.provenance_declaree]
+    justification: "Guide annexe 1 : l'information orale n'est pas un justificatif de l'année de construction (priorité : relevé de propriété, permis de construire, puis estimation du diagnostiqueur)."
+
+  - id: immo:tc:test_010
+    jeu: test
+    origine: synthetique_test
+    difficulte: complexe
+    dictee: "Trois fenêtres identiques côté rue, un mètre vingt sur un mètre trente-cinq, double vitrage, PVC, et la quatrième est en simple vitrage bois."
+    transcription_bruitee: "trois fenêtres identiques côté rue 1 m 20 sur 1 m 35 double vitrage PVC et la quatrième est en simple vitrage bois"
+    phenomenes: [multi_elements, nombre_oral, unite, reference_anaphorique]
+    attendu:
+      termes: [immo:t:fenetre, immo:t:double_vitrage, immo:t:pvc, immo:t:simple_vitrage, immo:t:menuiserie_bois]
+      objets:
+        - collection: baies
+          objet: {id: b1, type: immo:c:fenetre, nombre: 3, largeur: [1.2, m], hauteur: [1.35, m], vitrage: immo:c:double_vitrage, menuiserie: immo:c:menuiserie_pvc}
+        - collection: baies
+          objet: {id: b2, type: immo:c:fenetre, nombre: 1, vitrage: immo:c:simple_vitrage, menuiserie: immo:c:menuiserie_bois}
+      signalements: []
+      non_signalements: [immo:r:baie_dimensions_surface_incoherentes]
+    justification: "Deux groupes de baies distincts ; « est » est ici le verbe (pas l'orientation) ; l'orientation « côté rue » n'est pas une orientation cardinale et reste à demander en fin de relevé. Dimensions de la quatrième non dites : ne pas recopier celles des trois autres."
+
+  - id: immo:tc:test_011
+    jeu: test
+    origine: synthetique_test
+    difficulte: moyenne
+    dictee: "Chauffe-eau thermodynamique au cellier, deux cent cinquante litres, il date de deux mille trente."
+    transcription_bruitee: "chauffe eau thermodynamique au cellier 250 l il date de 2030"
+    phenomenes: [terme_technique, nombre_oral, erreur_transcription]
+    contexte: {releve: {meta: {date_visite: "2026-11-20"}}}
+    attendu:
+      termes: [immo:t:cet, immo:t:cellier, immo:t:litre]
+      objets:
+        - collection: generateurs_ecs
+          objet: {id: e1, type: immo:c:chauffe_eau_thermodynamique, energie: immo:c:electricite, volume_stockage: [250, L], en_volume_chauffe: false, annee_installation: 2030}
+      signalements: [immo:r:auto.annee_future]
+    justification: "Une année d'installation postérieure à la visite est impossible : probable « deux mille treize » mal transcrit ou mal dit ; à faire confirmer, jamais corrigée d'office."
+
+  - id: immo:tc:test_012
+    jeu: test
+    origine: synthetique_test
+    difficulte: simple
+    dictee: "Ventilation par ouverture des fenêtres uniquement, pas de bouche, pas d'entrée d'air."
+    transcription_bruitee: "ventilation par ouverture des fenêtres uniquement pas de bouche pas d'entrée d'air"
+    phenomenes: [negation, terme_technique]
+    attendu:
+      termes: [immo:t:aeration_fenetres]
+      objets:
+        - collection: ventilations
+          objet: {id: v1, type: immo:c:aeration_fenetres}
+      signalements: []
+    justification: "L'absence de système mécanique se décrit par une valeur explicite de la nomenclature (« aération par ouverture des fenêtres ») ; les négations ne créent aucun objet."
+
+  - id: immo:tc:test_013
+    jeu: test
+    origine: synthetique_test
+    difficulte: complexe
+    dictee: "Plancher bas sur terre-plein, dalle béton, isolé sous chape, enfin non, non isolé, l'isolant c'est sur le plancher de l'étage."
+    transcription_bruitee: "plancher bas sur terre plein dalle béton isolé sous chape enfin non non isolé l'isolant c'est sur le plancher de l'étage"
+    phenomenes: [autocorrection, negation, reference_anaphorique, multi_elements]
+    attendu:
+      termes: [immo:t:plancher_bas, immo:t:terre_plein, immo:t:dalle_beton, immo:t:non_isole, immo:t:isolant]
+      objets:
+        - collection: parois
+          objet: {id: pb1, type: immo:c:plancher_bas, adjacence: immo:c:terre_plein, type_plancher: immo:c:dalle_beton,
+                  isolation: {valeur: immo:c:absence_isolation, statut: renseigne, canal: dicte, corrections: [{de: immo:c:isolation_thermique, vers: immo:c:absence_isolation, auteur: locuteur, raison: "enfin non", change_sens: true}]}}
+      signalements: [immo:r:auto.correction_change_sens]
+      non_signalements: [immo:r:non_isole_avec_isolant]
+    justification: "L'autocorrection inverse le sens (isolé → non isolé). La mention de l'isolant porte sur un AUTRE élément (plancher de l'étage, ici intermédiaire) : elle ne doit pas être rattachée au plancher bas."
+
+  - id: immo:tc:test_014
+    jeu: test
+    origine: synthetique_test
+    difficulte: moyenne
+    contexte: {releve: {bien: {type_batiment: immo:c:maison_individuelle}}}
+    dictee: "Poêle à granulés dans le salon, puissance huit kilowatts, et le propriétaire dit qu'il y a un insert à la cave mais je ne l'ai pas vu."
+    transcription_bruitee: "poêle à granulés dans le salon puissance 8 kW et le propriétaire dit qu'il y a un insert à la cave mais je ne l'ai pas vu"
+    phenomenes: [terme_technique, unite, multi_elements, incomplet]
+    attendu:
+      termes: [immo:t:poele_granules, immo:t:kilowatt, immo:t:insert, immo:t:cave, immo:t:dire_proprietaire]
+      objets:
+        - collection: generateurs_chauffage
+          objet: {id: g1, type: immo:c:poele_granules, energie: immo:c:bois_granules, puissance_nominale: [8, kW]}
+        - collection: generateurs_chauffage
+          objet: {id: g2, type: {valeur: immo:c:insert, statut: a_confirmer, provenance: declare, canal: dicte, extrait: "le propriétaire dit qu'il y a un insert à la cave mais je ne l'ai pas vu"}, energie: {valeur: null, statut: inconnu}}
+      signalements: [immo:r:auto.provenance_declaree, immo:r:auto.a_confirmer]
+      non_signalements: [immo:r:puissance_individuelle_elevee]
+    justification: "Le poêle est observé ; l'insert n'est que déclaré et non vu : il est consigné avec la provenance « déclaré » et le statut « à confirmer », jamais comme un équipement constaté. 8 kW est une puissance usuelle pour un poêle."

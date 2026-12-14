@@ -3,7 +3,7 @@
   "compact_total_octets": {
    "max": 1000000,
    "ok": true,
-   "valeur": 172737
+   "valeur": 173169
   },
   "contexte_dynamique_jetons": {
    "max": 1200,
@@ -30,14 +30,14 @@
  "estimation_jetons": "caractères / 3,5 (français) ; indicatif, dépend du tokeniseur du modèle",
  "fichiers": {
   "compact/champs.json": {
-   "jetons_estimes": 6226,
-   "octets": 21909,
-   "sha256": "30f094d242c791f96ec2568760b750b51f0f89eec65929b8dbaf386a88e4c8b7"
+   "jetons_estimes": 6300,
+   "octets": 22182,
+   "sha256": "8041993dc6e46533f770b2d9530b1d412f6c8f40f96e96cf6f62167f342d603c"
   },
   "compact/concepts.json": {
-   "jetons_estimes": 5043,
-   "octets": 17791,
-   "sha256": "0682c566b88b0cc2c11dd2cdfa9e0fefe4647eb365622b336d0e1977d3d0dae7"
+   "jetons_estimes": 5046,
+   "octets": 17804,
+   "sha256": "b6ae9a7e3691e64a091e47020ca0a3c851cd21389e50837585cbc2ad6fc42e07"
   },
   "compact/hotwords.txt": {
    "jetons_estimes": 743,
@@ -50,9 +50,9 @@
    "sha256": "310f67693d45bea6c1e9ab45d07f12312caf33519a96810b4142551e0db04694"
   },
   "compact/lexique.json": {
-   "jetons_estimes": 17913,
-   "octets": 63453,
-   "sha256": "e84e9050bbca6a9f65065c36a84b71713847018b4587c43f9142c582e6d4199e"
+   "jetons_estimes": 17954,
+   "octets": 63599,
+   "sha256": "68759d82aadbc584011c33fb7feaf998e4a91793d69fecfb54e28415e1e4c891"
   },
   "compact/meta.json": {
    "jetons_estimes": 197,
@@ -83,12 +83,12 @@
    "sha256": "6ee6edd0b3adeba0cec8b6a32599de10c0f569b1f57d92319a06cd3898970bea"
   },
   "full/pack_complet.json": {
-   "octets": 769269,
-   "sha256": "f7e324d465e7d690566b5a3fa642a4009cb25d407213c216b1337a925740783e"
+   "octets": 769709,
+   "sha256": "8a85dc27547be389faaba2ca0c682a31307026dab5188b3898a80ef946557ad4"
   },
   "full/releve_logement.schema.json": {
-   "octets": 23300,
-   "sha256": "7ede162c626b4a97c6a4a7f62f8b4b796fd0926884e99d5b0a5c9de9e414fcab"
+   "octets": 23510,
+   "sha256": "1714d432fa510f3ea2146408f3c1210278ea035d9d8c249e5fe3975711d2081e"
   }
  },
  "pack": {
