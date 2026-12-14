@@ -1,0 +1,91 @@
+# Liste des documents web collectés (étape HARVEST).
+# redistribuer_texte: true uniquement lorsque la licence Etalab / Licence Ouverte 2.0 est affichée par l'éditeur.
+# Le script tools/harvest/harvest_web_sources.py télécharge, calcule le SHA-256 et extrait le texte.
+documents:
+  - id: src:mte-arrete-2021-03-31-methodes-consolide
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf
+    redistribuer_texte: true
+  - id: src:mte-arrete-2021-03-31-methodes-annexe1-3cl
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf
+    redistribuer_texte: true
+  - id: src:mte-arrete-2021-03-31-methodes-annexes2-3
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexes_2_et_3_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf
+    redistribuer_texte: true
+  - id: src:mte-arrete-2021-03-31-dpe-habitation-consolide
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_arrete_du_31_03_2021_relatif_au_dpe_habitation.pdf
+    redistribuer_texte: true
+  - id: src:mte-arrete-2021-03-31-dpe-habitation-annexes
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexes_arrete_du_31_03_2021_relatif_au_dpe_habitation.pdf
+    redistribuer_texte: true
+  - id: src:cerema-dhup-guide-dpe-v3-2024
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/v3_guidedpe.pdf
+    redistribuer_texte: true
+  - id: src:mte-guide-recommandations-travaux-2025
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/guide_recommandations_travaux_diagnostiqueurs_vf.pdf
+    redistribuer_texte: true
+  - id: src:mte-notice-dpe
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/notice_dpe-3.pdf
+    redistribuer_texte: true
+  - id: src:mte-dpe-collectif-donnees-entree-syndicats
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/dpe_collectif_donnees_d_entree_syndicats.pdf
+    redistribuer_texte: true
+  - id: src:mte-dpe-collectif-donnees-entree-bailleurs
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/dpe_collectif_donnees_d_entree_bailleurs.pdf
+    redistribuer_texte: true
+  - id: src:mte-infographie-dpe-10-points
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/infographie_le_nouveau_dpe_en_10_points-2.pdf
+    redistribuer_texte: true
+  - id: src:mte-comprendre-mon-dpe
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/comprendre_mon_dpe.pdf
+    redistribuer_texte: true
+  - id: src:mte-portail-rtre-presentation-dpe
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/presentation-generale-du-dpe-a783.html
+    redistribuer_texte: true
+  - id: src:mte-portail-rtre-dpe-logement
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/dpe-logement-a786.html
+    redistribuer_texte: true
+  - id: src:mte-faq-pef-electricite
+    url: https://rt-re-batiment.developpement-durable.gouv.fr/faq-dpe-modification-du-facteur-de-conversion-en-a1021.html
+    redistribuer_texte: true
+  - id: src:mte-ecologie-page-dpe
+    url: https://www.ecologie.gouv.fr/politiques-publiques/diagnostic-performance-energetique-dpe
+    redistribuer_texte: false
+  - id: src:sp-f16096-dpe
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F16096
+    redistribuer_texte: false
+  - id: src:sp-f10798-diagnostics-vente
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F10798
+    redistribuer_texte: false
+  - id: src:sp-f742-amiante
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F742
+    redistribuer_texte: false
+  - id: src:sp-f1142-plomb-crep
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F1142
+    redistribuer_texte: false
+  - id: src:sp-f17337-gaz
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F17337
+    redistribuer_texte: false
+  - id: src:sp-f18692-electricite
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F18692
+    redistribuer_texte: false
+  - id: src:sp-f3150-termites
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F3150
+    redistribuer_texte: false
+  - id: src:sp-f12239-etat-risques
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F12239
+    redistribuer_texte: false
+  - id: src:sp-f31685-assainissement
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F31685
+    redistribuer_texte: false
+  - id: src:sp-f35266-bruit-aeroports
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F35266
+    redistribuer_texte: false
+  - id: src:sp-f37110-audit-energetique
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F37110
+    redistribuer_texte: false
+  - id: src:france-renov-dpe-audit
+    url: https://france-renov.gouv.fr/preparer-projet/dpe-audit
+    redistribuer_texte: false
+  - id: src:ademe-opendata-dpe03existant
+    url: https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant
+    redistribuer_texte: true

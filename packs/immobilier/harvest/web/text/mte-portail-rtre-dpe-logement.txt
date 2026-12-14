@@ -1,0 +1,113 @@
+TITLE: DPE Logement | Portail des réglementations énergétiques et environnementales des bâtiments
+ 
+ DPE Logement | Portail des réglementations énergétiques et environnementales des bâtiments 
+DPE Logement 
+ Publié le 30/05/2024 
+DPE réalisés à partir du 1er juillet 2021 
+Le DPE réalisé à l’échelle des bâtiments d’habitation (maison individuelle, appartement, immeuble collectif) a fait l’objet d’une refonte qui le rend plus fiable, plus lisible, et permet de mieux tenir compte des enjeux climatiques. Cette nouvelle version du DPE logement est entrée en vigueur le 1er juillet 2021 et s’est concrétisée à travers deux décrets publiés en décembre 2020, et cinq arrêtés publiés en mars, juin et octobre 2021 qui précisent notamment la méthode de calcul et la définition des étiquettes. 
+ Un DPE pleinement opposable 
+Conformément à la loi ELAN, le DPE est devenu pleinement opposable au 1er juillet 2021 . Délivré jusqu’à cette date à titre informatif, il a maintenant la même portée juridique que les autres diagnostics immobiliers (plomb, électricité, amiante), à l’exception des recommandations de travaux que le DPE contient et qui conservent une valeur seulement indicative. 
+Cette pleine opposabilité rend nécessaire la justification de toutes les données utilisées pour réaliser un DPE. Cette justification est réalisée grâce aux documents fournis par le propriétaire et aux relevés effectués par le diagnostiqueur. Il devient ainsi fondamental de conserver toutes les preuves des travaux réalisés afin qu’ils puissent être valorisés dans le DPE. 
+ Un DPE plus fiable 
+La méthode de calcul du DPE a été revue et consolidée et s’applique de façon homogène à tous les logements. La refonte apporte donc plus de fiabilité méthodologique, préalable nécessaire pour rendre le DPE pleinement opposable juridiquement, à l’instar des autres diagnostics du bâtiment. 
+ Un DPE plus lisible 
+Le nouveau DPE est également plus lisible grâce à un design plus communiquant. Il prévoit une meilleure lisibilité des actions de rénovation énergétique à entreprendre en priorité et propose des scénarii de travaux, de manière compréhensible et pédagogique pour les propriétaires. Surtout, pour plus de transparence, un indicateur mentionne explicitement une évaluation de la facture énergétique théorique du logement, sous forme de fourchette. 
+ Un DPE qui prend mieux en compte les enjeux climatiques 
+Enfin, parce que le DPE acquiert un rôle structurant pour la rénovation énergétique du parc de logements, il est nécessaire que la définition des étiquettes et des seuils tienne mieux compte de l’ambition nationale de réduction des émissions de gaz à effet de serre. A ce titre, le calcul des étiquettes de performance énergétique ne dépend plus uniquement de la consommation d’énergie primaire du logement mais intègre aussi une composante climatique en tenant compte des émissions de gaz à effet de serre. 
+ Contenu du DPE 
+ Etiquettes énergie-climat 
+Le nouveau DPE comporte une nouvelle étiquette « énergie » intégrant directement deux volets : la consommation énergétique et les émissions de gaz à effet de serre exprimées respectivement en kilowattheure d’énergie primaire et kilogramme équivalent de dioxyde de carbone (CO2). Pour atteindre une étiquette énergétique (de A à G), un logement doit en conséquence atteindre un seuil de performance minimale sur chacun des deux critères. 
+L’information sur l’étiquette « climat » est toujours affichée afin de sensibiliser les Français à l’empreinte carbone de leur logement. 
+ Extrait de la première page d’un DPE 
+Le diagnostic comprend également des recommandations qui permettent à l’acquéreur, au propriétaire, au bailleur ou au locataire, de connaître les mesures les plus efficaces pour économiser de l’énergie : il s’agit de conseils de bon usage et de bonne gestion du bâtiment et de ses équipements, ainsi que de recommandations de travaux, sous la forme de scénarios. Ces scénarios de travaux ne sont pas obligatoires : le DPE a pour objectif d’inciter à améliorer la performance énergétique du bâtiment, pas d’obliger à la réalisation de travaux. 
+ Estimation des coûts annuels d’énergies 
+Cette estimation permet d’avoir une idée des coûts annuels d’énergie liés au logement. Les coûts sont estimés pour une utilisation standard et peuvent donc significativement fluctuer selon l’usage du logement, la météo ou encore le nombre d’occupants. Cette estimation ne peut être comparée aux factures réelles des usagers . 
+L’estimation globale des coûts annuels d’énergie apparaît en 1ère page du DPE et est détaillée en 3ème page selon les usages. 
+ Indicateur du confort d’été et de l’enveloppe 
+Ces indicateurs sont mis en œuvre, pour aider le grand public à juger la valeur d’un bien, ses points forts ainsi que ses points faibles. 
+ L’indicateur sur le confort d’été permet de juger si le confort dans le bâtiment est bon, moyen, insuffisant et précise les caractéristiques du logement favorables au confort d’été et les moyens pour l’améliorer. Il apparaît en 2ème page du DPE. 
+Seul le confort d’été passif est évalué, les systèmes de refroidissement actifs, c’est-à-dire consommant de l’énergie (hors brasseurs d’air) ne sont pas pris en compte dans l’indicateur. Il est donc possible d’avoir un bâtiment jugé inconfortable en été dans le DPE alors qu’un système de refroidissement est installé. Pour améliorer cet indicateur dans le DPE, il faut proposer des solutions passives (protections solaires extérieures, isolation de la toiture, isolation par l’extérieur pour conserver une inertie lourde, installation de brasseurs d’air fixes). 
+ L’indicateur sur la performance de l’enveloppe apparaît en 2ème page du DPE. La répartition des déperditions de chaleur pourra aiguiller sur les travaux prioritaires à réaliser. Les acheteurs ou locataires potentiels d’un bien peuvent ainsi juger de la performance de son enveloppe très facilement. 
+ Recommandations 
+Les recommandations concernent : 
+ l’usage : température de consigne été/hiver, consommation d’eau chaude ; 
+ la bonne gestion et l’entretien des équipements : VMC, chaudière, vitrages… ; 
+ les travaux : distinction entre les travaux essentiels et les autres travaux. 
+Les recommandations liées à l’usage se retrouvent en page 3. Elles permettent de visualiser l’impact d’un comportement vertueux sur le montant des dépenses énergétiques théoriques de chauffage, de refroidissement et de production d’eau chaude sanitaire, via l’affichage d’une diminution de la facture énergétique du logement. 
+La consommation de chauffage, de refroidissement et d’eau chaude sanitaire est calculée pour un comportement conventionnel (température de chauffage de 19°C, température de refroidissement de 28°C, consommation d’eau chaude de 56l/jour et par occupant) et pour un comportement dépensier (température de chauffage de 21°C, température de refroidissement de 26°C, consommation d’eau chaude de 79l/jour et par occupant). 
+Ces calculs donneront pour chaque bâtiment les économies en pourcentage dues au passage d’un comportement dépensier à un comportement conventionnel. A noter que les consommations affichées dans le DPE sont celles associées à un comportement conventionnel. 
+Les recommandations liées à la bonne gestion et l’entretien des équipements sont proposées en page 4 du DPE. 
+Les bouquets de travaux suivants sont proposés en page 5 : 
+ bouquet de travaux prioritaires (sortie impérative de l’état de passoire énergétique) ; 
+ bouquet pour atteindre un niveau performant (classe A ou B, sauf si contraintes techniques ou architecturales). 
+Dans le cas d’une passoire énergétique (classes F et G du DPE), les deux bouquets de travaux doivent être proposés. Les gains de performance énergétique liés aux recommandations de travaux sont chiffrés en termes de consommation d’énergie et d’émissions de gaz à effet de serre. 
+ France Rénov’ vous accompagne dans vos travaux de rénovation 
+ Le service public de la rénovation de l’habitat, France Rénov’, vous guide dans vos travaux de rénovation énergétique en copropriété et en maison individuelle. Les conseillers France Rénov’ vous aident à effectuer les travaux les plus adaptés, estimer le budget nécessaire et identifier les aides financières dont vous pouvez bénéficier.
+Pour trouver un conseiller proche de chez vous : https://france-renov.gouv.fr ou au 0 808 800 700 
+ Affichage du DPE dans les annonces immobilières 
+Toute annonce relative à la mise en vente ou en location d’un bien immobilier devant faire l’objet d’un diagnostic de performance énergétique mentionne à minima les lettres correspondant aux échelles de référence des classements énergétique et climatique ainsi que la mention « logement à consommation énergétique excessive » lorsque le bien est concerné (classes F et G du DPE). 
+Pour plus de transparence, un indicateur supplémentaire mentionne explicitement une évaluation de la facture énergétique théorique du logement, sous forme de fourchette . Cet indicateur est d’affichage obligatoire sur les annonces immobilières depuis le 1er janvier 2022. 
+Tous les supports sont pris en compte avec leur spécificité : presse écrite, locaux des professionnels de l’immobilier, internet, etc. 
+Cette mesure vise à améliorer, le plus en amont possible, l’information des acquéreurs et loueurs de biens immobiliers sur leurs impacts environnementaux et économiques, de sorte que la performance énergétique du bien devienne un des éléments constitutifs du choix. Elle permet : 
+ d’amener le propriétaire à faire réaliser un diagnostic de performance énergétique par un professionnel certifié dès l’annonce de la mise en vente et de la location de son bien immobilier, comme le prévoit la loi ; 
+ d’encourager le locataire potentiel à demander le diagnostic de performance énergétique ; 
+ d’inciter les propriétaires et les bailleurs à réaliser des travaux d’économie d’énergie ; 
+ de valoriser le bien du propriétaire si celui-ci est performant d’un point de vue énergétique. 
+ note obligations affichage annonces immobilieres vf 3
+ pdf - 920.2 kio
+ Sanctions en cas de non-respect de ces obligations d’affichage 
+( sauf sur la mention « logement à consommation énergétique excessive ) 
+Tout manquement par un professionnel à l’obligation d’information est passible d’une amende administrative dont le montant ne peut excéder 3 000 € pour une personne physique et 15 000 € pour une personne morale. Cette amende est prononcée dans les conditions prévues au chapitre II du titre II du livre V du code de la consommation. 
+Tout manquement par un non-professionnel à l’obligation d’information est passible d’une amende administrative dont le montant ne peut excéder 3 000 €. 
+Au-delà de ces dispositions, la sanction sera surtout celle du marché immobilier : une annonce présentant des informations incomplètes ne sera pas considérée comme fiable par les candidats à l’acquisition ou à la location. 
+ Article L. 126-33 du Code de la Construction et de l’Habitation 
+ Boîte à outils 
+lien vers la boîte à outils DPE 
+DPE réalisés avant le 1er juillet 2021 
+Attention : la description dans les lignes qui suivent n’est valable que pour les DPE établis avant le 1er juillet 2021. Sinon, se reporter à la partie « DPE réalisés à partir du 1er juillet 2021 ». 
+Les DPE réalisés avant le 1er juillet 2021 ont vu leur durée de validité écourtée afin de limiter la durée de cohabitation entre les deux méthodes (avant et après le 1er juillet 2021), qui sont difficilement comparables. Ces DPE disparaîtront progressivement d’ici au 1er janvier 2025. 
+ Étiquettes énergie et climat 
+Le DPE décrit le bâtiment ou le logement (surface, orientation, murs, fenêtres, matériaux, etc), ainsi que ses équipements de chauffage, de production d’eau chaude sanitaire, de refroidissement et de ventilation. Il indique, suivant les cas, soit la quantité d’énergie effectivement consommée, sur la base de factures, soit la consommation d’énergie estimée pour une utilisation standardisée du bâtiment ou du logement. 
+La lecture du DPE est facilitée par deux étiquettes à 7 classes de A à G (A correspondant à la meilleure performance, G à la plus mauvaise) : 
+ l’étiquette énergie pour connaître la consommation d’énergie primaire, en kWhEP/m².an ; 
+ l’étiquette climat pour connaître la quantité de gaz à effet de serre émise, en kgéqCO2/m².an. 
+Bien entendu, les consommations réelles des bâtiments dépendent très directement des conditions d’usage et de la température effective de chauffage. Les consommations estimées ne sont donc pas une garantie contractuelle, mais elles permettent une comparaison objective de la qualité des logements et bâtiments mis en vente ou loués. 
+Le diagnostic comprend également des recommandations qui permettent à l’acquéreur, au propriétaire, au bailleur ou au locataire, de connaître les mesures les plus efficaces pour économiser de l’énergie : il s’agit de conseils de bon usage et de bonne gestion du bâtiment et de ses équipements, ainsi que de recommandations de travaux. Ces travaux conseillés ne sont pas obligatoires : le DPE a pour objectif d’inciter à améliorer la performance énergétique du bâtiment, pas d’obliger à la réalisation de travaux. 
+DPE dans le collectif 
+ Génération d’un DPE « collectif », à l’échelle du bâtiment 
+La réalisation d’un DPE à l’échelle de l’immeuble est obligatoire dans les cas suivants : 
+ a l’occasion d’une vente ou d’une location ; 
+ pour les bâtiments neufs donc le permis de construire a été déposé après le 1er juillet 2007 . 
+Il est également obligatoire pour tous les bâtiments d’habitation collective dont le permis de construire a été déposé avant le 1er janvier 2013 et ce avant : 
+ le 1er janvier 2024 pour les immeubles en monopropriété et pour les copropriétés de plus de 200 lots ; 
+ le 1er janvier 2025 pour les copropriétés entre 50 et 200 lots ; 
+ le 1er janvier 2026 pour les copropriétés d’au maximum 50 lots. 
+Le diagnostiqueur peut établir le DPE de l’immeuble en visitant l’ensemble des logements du bâtiment ou bien sur la base de la visite d’un échantillon de logements . La description de l’enveloppe et des équipements au niveau de l’immeuble sera obtenue par extrapolation à partir des données relevées dans l’échantillon. 
+ Collecte des données nécessaires au DPE d’un bâtiment ou d’un appartement 
+Lorsqu’un bâtiment ou une partie de bâtiment est doté d’un dispositif collectif, le propriétaire de ce dispositif collectif, son mandataire ou, le cas échéant, le syndic de copropriété fournit à la personne qui demande un diagnostic de performance énergétique et aux frais de cette dernière : 
+ Si le bâtiment dispose d’une installation collective de chauffage, de refroidissement, de production d’eau chaude sanitaire ou de ventilation :
+Une description de ces équipements collectifs, de leurs auxiliaires et de leur mode de gestion ; 
+ Les modalités de répartition des frais liés aux consommations énergétiques de ces équipements ; 
+ Pour les autres dispositifs collectifs, tels l’enveloppe extérieure, la toiture, les planchers, plafonds et cloisons intérieures donnant sur des locaux non chauffés, tout document à sa disposition permettant de renseigner sur les caractéristiques pertinentes de ces dispositifs ayant des incidences sur les consommations énergétiques, notamment les dates et descriptions des travaux d’isolation thermique réalisés, les factures afférentes ainsi que les diagnostics techniques réalisés. 
+En présence d’une installation de production collective de chauffage et/ou de production collective d’eau chaude sanitaire, si aucune information n’est communiquée sur les équipements collectifs, un calcul par défaut se fera, ce qui pénalisera le résultat du DPE. 
+ Génération d’un DPE à l’appartement à partir du DPE de l’immeuble 
+Lors de la réalisation du DPE d’un immeuble d’habitation collectif, le diagnostiqueur a la possibilité d’établir, sous certaines conditions , les DPE individuels de l’ensemble des appartements le constituant sans visiter l’ensemble de ces logements. L’évaluation de l’étiquette d’un logement est alors obtenue à partir des informations collectées ou calculées pour la réalisation du DPE de l’immeuble, éventuellement complétées d’informations accessibles depuis l’extérieur des appartements . 
+Cette nouvelle possibilité est une simplification très utile pour l’ensemble des propriétaires ou copropriétaires en immeuble collectif : cela permet de ne faire réaliser qu’un seul DPE pour l’immeuble qui générera automatiquement les DPE des appartements . Néanmoins, il est nécessaire que les menuiseries, les systèmes de ventilation ainsi que les systèmes de chauffage soient similaires et que les systèmes de production d’eau chaude sanitaire utilisent une seule et même énergie . 
+Les données collectives et issues d’échantillonnage ne permettent pas systématiquement de tenir compte de toutes les particularités de tous les logements, en particulier si des travaux ont eu lieu dans un logement particulier. C’est pourquoi un copropriétaire ayant réalisé des travaux à l’échelle de son logement gardera toujours la possibilité de remplacer ce DPE généré à partir des données collectives par un DPE individuel plus classique, ayant fait intervenir un diagnostiqueur pour une visite propre au logement et permettant de mieux valoriser les travaux entrepris et de restituer la véritable performance du logement. 
+La réalisation de ce type de DPE nécessite en premier lieu la réalisation d’un DPE à l’échelle de l’immeuble, ainsi seuls les diagnostiqueurs certifiés avec mention sont autorisés. 
+Liste d’informations pouvant être fournies au diagnostiqueur – syndicats ou organisme gestionnaire de copropriétés 
+ dpe collectif donnees d entree syndicats
+ pdf - 528.3 kio
+Liste d’informations pouvant être fournies au diagnostiqueur – bailleurs sociaux ou mono-propriétaire 
+ dpe collectif donnees d entree bailleurs
+ pdf - 624.2 kio
+Partager la page 
+ Partager sur Facebook 
+ Partager sur X 
+ Partager sur LinkedIn 
+ Partager par email 
+ https://rt-re-batiment.developpement-durable.gouv.fr/dpe-logement-a786.html 
+ Copier le lien de la page dans le presse-papier 
+ S'abonner
+ Haut de page
+ X 

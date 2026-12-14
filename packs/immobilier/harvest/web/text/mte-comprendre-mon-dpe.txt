@@ -1,0 +1,523 @@
+
+=== PAGE 1 ===
+> ELÉMENTS CLÉS DE MON DPE À VÉRIFIER
+1.  Le numéro de mon DPE, en me rendant sur l’Observatoire de l’Ademe
+(https://observatoire-dpe.ademe.fr/accueil) et en rentrant le numéro de mon DPE 
+dans la rubrique « Trouver un DPE »
+2. Ma surface habitable (+ surface de véranda chauffée le cas échéant). Celle-ci peut 
+ne pas correspondre à la surface chauffée
+3. L’énergie renseignée pour les 5 usages de mon logement
+4. La vue d’ensemble de mon logement
+5. La vue d’ensemble des équipements de mon logement
+> JE NE COMPRENDS PAS MON DPE
+1.  J’utilise la Notice (voir plus bas) et la Foire aux questions :
+https://observat
+oire-dpe.ademe.fr/faq
+2.  Je reprends contact ave
+c mon diagnostiqueur pour obtenir des réponses à mes questions
+3.  Si je n’ai pas mes réponses, je di
+spose de deux procédures complémentaires :
+a. je porte réclamation auprès de l’organisme de certification de mon diagnostiqueur
+(au bas de la première page de mon DPE dans le bandeau « informations diagnostiqueur »)
+b. j’utilise le processus de médiation de la consommation*
+> POUR ALLER PLUS LOIN
+Contactez un conseiller France-Rénov proche de chez vous, pour des conseils gratuits 
+et indépendants sur vos choix de travaux et d’artisans :  
+https://france-renov.gouv.fr/espaces-conseil-fr  
+ou 0808 800 700 (prix d’un appel local).
+Vous pouvez bénéficier d’aides, de primes ainsi que de subventions pour vos travaux. 
+Vous pouvez en consulter l’intégralité sur le site france-renov.gouv.fr :  
+https://france-renov.gouv.fr/aides 
+*Le diagnostiqueur a l’obligation de communiquer au consommateur les coordonnées du ou des médiateurs de la consommation dont il relève, en inscrivant ces 
+informations de manière visible et lisible sur leur site internet, sur leurs conditions générales de vente ou de service, sur leurs bons de commande, ou par tout moyen 
+approprié (par exemple, par voie d’affichage). C’est une procédure gratuite pour le consommateur. Cette médiation désigne le processus de règlement 
+extrajudiciaire des litiges, par lequel un consommateur et un professionnel tentent de parvenir à un accord pour résoudre à l’amiable un litige qui les oppose, avec 
+l’aide d’un tiers, le médiateur. À défaut d’accord amiable entre les parties, le médiateur leur propose une solution pour régler le litige. Il s’agit d’une alternative à 
+l’action judiciaire.
+COMPRENDRE MON DPE 
+Le diagnostic de performance énergétique (DPE) informe sur la "valeur verte" d’un logement.    
+La méthode utilisée - dite 3CL (Calcul de la Consommation Conventionnelle des Logements) - 
+permet de comparer les logements entre eux. L’étiquette (de A à G) intègre deux volets : la 
+consommation énergétique (kilowattheure d’énergie primaire par m² par an) et les émissions de 
+gaz à effet de serre (kilogramme équivalent de CO2 par m² par an).
+=== PAGE 2 ===
+Estimation des coûts annuels d’énergie du logement
+Performance énergétique et climatique
+Exemple de DPE, données fictives non représentatives
+diagnostic de performance 
+énergétique (logement)
+Ce document vous permet de savoir si votre logement est économe en énergie et préserve le climat. Il vous donne également des pistes pour 
+améliorer ses performances et réduire vos factures. Pour en savoir plus : <url_gouv_guide_pédagogique>
+adresse : 42 avenue de la République, 44000 Nantes
+type de bien : maison individuelle
+année de construction : 2003
+surface habitable : 150m2
+propriétaire : Jean Dupont 
+adresse : place de la Mairie, 44000 Nantes
+PM Diagnostics
+12 grande rue, 
+44000 Nantes
+diagnostiqueur : Pierre Martin
+tel : 02 88 22 33 09
+email : Pierre@pm-diagnostics.fr
+n° de certification : FR410230 49 
+organisme de certification : CERTIF 311
+n° : 2D20210532L1A 
+établi le : 12/07/2021
+valable jusqu
+’au : 11/07/2031DPE
+Les coûts sont estimés en fonction des caractéristiques de votre logement et pour une utilisation standard sur 5 usages (chauffage, eau chaude sanitaire, 
+climatisation, éclairage, auxiliaires) voir p.3 les détails par poste.
+Prix moyens des énergies indexés au 1er janvier 2021 (abonnements compris)
+par anentre et2 610 € 3 580 €
+Informations diagnostiqueur
+logement extrêmement performant
+logement extrêmement peu performant
+passoire 
+énergétique
+consommation 
+(énergie primaire) émissions
+LOGO
+Comment réduire ma facture d’énergie ? 
+voir p.3              
+216
+kWh/m2/an
+50
+*
+kg CO₂/m²/an
+<photo du bien>
+Ce logement émet 7 569 kg de CO ₂ par an, 
+soit l’équivalent de 39 222 km parc
+ourus 
+en voiture. 
+Le niveau d’émissions dépend 
+principalement des types d’énergies 
+utilisées (bois, électricité, gaz, fioul, etc.).         
+* Dont émissions de gaz
+à effet de serre
+peu d’émissions de CO₂
+émissions de CO₂  
+très importantes
+50 kg CO₂/m²/an
+Le niveau de consommation énergétique dépend de l’isolation du 
+logement et de la performance des équipements. 
+Pour l’améliorer, voir pages 5 à 6. 
+D
+À l’attention du propriétaire du bien au moment de la réalisation du DPE : Dans le cadre du Règlement général sur la protection des données (RGPD), l’Ademe vous informe que vos données personnelles (Nom-Prénom-Adresse) sont 
+stockées dans la base de données de l’observatoire DPE à des fins de contrôles ou en cas de contestations ou de procédures judiciaires. Ces données sont stockées jusqu’à la date de fin de validité du DPE. Vous disposez d’un droit 
+d’accès, de rectification, de portabilité, d’effacement ou une limitation du traitement de ces données. Si vous souhaitez faire valoir votre droit, veuillez nous contacter à l’adresse mail indiquée à la page «Contacts» de l’Observatoire DPE 
+(https:/ /observatoire-dpe.ademe.fr/).
+179 kWh/m2/an 
+d’énergie finale
+Rendez-vous sur le site de l’Observatoire de l’Ademe : 
+http
+s://observatoire-dpe.ademe.fr/accueil. 
+Rubrique « T
+rouver un DPE ». R
+enseignez le numéro 
+à 13 caractères affiché sur votre DPE. Cliquez sur 
+« R
+echercher ». Si le me
+ssage « C
+e DPE est introuvable. 
+Veuillez réessayer » s
+’affiche, recontactez votre 
+diagnostiqueur.
+Cette donnée est très importante  
+pour votre étiquette. Si vous avez fourni 
+des documents justificatifs à votre 
+diagnostiqueur vérifiez avec lui que  
+la surface habitable renseignée sur votre 
+DPE est bien la bonne. 
+Ici est mentionné l’organisme de certification qui a en 
+charge la surveillance et le contrôle des compétences 
+de votre diagnostiqueur. Si vos échanges avec votre 
+diagnostiqueur sont infructueux, vous pouvez prendre 
+contact avec cet organisme.
+=== PAGE 3 ===
+DPE diagnostic de performance énergétique (logement)
+Schéma des déperditions de chaleur Performance de l’isolation
+Système de ventilation en place
+Production d’énergies renouvelablesConfort d’été (hors climatisation)*
+p.2
+Exemple de DPE, données fictives non représentatives
+toiture ou 
+plafond 
+34%
+plancher bas 
+20%
+murs 
+9%
+ventilation 
+17%
+portes
+et fenêtres 
+12%
+ponts thermiques 
+8%
+Pour améliorer le confort d’été :
+réseau de 
+chaleur vertueux
+panneaux solaires 
+thermiques
+pompe à chaleur chauffe eau 
+thermodynamique
+géothermie
+panneaux solaires 
+photovoltaïques
+chauffage au 
+bois
+Les caractéristiques de votre logement améliorant le 
+confort d’été :
+Ce logement n’est pas encore équipé de systèmes de 
+production d’énergies renouvelables.
+Diverses solutions existent :
+*Le niveau de confort d’été présenté ici s’appuie uniquement
+sur les caractéristiques de votre logement (la localisation n’est
+pas prise en compte).
+Équipez les fenêtres de votre logement de volets 
+extérieurs ou brise-soleil.
+Faites isoler la toiture de votre logement.
+bonne inertie du logement logement traversant
+Ventilation naturelle par conduits 
+et VMC simple flux.
+INSUFFISANTE MOYENNE BONNE TRÈS BONNE
+INSUFFISANT MOYEN BON
+=== PAGE 4 ===
+DPE diagnostic de performance énergétique (logement)
+Recommandations d’usage pour votre logement
+Exemple de DPE, données fictives non représentatives
+p.3
+   En savoir plus sur les bons réflexes d’économie d’énergie :
+   france-renov.gouv.fr
+Quelques gestes simples pour maîtriser votre facture d’énergie :
+Montants et consommations annuels d’énergie
+répartition des dépenses
+      Seules les consommations d’énergie nécessaires au chauffage, à la climatisation, 
+à la production d’eau chaude sanitaire, à l’éclairage et aux auxiliaires (ventilateurs, 
+pompes) sont prises en compte dans cette estimation.  Les consommations liées aux 
+autres usages (électroménager, appareils électroniques...) ne sont pas comptabilisées.
+      Les factures réelles dépendront de nombreux facteurs : prix des énergies, météo de 
+l’année (hiver froid ou doux...), nombre de personnes dans le logement et habitudes de 
+vie, entretien des équipements...
+Température recommandée en hiver → 19°C
+Chauffer à 19°C plutôt que 21°C, 
+c’est -16% sur votre facture soit -392€ par an
+Si climatisation, 
+température recommandée en été → 28°C
+Pour rester dans cette fourchette 
+d’estimation, voir les recommandations 
+d’usage ci-dessous. 
+Consommation recommandée → 132ℓ/jour
+d’eau chaude à 40°C
+Estimation faite par rapport à la surface de votre logement
+(2-3 personnes). Une douche de 5 minutes = environ 40ℓ. 
+54ℓ consommés en moins par jour,  
+c’est -29% sur votre facture soit -363€ par an
+Con
+ventionnellement, ces chiffres sont donnés pour une température 
+de chauffage de 19°C réduite à 16°C la nuit ou en cas d’absence 
+du domicile, une climatisation réglée à 28°C (si présence de 
+climatisation), et une consommation d’eau chaude de 132ℓ par jour.
+é.f. → énergie finale
+* Prix moyens des énergies indexés au 1er janvier 2021 (abonnements compris)
+usage consommation d’énergie
+(en kWh énergie primaire)
+frais annuels d’énergie 
+(fourchette d’estimation*)
+chauffage fioul
+   
+22
+ 
+500
+ (22
+ 
+500 é.f.) entre 1740€ et 2370€
+eau chaude
+sanitaire électrique
+     
+8
+ 
+625
+ (3
+ 
+750 é.f.) entre 750€ et 1030€
+refroidissement             
+0
+ (0 é
+.f.) 0€
+éclairage électrique
+        
+690 (300 é.f.) entre 60€ et 90€
+auxiliaires électrique
+        
+690
+ (300 é
+.f.) entre 60€ et 90€
+énergie totale pour les 
+usages recensés :
+ 32  505 kWh
+(26 850 k Wh é.f.)
+entre 2610€ et 3580€
+par an
+67%
+29%
+0%
+2%
+2%
+as tuces (plus facile si le logement dispose
+de solutions de pilotag
+e efficaces)
+→ Diminuez le chauffage quand vous
+n
+’êtes pas là.
+→ Chauffez les chambres à 17°C la nuit.
+as tuces
+→ Fermez les fenêtres et volets la
+journée quand il fait chaud.
+→
+Aérez votre logement la nuit.
+as tuces
+→ Installez des mousseurs d’eau sur
+les robinets et un pommeau à faible
+débit sur la douche
+.
+→ Réduisez la durée des douches.
+Assurez-vous que les sources 
+d’énergie mentionnées
+correspondent bien à celles 
+utilisées dans votre logement.
+=== PAGE 5 ===
+DPE diagnostic de performance énergétique (logement)
+Vue d’ensemble du logement
+Vue d’ensemble des équipements
+Recommandations de gestion et d’entretien des équipements
+Exemple de DPE, données fictives non représentatives
+description
+chauffage
+Chaudière fioul standard installée entre 1991 et 2015 sur radiateurs à eau chaude (système individuel).
+ Cheminée à foyer ouvert : son utilisation, même occasionnelle, est source de gaspillage énergétique et 
+présente de forts impacts sur la qualité de l’air.
+eau chaude sanitaire Ballon électrique à accumulation vertical, avec ballon séparé (système individuel).
+climatisation Sans objet
+ventilation VMC simple flux autoréglable installée avant 1982.
+pilotage Absence de dispositif de pilotage.
+type d’entretien
+ventilation
+Ne pas obstruer les entrées d’air. Les nettoyer à l’aide d’un chiffon sec → 1 fois par an
+Nettoyer les bouches d’extraction → tous les 2 ans
+Entretien des conduits par un professionnel → tous les 3 à 5 ans
+Aérer les pièces 5 minutes par jour, fenêtres grandes ouvertes.
+chaudière Entretien obligatoire par un professionnel → 1 fois par an
+Programmer la température de chauffage en fonction de votre présence. Baisser la température la nuit.
+radiateurs Dépoussiérer les radiateurs régulièrement.
+circuit de chauffage Faire désembouer le circuit de chauffage par un professionnel → tous les 10 ans
+Veiller au bon équilibrage de l’installation de chauffage.
+chauffe-eau Régler la température du chauffe-eau entre 55 et 60°C.
+Arrêter le chauffe-eau en cas d’absence de plus de 4 jours.
+éclairages Nettoyer les ampoules et les luminaires.
+isolation Faire vérifier et compléter les isolants par un professionnel → tous les 20 ans
+Pour maîtriser vos consommations d’énergie, la bonne gestion et l’entretien régulier des équipements de votre logement
+sont essentiels.
+description isolation
+murs
+Murs nord, ouest, sud en blocs de béton pleins donnant sur l’extérieur, avec isolation 
+intérieure.
+Mur est en blocs de béton pleins donnant sur un garage, sans isolation.
+plancher bas Plancher bois sur solives métalliques donnant sur vide sanitaire, isolation inconnue.
+toiture/plafond Combles aménagés sous rampant donnant sur l’extérieur, sans isolation.
+portes et fenêtres
+Porte bois opaque pleine.
+Fenêtres battantes PVC, simple vitrage et volets roulants PVC.
+Portes-fenêtres battantes avec soubassement PVC, double vitrage et volets roulants
+PVC.
+p.4
+Voir en annexe le descriptif détaillé du logement et de ses équipements.
+insuffisante
+moyenne
+moyenne
+bonne
+Vous pouvez vérifier que votre diagnostic mentionne 
+bien des systèmes présents dans votre logement.
+Si votre DPE a été réalisé à partir des données  
+d’un immeuble, la liste peut ne pas correspondre à 
+vos équipements. Vous pouvez demander des précisions 
+à votre diagnostiqueur.
+=== PAGE 6 ===
+DPE diagnostic de performance énergétique (logement)
+Recommandations d’amélioration de la performance
+Exemple de DPE, données fictives non représentatives
+p.5
+Commentaires :
+Des travaux peuvent vous permettre d’améliorer significativement l’efficacité énergétique de votre 
+logement et ainsi de faire des économies d’énergie, d’améliorer son confort, de le valoriser et de le 
+rendre plus écologique. Le pack       de travaux vous permet de réaliser les travaux prioritaires, 
+et le pack        d’aller vers un logement très performant. 
+Si vous en avez la possibilité, il est plus efficace et rentable de procéder à une rénovation globale de 
+votre logement (voir packs de travaux       +      ci-dessous). La rénovation performante par étapes est 
+aussi une alternative possible (réalisation du pack       avant le pack      ). Faites-vous accompagner par 
+un professionnel compétent (bureau d’études, architecte, entreprise générale de travaux, groupement 
+d’artisans...) pour préciser votre projet et coordonner vos travaux.
+Les travaux essentiels montant estimé : 9000 à 12000€
+Les travaux à envisager montant estimé : 20000 à 25000€
+1
+2
+lot description performance recommandée
+toiture et combles
+Isolation des combles.
+Ménager impérativement une lame d’air de plus de 2 cm
+pour la ventilation de la charpente.
+R = 10 m2.K/W  
+chauffage
+Remplacer la chaudière fioul par une pompe à chaleur
+air/eau double service chauffage et ECS.
+Installer des robinets thermostatiques sur les radiateurs.
+Remplacer la cheminée à foyer ouvert par un insert.
+SCOP = 4
+Label Flamme Verte
+eau chaude sanitaire Remplacer le chauffe-eau par une pompe à chaleur air/
+eau double service chauffage et ECS. COP = 4
+lot description performance recommandée
+murs
+Isolation des murs par l’extérieur.
+Si un ravalement de façade est prévu, effectuer une 
+isolation par l’extérieur avec des retours d’isolants au 
+niveau des tableaux des baies quand cela est possible.
+ travaux pouvant nécessiter une autorisation d’urbanisme
+R = 6 m2.K/W
+plancher bas
+Isolation du plancher bas en sous-face.
+Prévoir le calorifugeage des réseaux d’eau lors de l’isolation 
+du plancher bas pour éviter tout risque de gel, car la 
+température du vide sanitaire va chuter.
+R = 4,5 m2.K/W
+portes et fenêtres Remplacer les fenêtres PVC simple vitrage par des fenêtres
+PVC double vitrage à isolation renforcée. Uw = 1,3 W/m2.K, Sw = 0,42
+ventilation Installer une VMC hydroréglable type B. <chiffre_perf.>
+
+=== PAGE 7 ===
+DPE diagnostic de performance énergétique (logement)
+Recommandations d’amélioration de la performance (suite)
+Évolution de la performance après travaux
+Exemple de DPE, données fictives non représentatives
+p.6
+peu d’émissions de CO₂
+émissions de CO₂ très importantes
+AA
+BB
+CC
+DD
+EE
+FF
+GG
+logement extrêmement performant
+logement extrêmement peu performant
+AA
+BB
+CC
+DD
+EE
+FF
+GG
+état actuel
+consommation : 216 kWh/m2/an
+émissions : 50 kg CO₂/m²/an
+état actuel
+50 kg CO₂/m2/an
+avec travaux
+consommation : 124 kWh/m2/an
+émissions : 17 kg CO₂/m²/an
+avec travaux
+17 kg CO₂/m2/an
+avec travaux      +
+consommation : 98 kWh/m2/an
+émissions : 10 kg CO₂/m²/an
+avec travaux      +
+10 kg CO₂/m2/an
+Dont émissions de gaz à effet de serre
+Préparez votre projet !
+Contactez le conseiller France Rénov’ 
+le plus proche de chez vous, pour des 
+conseils gratuits et indépendants sur 
+vos choix de travaux et d’artisans : 
+france-renov.gouv.fr/espaces-
+conseil-fr
+ou 0808 800 700 (prix d’un appel local)
+Vous pouvez bénéficier d’aides, de 
+primes et de subventions pour vos 
+travaux :
+france-renov.gouv.fr/aides
+Pour répondre à l’urgence 
+climatique et environnementale, 
+la France s’est fixée pour objectif 
+d’ici 2050 de rénover l’ensemble 
+des logements à un haut niveau de 
+performance énergétique.
+À court terme, la priorité est 
+donnée à la suppression des 
+énergies fortement émettrices de 
+gaz à effet de serre (fioul, charbon) 
+et à l’éradication des «passoires 
+énergétiques» d’ici 2028.
+
+=== PAGE 8 ===
+DPE / ANNEXES 
+Fiche technique du logement
+Exemple de DPE, données fictives non représentatives
+p.1
+généralités
+Cette fiche liste les caractéristiques techniques du bien diagnostiqué renseignées par le diagnostiqueur pour obtenir les 
+résultats présentés dans ce document. En cas de problème, contactez la personne ayant réalisé ce document ou l’organisme 
+certificateur qui l’a certifiée (diagnostiqueurs.din.developpement-durable.gouv.fr).
+référence du logiciel validé : TEST LOGICIEL v1
+référence du DPE : 2D20210532
+méthode de calcul : 3CL-DPE 2021 
+date de visite du bien : 12/07/2021 
+invariant fiscal du logement : 1234567890
+référence de la parcelle cadastrale : 000AN0055
+Justificatifs fournis pour établir le DPE : 
+→ Fiche technique de la chaudière,
+→ Facture de travaux d’isolation
+donnée d’entrée origine de la donnée valeur renseignée
+département 44
+altitude  données en ligne 12 m
+type de bien  mesurée ou observée maison individuelle
+année de construction  document fourni 1985
+surface habitable  mesurée ou observée 150 m²
+nombre de niveaux  mesurée ou observée 2
+hauteur moyenne sous plafond  mesurée ou observée 2,50 m
+nb. de logements du bâtiment  mesurée ou observée 1
+Explications personnalisées sur les éléments pouvant amener à des différences entre les consommations 
+estimées et les consommations réelles :
+Vous pouvez vérifier que votre diagnostic mentionne 
+bien les pièces justificatives que vous avez fournies à 
+votre diagnostiqueur.
+=== PAGE 9 ===
+DPE / ANNEXES 
+Fiche technique du logement (suite)
+Exemple de DPE, données fictives non représentatives
+p.2
+équipements
+système de ventilation ... ...
+système de chauffage ... ...
+production d’eau chaude sanitaire ... ...
+climatisation ... ...
+enveloppe
+murs
+... ...
+... ...
+... ...
+... ...
+plancher bas ... ...
+toiture/plafonds ... ...
+fenêtres / baies
+... ...
+... ...
+portes ... ...
+ponts thermiques
+... ...
+... ...
+... ...
+... ...
+... ... ...
+... ... ...
